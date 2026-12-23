@@ -217,7 +217,7 @@
       </div>
       <div class="card">
         <table>
-          <thead><tr><th>User</th><th>Plan</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+          <thead><tr><th>User</th><th>Plan</th><th>Amount</th><th>UTR / Ref</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
           <tbody id="paymentsTbody"></tbody>
         </table>
       </div>
@@ -353,6 +353,11 @@
         <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">Storage limits apply to all standard user accounts; administrator accounts always retain unlimited access.</p>
         <form id="appCtrlForm">
           <div class="field"><label>Per-User Max Storage (MB)</label><input id="acStorageMb" type="number" min="1" max="10000" value="100"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field"><label>Google Pay / UPI Payee Name</label><input id="acPayee" type="text" placeholder="Aurora Life OS"></div>
+            <div class="field"><label>Confirm Within (Hours)</label><input id="acConfirmHrs" type="number" min="1" max="72" value="24"></div>
+          </div>
+          <div class="field"><label>Google Pay / UPI QR Image URL</label><input id="acQrUrl" type="url" placeholder="https://.../upi-qr.png"></div>
           <div class="toggle-row"><label>Allow New User Signups</label><input id="acSignups" type="checkbox"></div>
           <div class="toggle-row"><label>Enable Aurora AI Voice Mode</label><input id="acVoice" type="checkbox"></div>
           <div class="toggle-row"><label>Enable Focus Music Player</label><input id="acMusic" type="checkbox"></div>
@@ -579,15 +584,16 @@ function renderSalesAndPayments(){
   const filtered = completed.filter(p => payFilter === 'all' || p.status === payFilter);
   document.getElementById('paymentsTbody').innerHTML = filtered.length
     ? filtered.map(p => `<tr>
-        <td>${esc(p.user_email)}</td><td>${esc(p.plan_slug)}</td><td class="mono">$${Number(p.amount).toFixed(2)}</td>
+        <td>${esc(p.user_email)}</td><td>${esc(p.plan_slug)} (${esc(p.billing_interval||'month')})</td><td class="mono">$${Number(p.amount).toFixed(2)}</td>
+        <td class="mono">${esc(p.utr || '—')}</td>
         <td><span class="pill ${p.status==='confirmed'?'pill-ok':p.status==='rejected'?'pill-warn':'pill-yel'}">${esc(p.status)}</span></td>
         <td class="mono">${new Date(p.created_at).toLocaleDateString()}</td>
         <td>
           <button class="btn btn-mint" onclick="setPaymentStatus('${p.id}','confirmed')">Confirm</button>
-          <button class="btn btn-coral" onclick="setPaymentStatus('${p.id}','rejected')">Reject</button>
+          <button class="btn btn-coral" onclick="rejectPayment('${p.id}')">Reject</button>
         </td>
       </tr>`).join('')
-    : '<tr><td colspan="6" style="color:var(--muted);">No payments in this filter.</td></tr>';
+    : '<tr><td colspan="7" style="color:var(--muted);">No payments in this filter.</td></tr>';
 
   document.getElementById('unfinishedTbody').innerHTML = unfinished.length
     ? unfinished.map(p => `<tr><td>${esc(p.user_email)}</td><td>${esc(p.plan_slug)}</td><td class="mono">$${Number(p.amount).toFixed(2)}</td><td class="mono">${esc(p.discount_code || '—')}</td><td class="mono">${new Date(p.created_at).toLocaleString()}</td></tr>`).join('')
@@ -596,6 +602,12 @@ function renderSalesAndPayments(){
 
 window.setPaymentStatus = async function(id, status){
   await sb.from('payments').update({ status }).eq('id', id);
+  await refreshAll();
+};
+window.rejectPayment = async function(id){
+  const reason = prompt('Reason for rejection (shown to customer):', 'No payment with this UPI reference reached us.');
+  if (reason === null) return;
+  await sb.from('payments').update({ status: 'rejected', rejection_reason: reason.trim() }).eq('id', id);
   await refreshAll();
 };
 
@@ -749,6 +761,9 @@ function renderConfigForms(){
   document.getElementById('seoCtaUrl').value = appCfg.announcement_cta_url || '';
 
   document.getElementById('acStorageMb').value = appCfg.storage_limit_mb ?? 100;
+  document.getElementById('acPayee').value = appCfg.upi_payee_name || 'Aurora Life OS';
+  document.getElementById('acConfirmHrs').value = appCfg.confirm_hours ?? 24;
+  document.getElementById('acQrUrl').value = appCfg.upi_qr_url || '';
   document.getElementById('acSignups').checked = !!appCfg.allow_signups;
   document.getElementById('acVoice').checked = !!appCfg.feature_voice_ai;
   document.getElementById('acMusic').checked = !!appCfg.feature_focus_music;
@@ -781,6 +796,9 @@ document.getElementById('appCtrlForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const { error } = await sb.from('app_config').update({
     storage_limit_mb: Number(document.getElementById('acStorageMb').value || 100),
+    upi_payee_name: document.getElementById('acPayee').value.trim() || 'Aurora Life OS',
+    confirm_hours: Number(document.getElementById('acConfirmHrs').value || 24),
+    upi_qr_url: document.getElementById('acQrUrl').value.trim(),
     allow_signups: document.getElementById('acSignups').checked,
     feature_voice_ai: document.getElementById('acVoice').checked,
     feature_focus_music: document.getElementById('acMusic').checked,
