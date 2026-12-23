@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08080A">
+<meta name="theme-color" content="#F7F5F2">
 <title>Aurora Life OS — Command Center</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -11,8 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#08080A;--ink:#FFFFFF;--card-bg:#111115;--soft:#1B1B22;--muted:#B8B8C2;
+    --bg:#F7F5F2;--ink:#111111;--card-bg:#FFFFFF;--soft:#EAE6DF;--muted:#555555;
     --yellow:#FFD93D;--blue:#59C3FF;--mint:#5BE7A9;--coral:#FF7B72;--purple:#9F7AEA;
+    --shadow-c:17,17,17;--border:3px;
+  }
+  body.theme-dark{
+    --bg:#08080A;--ink:#FFFFFF;--card-bg:#111115;--soft:#1B1B22;--muted:#B8B8C2;
     --shadow-c:255,255,255;--border:2px;
   }
   *{box-sizing:border-box;}
@@ -92,13 +96,16 @@
   }
 </style>
 </head>
-<body>
+<body class="theme-light">
 
 <div id="authGate" class="auth-wrap">
   <div class="card">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-      <span class="pill pill-yel">COMMAND CENTER</span>
-      <span class="mono" style="font-size:12px;color:var(--muted);">Life OS Help Desk</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="pill pill-yel">COMMAND CENTER</span>
+        <span class="mono" style="font-size:12px;color:var(--muted);">Life OS Help Desk</span>
+      </div>
+      <button class="btn" id="authThemeBtn" type="button">Theme</button>
     </div>
     <h2 style="margin-bottom:6px;">Admin Sign In</h2>
     <p style="font-size:13px;color:var(--muted);margin:0 0 16px;">Sign in with your administrator account to manage Aurora Life OS.</p>
@@ -149,7 +156,10 @@
         <h1 id="secTitle">Overview Command Center</h1>
         <div class="mono" style="font-size:12px;color:var(--muted);" id="lastSyncLabel">Connected to Supabase</div>
       </div>
-      <button class="btn btn-mint" id="refreshAllBtn" type="button">Refresh Live Data</button>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn" id="adminThemeBtn" type="button">Theme</button>
+        <button class="btn btn-mint" id="refreshAllBtn" type="button">Refresh Live Data</button>
+      </div>
     </div>
 
     <!-- 1. OVERVIEW -->
@@ -859,6 +869,19 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   await enterAdmin(data.user);
 });
 document.getElementById('signOutBtn').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+
+function applyAdminTheme(mode){
+  document.body.classList.toggle('theme-dark', mode === 'dark');
+  document.body.classList.toggle('theme-light', mode !== 'dark');
+  localStorage.setItem('aurora_admin_theme', mode);
+}
+if (localStorage.getItem('aurora_admin_theme') === 'dark') applyAdminTheme('dark');
+['authThemeBtn','adminThemeBtn'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', () => {
+    applyAdminTheme(document.body.classList.contains('theme-dark') ? 'light' : 'dark');
+  });
+});
 
 init();
 </script>
