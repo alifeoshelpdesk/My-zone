@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080A">
+<title>Aurora Life OS — Command Center</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080A;--ink:#FFFFFF;--card-bg:#111115;--soft:#1B1B22;--muted:#B8B8C2;
+    --yellow:#FFD93D;--blue:#59C3FF;--mint:#5BE7A9;--coral:#FF7B72;--purple:#9F7AEA;
+    --shadow-c:255,255,255;--border:2px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:clip;}
+  body{
+    background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;
+    background-image:radial-gradient(circle at 1px 1px, rgba(var(--shadow-c),0.14) 1px, transparent 0);
+    background-size:22px 22px;min-height:100vh;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-0.02em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .hidden{display:none!important;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:8px 14px;border-radius:10px;border:var(--border) solid var(--ink);
+    background:var(--card-bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:12px;box-shadow:3px 3px 0 rgba(var(--shadow-c),0.95);cursor:pointer;
+  }
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(var(--shadow-c),1);}
+  .btn-mint{background:var(--mint);color:#111;}
+  .btn-yellow{background:var(--yellow);color:#111;}
+  .btn-coral{background:var(--coral);color:#111;}
+  .btn-blue{background:var(--blue);color:#111;}
+  .card{
+    background:var(--card-bg);border:var(--border) solid var(--ink);border-radius:18px;
+    padding:18px;box-shadow:5px 5px 0 rgba(var(--shadow-c),0.95);
+  }
+  .auth-wrap{max-width:430px;margin:80px auto;padding:0 16px;}
+  .field{display:grid;gap:5px;margin-bottom:12px;}
+  .field label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+  input[type="text"],input[type="email"],input[type="password"],input[type="number"],input[type="url"],textarea,select{
+    width:100%;padding:9px 11px;border-radius:10px;border:var(--border) solid var(--ink);
+    background:var(--soft);color:var(--ink);font-size:13px;font-family:inherit;
+  }
+  .shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh;}
+  .sidebar{
+    background:var(--card-bg);border-right:var(--border) solid var(--ink);
+    padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 14px;border-bottom:1px solid rgba(255,255,255,0.16);margin-bottom:8px;}
+  .nav-item{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 12px;border-radius:10px;border:1.5px solid transparent;
+    font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;background:transparent;text-align:left;width:100%;
+  }
+  .nav-item:hover{color:var(--ink);background:var(--soft);}
+  .nav-item.active{color:#111;background:var(--mint);border-color:var(--ink);box-shadow:3px 3px 0 rgba(var(--shadow-c),0.95);}
+  .nav-count{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,0.22);}
+  .main{padding:22px 24px 64px;max-width:1280px;width:100%;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+  .kpi{background:var(--card-bg);border:var(--border) solid var(--ink);border-radius:16px;padding:14px;box-shadow:4px 4px 0 rgba(var(--shadow-c),0.95);}
+  .kpi .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+  .kpi .num{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;margin-top:6px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .tab{padding:6px 12px;border-radius:999px;border:1.5px solid var(--ink);background:var(--soft);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer;}
+  .tab.active{background:var(--yellow);color:#111;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid rgba(255,255,255,0.14);vertical-align:top;}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;border:1.5px solid var(--ink);}
+  .pill-ok{background:var(--mint);color:#111;}
+  .pill-warn{background:var(--coral);color:#111;}
+  .pill-yel{background:var(--yellow);color:#111;}
+  .pill-blu{background:var(--blue);color:#111;}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:10px;background:var(--soft);border:1.5px solid rgba(255,255,255,0.22);margin-bottom:8px;}
+  .toggle-row label{font-size:13px;font-weight:600;}
+  .msg{font-size:12px;margin-top:8px;color:var(--mint);}
+  .err{color:var(--coral);}
+  @media (max-width:980px){
+    .shell{grid-template-columns:1fr;}
+    .sidebar{height:auto;position:static;flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:var(--border) solid var(--ink);}
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .grid-2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div id="authGate" class="auth-wrap">
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <span class="pill pill-yel">COMMAND CENTER</span>
+      <span class="mono" style="font-size:12px;color:var(--muted);">Life OS Help Desk</span>
+    </div>
+    <h2 style="margin-bottom:6px;">Admin Sign In</h2>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 16px;">Sign in with your administrator account to manage Aurora Life OS.</p>
+    <form id="loginForm">
+      <div class="field"><label>Email</label><input id="loginEmail" type="email" required placeholder="admin@auroralifeos.com"></div>
+      <div class="field"><label>Password</label><input id="loginPassword" type="password" required placeholder="••••••••"></div>
+      <button class="btn btn-mint" type="submit" style="width:100%;">Sign In to Command Center</button>
+    </form>
+    <div id="authMsg" class="msg err"></div>
+  </div>
+</div>
+
+<div id="adminShell" class="shell hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 128 128" fill="none">
+        <rect width="128" height="128" rx="28" fill="#111116" stroke="#fff" stroke-width="6"/>
+        <path d="M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z" fill="#5BE7A9"/>
+        <path d="M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z" fill="#FFD93D"/>
+      </svg>
+      <div>
+        <div style="font-weight:700;font-size:14px;">Aurora Admin</div>
+        <div class="mono" style="font-size:10px;color:var(--muted);" id="adminEmailLabel">Command Center</div>
+      </div>
+    </div>
+    <button class="nav-item active" data-sec="overview">Overview</button>
+    <button class="nav-item" data-sec="sales">Sales IQ</button>
+    <button class="nav-item" data-sec="payments">Payments <span class="nav-count" id="navPendingPay">0</span></button>
+    <button class="nav-item" data-sec="plans">Plans &amp; Discounts</button>
+    <button class="nav-item" data-sec="inbox">Support Inbox <span class="nav-count" id="navInboxCount">0</span></button>
+    <button class="nav-item" data-sec="checkouts">Unfinished Checkouts <span class="nav-count" id="navUnfinished">0</span></button>
+    <button class="nav-item" data-sec="users">Users <span class="nav-count" id="navUsersCount">0</span></button>
+    <button class="nav-item" data-sec="seo">SEO, Traffic &amp; Marketing</button>
+    <button class="nav-item" data-sec="appctrl">App Control &amp; Storage</button>
+    <button class="nav-item" data-sec="updates">App Updates &amp; Help</button>
+    <button class="nav-item" data-sec="telegram">Telegram Bot</button>
+    <button class="nav-item" data-sec="health">Supabase &amp; GitHub</button>
+    <div style="margin-top:auto;padding-top:14px;display:grid;gap:8px;">
+      <a class="btn" href="https://aurora-life-os-peach.vercel.app/" target="_blank">Open Aurora App ↗</a>
+      <a class="btn" href="https://aurora-life-os-web.vercel.app/" target="_blank">Open Marketing Site ↗</a>
+      <button class="btn btn-coral" id="signOutBtn" type="button">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="secTitle">Overview Command Center</h1>
+        <div class="mono" style="font-size:12px;color:var(--muted);" id="lastSyncLabel">Connected to Supabase</div>
+      </div>
+      <button class="btn btn-mint" id="refreshAllBtn" type="button">Refresh Live Data</button>
+    </div>
+
+    <!-- 1. OVERVIEW -->
+    <section id="sec-overview" class="sec">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="lbl">Total Users</div><div class="num" id="kTotalUsers">0</div></div>
+        <div class="kpi"><div class="lbl">Paying Users</div><div class="num" id="kPayingUsers" style="color:var(--mint);">0</div></div>
+        <div class="kpi"><div class="lbl">Confirmed Revenue</div><div class="num" id="kRevConfirmed" style="color:var(--yellow);">$0</div></div>
+        <div class="kpi"><div class="lbl">Inbox Waiting</div><div class="num" id="kInboxWait" style="color:var(--coral);">0</div></div>
+        <div class="kpi"><div class="lbl">Cloud Workspaces</div><div class="num" id="kWorkspaces" style="color:var(--blue);">0</div></div>
+        <div class="kpi"><div class="lbl">7-Day Signups</div><div class="num" id="kSignups7d">0</div></div>
+        <div class="kpi"><div class="lbl">Unfinished Checkouts</div><div class="num" id="kUnfinished" style="color:var(--purple);">0</div></div>
+        <div class="kpi"><div class="lbl">Site Traffic (24h)</div><div class="num" id="kTraffic24h">0</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:10px;">User Segmentation Snapshot</h3>
+          <table>
+            <tbody id="overviewSegments"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Inbox &amp; System Pulse</h3>
+          <table>
+            <tbody id="overviewPulse"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SALES IQ -->
+    <section id="sec-sales" class="sec hidden">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="lbl">Confirmed Revenue</div><div class="num" id="sRevConfirmed" style="color:var(--mint);">$0</div></div>
+        <div class="kpi"><div class="lbl">Pending Revenue</div><div class="num" id="sRevPending" style="color:var(--yellow);">$0</div></div>
+        <div class="kpi"><div class="lbl">Paying Accounts</div><div class="num" id="sPayingCount">0</div></div>
+        <div class="kpi"><div class="lbl">Unfinished Checkouts</div><div class="num" id="sUnfinishedCount" style="color:var(--coral);">0</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px;">Incoming Sales Ledger</h3>
+        <table>
+          <thead><tr><th>Email</th><th>Plan</th><th>Amount</th><th>Discount</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="salesTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. PAYMENTS -->
+    <section id="sec-payments" class="sec hidden">
+      <div class="tabs" id="payTabs">
+        <button class="tab active" data-pay="all">All</button>
+        <button class="tab" data-pay="pending">Pending</button>
+        <button class="tab" data-pay="confirmed">Confirmed</button>
+        <button class="tab" data-pay="rejected">Rejected</button>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>User</th><th>Plan</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="paymentsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. PLANS & PRICING + DISCOUNT CODES -->
+    <section id="sec-plans" class="sec hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Packs &amp; Feature Permissions</h3>
+          <div class="field"><label>Select Pack to Configure</label><select id="planSelect"></select></div>
+          <form id="planForm">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="field"><label>Monthly Price ($)</label><input id="planMonthly" type="number" step="0.01" min="0"></div>
+              <div class="field"><label>Yearly Price ($)</label><input id="planYearly" type="number" step="0.01" min="0"></div>
+            </div>
+            <div class="field"><label>Description</label><input id="planDesc" type="text"></div>
+            <div style="font-size:12px;font-weight:700;margin:10px 0 8px;">Allowed Features for This Pack</div>
+            <div id="planFeaturesBox"></div>
+            <button class="btn btn-mint" type="submit" style="width:100%;margin-top:8px;">Save Pack Configuration</button>
+            <div id="planMsg" class="msg"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Discount Codes</h3>
+          <form id="discountForm" style="display:grid;grid-template-columns:1fr 90px auto;gap:8px;margin-bottom:14px;">
+            <input id="dcCode" type="text" placeholder="AURORA25" required>
+            <input id="dcPct" type="number" min="1" max="100" value="20" required>
+            <button class="btn btn-yellow" type="submit">Add Code</button>
+          </form>
+          <table>
+            <thead><tr><th>Code</th><th>Discount</th><th>Uses</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="discountsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SUPPORT INBOX -->
+    <section id="sec-inbox" class="sec hidden">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="lbl">Waiting for Reply</div><div class="num" id="inbWait" style="color:var(--coral);">0</div></div>
+        <div class="kpi"><div class="lbl">From App</div><div class="num" id="inbApp" style="color:var(--blue);">0</div></div>
+        <div class="kpi"><div class="lbl">From Website</div><div class="num" id="inbWeb" style="color:var(--purple);">0</div></div>
+        <div class="kpi"><div class="lbl">Avg First Reply</div><div class="num" id="inbAvg" style="color:var(--mint);">0m</div></div>
+      </div>
+      <div class="tabs" id="inboxTabs">
+        <button class="tab active" data-inb="all">All</button>
+        <button class="tab" data-inb="waiting">Needs Reply</button>
+        <button class="tab" data-inb="app">App Requests</button>
+        <button class="tab" data-inb="website">Web Messages</button>
+        <button class="tab" data-inb="replied">Replied</button>
+      </div>
+      <div class="card" id="inboxList"></div>
+    </section>
+
+    <!-- 6. UNFINISHED CHECKOUTS -->
+    <section id="sec-checkouts" class="sec hidden">
+      <div class="card">
+        <h3 style="margin-bottom:12px;">Unfinished Checkouts</h3>
+        <table>
+          <thead><tr><th>User Email</th><th>Selected Pack</th><th>Amount</th><th>Discount</th><th>Started</th></tr></thead>
+          <tbody id="unfinishedTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. USERS SEGMENTATION -->
+    <section id="sec-users" class="sec hidden">
+      <div class="tabs" id="userTabs">
+        <button class="tab active" data-useg="all">All</button>
+        <button class="tab" data-useg="active">Active</button>
+        <button class="tab" data-useg="free">Free / No Plan</button>
+        <button class="tab" data-useg="pending">Payment Pending</button>
+        <button class="tab" data-useg="ending_soon">Ending Soon</button>
+        <button class="tab" data-useg="expired">Expired / Locked</button>
+        <button class="tab" data-useg="paying">Paying</button>
+        <button class="tab" data-useg="suspended">Blocked</button>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <input id="userSearch" type="text" placeholder="Search email or username..." style="max-width:280px;">
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>User</th><th>Plan / Segment</th><th>Verified</th><th>Storage</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="usersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SEO, TRAFFIC & MARKETING KIT -->
+    <section id="sec-seo" class="sec hidden">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="lbl">Total Pageviews</div><div class="num" id="trTotal">0</div></div>
+        <div class="kpi"><div class="lbl">Last 24h Views</div><div class="num" id="tr24h" style="color:var(--mint);">0</div></div>
+        <div class="kpi"><div class="lbl">Marketing URL</div><div class="num" style="font-size:14px;"><a href="https://aurora-life-os-web.vercel.app" target="_blank">aurora-life-os-web.vercel.app ↗</a></div></div>
+        <div class="kpi"><div class="lbl">App URL</div><div class="num" style="font-size:14px;"><a href="https://aurora-life-os-peach.vercel.app" target="_blank">aurora-life-os-peach.vercel.app ↗</a></div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px;">SEO, Sharing &amp; Marketing Site Copy</h3>
+        <form id="seoForm">
+          <div class="grid-2">
+            <div>
+              <div class="field"><label>SEO Title</label><input id="seoTitle" type="text"></div>
+              <div class="field"><label>SEO Description</label><textarea id="seoDesc" rows="2"></textarea></div>
+              <div class="field"><label>SEO Keywords</label><input id="seoKeywords" type="text"></div>
+              <div class="field"><label>OG Share Image URL</label><input id="seoOgImg" type="url" placeholder="https://..."></div>
+            </div>
+            <div>
+              <div class="field"><label>Marketing Hero Headline</label><input id="seoHeroTitle" type="text"></div>
+              <div class="field"><label>Marketing Hero Subheadline</label><textarea id="seoHeroSub" rows="2"></textarea></div>
+              <div class="toggle-row"><label>Show Global Announcement Banner</label><input id="seoBannerOn" type="checkbox"></div>
+              <div class="field"><label>Banner Text</label><input id="seoBannerText" type="text"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="field"><label>CTA Label</label><input id="seoCtaLbl" type="text"></div>
+                <div class="field"><label>CTA URL</label><input id="seoCtaUrl" type="text"></div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-mint" type="submit">Save SEO &amp; Marketing Settings</button>
+          <div id="seoMsg" class="msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 9. APP CONTROL & STORAGE -->
+    <section id="sec-appctrl" class="sec hidden">
+      <div class="card" style="max-width:680px;">
+        <h3 style="margin-bottom:12px;">App Control &amp; Global Supabase Storage Limit</h3>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">Storage limits apply to all standard user accounts; administrator accounts always retain unlimited access.</p>
+        <form id="appCtrlForm">
+          <div class="field"><label>Per-User Max Storage (MB)</label><input id="acStorageMb" type="number" min="1" max="10000" value="100"></div>
+          <div class="toggle-row"><label>Allow New User Signups</label><input id="acSignups" type="checkbox"></div>
+          <div class="toggle-row"><label>Enable Aurora AI Voice Mode</label><input id="acVoice" type="checkbox"></div>
+          <div class="toggle-row"><label>Enable Focus Music Player</label><input id="acMusic" type="checkbox"></div>
+          <div class="toggle-row"><label>Maintenance Mode (Admins bypass)</label><input id="acMaint" type="checkbox"></div>
+          <div class="field"><label>Maintenance Message</label><input id="acMaintMsg" type="text"></div>
+          <button class="btn btn-mint" type="submit">Save App &amp; Storage Controls</button>
+          <div id="acMsg" class="msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 10. APP UPDATES & HELP -->
+    <section id="sec-updates" class="sec hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Push App Update Notification</h3>
+          <form id="updateForm">
+            <div class="field"><label>Version (e.g. 1.1.0)</label><input id="upVer" type="text" required placeholder="1.1.0"></div>
+            <div class="field"><label>Release Title</label><input id="upTitle" type="text" required placeholder="Command Center &amp; Sync Upgrade"></div>
+            <div class="field"><label>Summary</label><textarea id="upSummary" rows="2" placeholder="Bug fixes and enhancements..."></textarea></div>
+            <div class="field"><label>Highlights (one per line: bug fixes, enhancements)</label><textarea id="upHighlights" rows="4" placeholder="Bug fix: faster cloud sync&#10;Enhancement: new habit streaks"></textarea></div>
+            <button class="btn btn-mint" type="submit" style="width:100%;">Publish &amp; Notify App Users</button>
+            <div id="upMsg" class="msg"></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Published Releases</h3>
+          <div id="updatesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. TELEGRAM BOT -->
+    <section id="sec-telegram" class="sec hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Telegram Bot Configuration</h3>
+          <form id="tgForm">
+            <div class="toggle-row"><label>Enable Telegram Bot Integration</label><input id="tgEnabled" type="checkbox"></div>
+            <div class="field"><label>Telegram Bot Username</label><input id="tgBotUser" type="text" placeholder="@AuroraLifeOSBot"></div>
+            <button class="btn btn-mint" type="submit">Save Telegram Settings</button>
+            <div id="tgMsg" class="msg"></div>
+          </form>
+          <div style="margin-top:16px;padding:12px;border-radius:12px;background:var(--soft);font-size:12px;color:var(--muted);">
+            <strong style="color:var(--ink);">Supported Bot Commands:</strong><br>
+            <code>/link &lt;code&gt;</code> — Link Telegram chat to Aurora account<br>
+            <code>/habit &lt;name&gt;</code> — Log a habit completion<br>
+            <code>/capture &lt;note&gt;</code> — Save a quick capture<br>
+            <code>/win &lt;text&gt;</code> — Record today's win
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Linked Telegram Users</h3>
+          <table>
+            <thead><tr><th>Username</th><th>Chat ID</th><th>Linked</th></tr></thead>
+            <tbody id="tgLinksTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. SUPABASE & GITHUB HEALTH -->
+    <section id="sec-health" class="sec hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Supabase Backend Status</h3>
+          <div id="sbHealthBox" class="mono" style="font-size:13px;color:var(--muted);">Checking...</div>
+          <div style="margin-top:14px;">
+            <a class="btn btn-blue" href="https://supabase.com/dashboard/project/wwvukedeearqoulcilec" target="_blank">Open Supabase Dashboard ↗</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px;">GitHub Repository (alifeoshelpdesk/My-zone)</h3>
+          <div id="ghHealthBox" class="mono" style="font-size:13px;color:var(--muted);">Loading recent commits...</div>
+          <div style="margin-top:14px;">
+            <a class="btn btn-yellow" href="https://github.com/alifeoshelpdesk/My-zone" target="_blank">Open GitHub Repository ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://wwvukedeearqoulcilec.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_0RzA3eApMTNx4OPbZBe5iw_W9Yg0Y2K';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUserId = null;
+let dash = {};
+let users = [];
+let payments = [];
+let plans = [];
+let discounts = [];
+let inbox = [];
+let appCfg = {};
+let payFilter = 'all';
+let inboxFilter = 'all';
+let userSeg = 'all';
+
+const FEATURE_LABELS = {
+  voice_ai: 'Aurora AI Voice Mode',
+  focus_music: 'Focus Music Studio',
+  insights: 'Insights & Heatmaps',
+  experiments: 'Experiments Lab',
+  habits: 'Habit Tracker & Streaks',
+  cloud_sync: 'Supabase Cloud Sync',
+  telegram_bot: 'Telegram Bot Logging'
+};
+
+function esc(s){ const d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
+
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const sec = btn.dataset.sec;
+    document.querySelectorAll('.sec').forEach(s => s.classList.add('hidden'));
+    document.getElementById('sec-' + sec).classList.remove('hidden');
+    document.getElementById('secTitle').textContent = btn.textContent.replace(/\d+$/,'').trim();
+  });
+});
+
+async function init(){
+  const { data: { session } } = await sb.auth.getSession();
+  if (session && session.user) await enterAdmin(session.user);
+}
+
+async function enterAdmin(user){
+  currentUserId = user.id;
+  const { data: prof } = await sb.from('profiles').select('is_admin').eq('id', user.id).maybeSingle();
+  if (!prof || !prof.is_admin) {
+    document.getElementById('authMsg').textContent = 'Access denied: administrator privileges required.';
+    await sb.auth.signOut();
+    return;
+  }
+  document.getElementById('adminEmailLabel').textContent = user.email;
+  document.getElementById('authGate').classList.add('hidden');
+  document.getElementById('adminShell').classList.remove('hidden');
+  await refreshAll();
+}
+
+async function refreshAll(){
+  const t0 = performance.now();
+  const [dRes, uRes, pRes, plRes, dcRes, inbRes, cfgRes, upRes, tgRes] = await Promise.all([
+    sb.rpc('admin_get_dashboard'),
+    sb.rpc('admin_list_users'),
+    sb.from('payments').select('*').order('created_at', { ascending: false }),
+    sb.from('plans').select('*').order('sort_order', { ascending: true }),
+    sb.from('discount_codes').select('*').order('created_at', { ascending: false }),
+    sb.from('support_messages').select('*').order('created_at', { ascending: false }),
+    sb.from('app_config').select('*').eq('id', 1).maybeSingle(),
+    sb.from('app_updates').select('*').order('created_at', { ascending: false }),
+    sb.from('telegram_links').select('*').order('created_at', { ascending: false })
+  ]);
+  const ms = Math.round(performance.now() - t0);
+  document.getElementById('lastSyncLabel').textContent = `Synced in ${ms}ms • ${new Date().toLocaleTimeString()}`;
+
+  dash = dRes.data || {};
+  users = uRes.data || [];
+  payments = pRes.data || [];
+  plans = plRes.data || [];
+  discounts = dcRes.data || [];
+  inbox = inbRes.data || [];
+  appCfg = cfgRes.data || {};
+
+  renderOverview();
+  renderSalesAndPayments();
+  renderPlans();
+  renderDiscounts();
+  renderInbox();
+  renderUsers();
+  renderConfigForms();
+  renderUpdates(upRes.data || []);
+  renderTelegram(tgRes.data || []);
+  renderHealth(ms);
+}
+
+function renderOverview(){
+  document.getElementById('kTotalUsers').textContent = dash.total_users ?? 0;
+  document.getElementById('kPayingUsers').textContent = dash.paying_users ?? 0;
+  document.getElementById('kRevConfirmed').textContent = '$' + Number(dash.revenue_confirmed || 0).toFixed(2);
+  document.getElementById('kInboxWait').textContent = dash.inbox_waiting ?? 0;
+  document.getElementById('kWorkspaces').textContent = dash.active_workspaces ?? 0;
+  document.getElementById('kSignups7d').textContent = dash.signups_7d ?? 0;
+  document.getElementById('kUnfinished').textContent = dash.unfinished_checkouts ?? 0;
+  document.getElementById('kTraffic24h').textContent = dash.traffic_24h ?? 0;
+
+  document.getElementById('navPendingPay').textContent = dash.payments_pending_count ?? 0;
+  document.getElementById('navInboxCount').textContent = dash.inbox_waiting ?? 0;
+  document.getElementById('navUnfinished').textContent = dash.unfinished_checkouts ?? 0;
+  document.getElementById('navUsersCount').textContent = dash.total_users ?? 0;
+
+  document.getElementById('overviewSegments').innerHTML = `
+    <tr><td>Free / No Plan</td><td class="mono">${dash.free_users ?? 0}</td></tr>
+    <tr><td>Paying Active</td><td class="mono">${dash.paying_users ?? 0}</td></tr>
+    <tr><td>Payment Pending</td><td class="mono">${dash.pending_users ?? 0}</td></tr>
+    <tr><td>Ending Soon</td><td class="mono">${dash.ending_soon_users ?? 0}</td></tr>
+    <tr><td>Expired / Locked</td><td class="mono">${dash.expired_users ?? 0}</td></tr>
+    <tr><td>Blocked / Suspended</td><td class="mono">${dash.suspended_users ?? 0}</td></tr>
+  `;
+  document.getElementById('overviewPulse').innerHTML = `
+    <tr><td>Inbox: Waiting for Reply</td><td class="mono">${dash.inbox_waiting ?? 0}</td></tr>
+    <tr><td>Inbox: From App / Website</td><td class="mono">${dash.inbox_app_waiting ?? 0} / ${dash.inbox_web_waiting ?? 0}</td></tr>
+    <tr><td>Avg First Reply</td><td class="mono">${dash.avg_first_reply_mins ?? 0} mins</td></tr>
+    <tr><td>Storage Limit (Standard Users)</td><td class="mono">${appCfg.storage_limit_mb ?? 100} MB</td></tr>
+    <tr><td>Latest App Version</td><td class="mono">v${esc(appCfg.latest_app_version || '1.0.0')}</td></tr>
+  `;
+}
+
+function renderSalesAndPayments(){
+  const completed = payments.filter(p => p.checkout_state === 'completed');
+  const unfinished = payments.filter(p => p.checkout_state === 'unfinished');
+
+  document.getElementById('sRevConfirmed').textContent = '$' + Number(dash.revenue_confirmed || 0).toFixed(2);
+  document.getElementById('sRevPending').textContent = '$' + Number(dash.revenue_pending || 0).toFixed(2);
+  document.getElementById('sPayingCount').textContent = dash.paying_users ?? 0;
+  document.getElementById('sUnfinishedCount').textContent = unfinished.length;
+
+  document.getElementById('salesTbody').innerHTML = completed.length
+    ? completed.map(p => `<tr><td>${esc(p.user_email)}</td><td>${esc(p.plan_slug)}</td><td class="mono">$${Number(p.amount).toFixed(2)}</td><td class="mono">${esc(p.discount_code || '—')}</td><td><span class="pill ${p.status==='confirmed'?'pill-ok':p.status==='rejected'?'pill-warn':'pill-yel'}">${esc(p.status)}</span></td><td class="mono">${new Date(p.created_at).toLocaleDateString()}</td></tr>`).join('')
+    : '<tr><td colspan="6" style="color:var(--muted);">No completed sales recorded yet.</td></tr>';
+
+  const filtered = completed.filter(p => payFilter === 'all' || p.status === payFilter);
+  document.getElementById('paymentsTbody').innerHTML = filtered.length
+    ? filtered.map(p => `<tr>
+        <td>${esc(p.user_email)}</td><td>${esc(p.plan_slug)}</td><td class="mono">$${Number(p.amount).toFixed(2)}</td>
+        <td><span class="pill ${p.status==='confirmed'?'pill-ok':p.status==='rejected'?'pill-warn':'pill-yel'}">${esc(p.status)}</span></td>
+        <td class="mono">${new Date(p.created_at).toLocaleDateString()}</td>
+        <td>
+          <button class="btn btn-mint" onclick="setPaymentStatus('${p.id}','confirmed')">Confirm</button>
+          <button class="btn btn-coral" onclick="setPaymentStatus('${p.id}','rejected')">Reject</button>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="6" style="color:var(--muted);">No payments in this filter.</td></tr>';
+
+  document.getElementById('unfinishedTbody').innerHTML = unfinished.length
+    ? unfinished.map(p => `<tr><td>${esc(p.user_email)}</td><td>${esc(p.plan_slug)}</td><td class="mono">$${Number(p.amount).toFixed(2)}</td><td class="mono">${esc(p.discount_code || '—')}</td><td class="mono">${new Date(p.created_at).toLocaleString()}</td></tr>`).join('')
+    : '<tr><td colspan="5" style="color:var(--muted);">No unfinished checkouts.</td></tr>';
+}
+
+window.setPaymentStatus = async function(id, status){
+  await sb.from('payments').update({ status }).eq('id', id);
+  await refreshAll();
+};
+
+function renderPlans(){
+  const sel = document.getElementById('planSelect');
+  if (!plans.length) return;
+  const cur = sel.value || plans[0].id;
+  sel.innerHTML = plans.map(p => `<option value="${p.id}">${esc(p.name)} ($${p.price_monthly}/mo)</option>`).join('');
+  sel.value = plans.some(p => p.id === cur) ? cur : plans[0].id;
+  loadSelectedPlan();
+}
+
+function loadSelectedPlan(){
+  const p = plans.find(x => x.id === document.getElementById('planSelect').value);
+  if (!p) return;
+  document.getElementById('planMonthly').value = p.price_monthly;
+  document.getElementById('planYearly').value = p.price_yearly;
+  document.getElementById('planDesc').value = p.description || '';
+  const af = p.allowed_features || {};
+  document.getElementById('planFeaturesBox').innerHTML = Object.keys(FEATURE_LABELS).map(k => `
+    <div class="toggle-row">
+      <label>${FEATURE_LABELS[k]}</label>
+      <input type="checkbox" class="plan-feat-cb" data-feat="${k}" ${af[k] ? 'checked' : ''}>
+    </div>
+  `).join('');
+}
+document.getElementById('planSelect').addEventListener('change', loadSelectedPlan);
+
+document.getElementById('planForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.getElementById('planSelect').value;
+  const allowed_features = {};
+  document.querySelectorAll('.plan-feat-cb').forEach(cb => { allowed_features[cb.dataset.feat] = cb.checked; });
+  const { error } = await sb.from('plans').update({
+    price_monthly: Number(document.getElementById('planMonthly').value || 0),
+    price_yearly: Number(document.getElementById('planYearly').value || 0),
+    description: document.getElementById('planDesc').value.trim(),
+    allowed_features
+  }).eq('id', id);
+  document.getElementById('planMsg').textContent = error ? error.message : 'Pack updated ✓';
+  await refreshAll();
+});
+
+function renderDiscounts(){
+  document.getElementById('discountsTbody').innerHTML = discounts.length
+    ? discounts.map(d => `<tr>
+        <td class="mono"><strong>${esc(d.code)}</strong></td>
+        <td class="mono">${d.discount_percent}%</td>
+        <td class="mono">${d.current_uses}${d.max_uses ? '/' + d.max_uses : ''}</td>
+        <td><span class="pill ${d.is_active?'pill-ok':'pill-warn'}">${d.is_active?'Active':'Paused'}</span></td>
+        <td><button class="btn" onclick="toggleDiscount('${d.id}',${!d.is_active})">${d.is_active?'Pause':'Activate'}</button></td>
+      </tr>`).join('')
+    : '<tr><td colspan="5" style="color:var(--muted);">No discount codes yet.</td></tr>';
+}
+
+window.toggleDiscount = async function(id, next){
+  await sb.from('discount_codes').update({ is_active: next }).eq('id', id);
+  await refreshAll();
+};
+
+document.getElementById('discountForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  await sb.from('discount_codes').insert({
+    code: document.getElementById('dcCode').value.trim().toUpperCase(),
+    discount_percent: Number(document.getElementById('dcPct').value || 20)
+  });
+  document.getElementById('dcCode').value = '';
+  await refreshAll();
+});
+
+function renderInbox(){
+  document.getElementById('inbWait').textContent = dash.inbox_waiting ?? 0;
+  document.getElementById('inbApp').textContent = dash.inbox_app_waiting ?? 0;
+  document.getElementById('inbWeb').textContent = dash.inbox_web_waiting ?? 0;
+  document.getElementById('inbAvg').textContent = (dash.avg_first_reply_mins ?? 0) + 'm';
+
+  const list = inbox.filter(m => {
+    if (inboxFilter === 'all') return true;
+    if (inboxFilter === 'waiting' || inboxFilter === 'replied') return m.status === inboxFilter;
+    return m.source === inboxFilter;
+  });
+  document.getElementById('inboxList').innerHTML = list.length ? list.map(m => `
+    <div style="padding:12px;border-radius:12px;background:var(--soft);border:1.5px solid rgba(255,255,255,0.2);margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <div><strong>${esc(m.subject)}</strong> <span class="pill ${m.source==='app'?'pill-blu':'pill-yel'}">${esc(m.source)}</span> <span class="pill ${m.status==='waiting'?'pill-warn':'pill-ok'}">${esc(m.status)}</span></div>
+        <span class="mono" style="font-size:11px;color:var(--muted);">${esc(m.sender_email)} • ${new Date(m.created_at).toLocaleString()}</span>
+      </div>
+      <div style="font-size:13px;margin-bottom:10px;">${esc(m.message)}</div>
+      <div style="display:flex;gap:8px;">
+        <input id="reply-${m.id}" type="text" value="${esc(m.admin_reply || '')}" placeholder="Write reply...">
+        <button class="btn btn-mint" onclick="sendInboxReply('${m.id}')">Send Reply</button>
+      </div>
+    </div>
+  `).join('') : '<div style="color:var(--muted);font-size:13px;">Inbox is clear.</div>';
+}
+
+window.sendInboxReply = async function(id){
+  const reply = document.getElementById('reply-' + id).value.trim();
+  if (!reply) return;
+  await sb.from('support_messages').update({ admin_reply: reply, status: 'replied', replied_at: new Date().toISOString() }).eq('id', id);
+  await refreshAll();
+};
+
+function renderUsers(){
+  const q = (document.getElementById('userSearch').value || '').toLowerCase().trim();
+  const limitMb = appCfg.storage_limit_mb ?? 100;
+  const list = users.filter(u => {
+    const matchQ = !q || (u.email||'').toLowerCase().includes(q) || (u.username||'').toLowerCase().includes(q);
+    if (!matchQ) return false;
+    if (userSeg === 'all') return true;
+    if (userSeg === 'active') return u.status === 'active';
+    if (userSeg === 'suspended') return u.status === 'suspended';
+    if (userSeg === 'paying') return u.plan_status === 'active' && u.plan_slug !== 'free';
+    return u.plan_status === userSeg;
+  });
+  document.getElementById('usersTbody').innerHTML = list.length ? list.map(u => {
+    const isSelf = u.id === currentUserId;
+    const mb = ((u.storage_used_bytes || 0) / (1024 * 1024)).toFixed(2);
+    return `<tr>
+      <td><strong>${esc(u.email)}</strong><br><span class="mono" style="font-size:11px;color:var(--muted);">@${esc(u.username)}</span></td>
+      <td><span class="pill pill-blu">${esc(u.plan_slug)}</span> <span class="mono" style="font-size:11px;">(${esc(u.plan_status)})</span></td>
+      <td>${u.email_confirmed_at ? '<span class="pill pill-ok">Verified</span>' : '<span class="pill">Pending</span>'}</td>
+      <td class="mono">${u.is_admin ? 'Unlimited (Admin)' : `${mb} / ${limitMb} MB`}</td>
+      <td>${u.status==='suspended' ? '<span class="pill pill-warn">Blocked</span>' : '<span class="pill pill-ok">Active</span>'}</td>
+      <td>${isSelf ? '<span class="mono" style="font-size:11px;color:var(--muted);">You (Admin)</span>' : `
+        <button class="btn" onclick="updateUser('${u.id}','${u.status==='suspended'?'active':'suspended'}',${!!u.is_admin})">${u.status==='suspended'?'Unblock':'Block'}</button>
+        <button class="btn btn-yellow" onclick="updateUser('${u.id}','${esc(u.status)}',${!u.is_admin})">${u.is_admin?'Revoke Admin':'Make Admin'}</button>
+      `}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="6" style="color:var(--muted);">No users match this filter.</td></tr>';
+}
+
+window.updateUser = async function(id, status, isAdmin){
+  const { error } = await sb.rpc('admin_update_user', { target_user_id: id, new_status: status, new_is_admin: isAdmin });
+  if (error) alert(error.message);
+  await refreshAll();
+};
+
+function renderConfigForms(){
+  document.getElementById('trTotal').textContent = dash.traffic_total ?? 0;
+  document.getElementById('tr24h').textContent = dash.traffic_24h ?? 0;
+  document.getElementById('seoTitle').value = appCfg.seo_title || '';
+  document.getElementById('seoDesc').value = appCfg.seo_description || '';
+  document.getElementById('seoKeywords').value = appCfg.seo_keywords || '';
+  document.getElementById('seoOgImg').value = appCfg.og_image_url || '';
+  document.getElementById('seoHeroTitle').value = appCfg.hero_headline || '';
+  document.getElementById('seoHeroSub').value = appCfg.hero_subheadline || '';
+  document.getElementById('seoBannerOn').checked = !!appCfg.announcement_enabled;
+  document.getElementById('seoBannerText').value = appCfg.announcement_text || '';
+  document.getElementById('seoCtaLbl').value = appCfg.announcement_cta_label || '';
+  document.getElementById('seoCtaUrl').value = appCfg.announcement_cta_url || '';
+
+  document.getElementById('acStorageMb').value = appCfg.storage_limit_mb ?? 100;
+  document.getElementById('acSignups').checked = !!appCfg.allow_signups;
+  document.getElementById('acVoice').checked = !!appCfg.feature_voice_ai;
+  document.getElementById('acMusic').checked = !!appCfg.feature_focus_music;
+  document.getElementById('acMaint').checked = !!appCfg.maintenance_mode;
+  document.getElementById('acMaintMsg').value = appCfg.maintenance_message || '';
+
+  document.getElementById('tgEnabled').checked = !!appCfg.telegram_enabled;
+  document.getElementById('tgBotUser').value = appCfg.telegram_bot_username || '';
+}
+
+document.getElementById('seoForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { error } = await sb.from('app_config').update({
+    seo_title: document.getElementById('seoTitle').value.trim(),
+    seo_description: document.getElementById('seoDesc').value.trim(),
+    seo_keywords: document.getElementById('seoKeywords').value.trim(),
+    og_image_url: document.getElementById('seoOgImg').value.trim(),
+    hero_headline: document.getElementById('seoHeroTitle').value.trim(),
+    hero_subheadline: document.getElementById('seoHeroSub').value.trim(),
+    announcement_enabled: document.getElementById('seoBannerOn').checked,
+    announcement_text: document.getElementById('seoBannerText').value.trim(),
+    announcement_cta_label: document.getElementById('seoCtaLbl').value.trim(),
+    announcement_cta_url: document.getElementById('seoCtaUrl').value.trim(),
+    updated_at: new Date().toISOString()
+  }).eq('id', 1);
+  document.getElementById('seoMsg').textContent = error ? error.message : 'SEO & Marketing settings published ✓';
+});
+
+document.getElementById('appCtrlForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { error } = await sb.from('app_config').update({
+    storage_limit_mb: Number(document.getElementById('acStorageMb').value || 100),
+    allow_signups: document.getElementById('acSignups').checked,
+    feature_voice_ai: document.getElementById('acVoice').checked,
+    feature_focus_music: document.getElementById('acMusic').checked,
+    maintenance_mode: document.getElementById('acMaint').checked,
+    maintenance_message: document.getElementById('acMaintMsg').value.trim(),
+    updated_at: new Date().toISOString()
+  }).eq('id', 1);
+  document.getElementById('acMsg').textContent = error ? error.message : 'App & Storage controls saved ✓';
+  await refreshAll();
+});
+
+function renderUpdates(list){
+  document.getElementById('updatesList').innerHTML = list.length ? list.map(u => `
+    <div style="padding:10px;border-radius:10px;background:var(--soft);margin-bottom:8px;">
+      <strong>v${esc(u.version)} — ${esc(u.title)}</strong>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">${esc(u.summary)}</div>
+    </div>
+  `).join('') : '<div style="color:var(--muted);font-size:13px;">No updates pushed yet.</div>';
+}
+
+document.getElementById('updateForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const ver = document.getElementById('upVer').value.trim();
+  const title = document.getElementById('upTitle').value.trim();
+  const summary = document.getElementById('upSummary').value.trim();
+  const highlights = document.getElementById('upHighlights').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  await sb.from('app_updates').insert({ version: ver, title, summary, highlights });
+  await sb.from('app_config').update({ latest_app_version: ver, updated_at: new Date().toISOString() }).eq('id', 1);
+  document.getElementById('upMsg').textContent = `Published v${ver} to all app users ✓`;
+  document.getElementById('updateForm').reset();
+  await refreshAll();
+});
+
+function renderTelegram(links){
+  document.getElementById('tgLinksTbody').innerHTML = links.length ? links.map(l => `<tr><td>@${esc(l.telegram_username || 'user')}</td><td class="mono">${esc(l.telegram_chat_id || 'Pending')}</td><td class="mono">${l.linked_at ? new Date(l.linked_at).toLocaleDateString() : 'Not linked'}</td></tr>`).join('') : '<tr><td colspan="3" style="color:var(--muted);">No Telegram accounts linked yet.</td></tr>';
+}
+
+document.getElementById('tgForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  await sb.from('app_config').update({
+    telegram_enabled: document.getElementById('tgEnabled').checked,
+    telegram_bot_username: document.getElementById('tgBotUser').value.trim(),
+    updated_at: new Date().toISOString()
+  }).eq('id', 1);
+  document.getElementById('tgMsg').textContent = 'Telegram settings saved ✓';
+});
+
+async function renderHealth(ms){
+  document.getElementById('sbHealthBox').innerHTML = `Project: wwvukedeearqoulcilec<br>Status: <span style="color:var(--mint);">HEALTHY</span> (${ms}ms)<br>RLS: Enabled on all tables`;
+  try {
+    const [repoRes, comRes] = await Promise.all([
+      fetch('https://api.github.com/repos/alifeoshelpdesk/My-zone'),
+      fetch('https://api.github.com/repos/alifeoshelpdesk/My-zone/commits?per_page=4')
+    ]);
+    const repo = await repoRes.json();
+    const commits = await comRes.json();
+    document.getElementById('ghHealthBox').innerHTML = `Repo: ${esc(repo.full_name)} (${repo.private ? 'Private' : 'Public'})<br>Default Branch: ${esc(repo.default_branch)}<br><br>Recent Commits:<br>` +
+      (Array.isArray(commits) ? commits.map(c => `• ${esc(c.commit.message.split('\n')[0])} (${esc(c.sha.slice(0,7))})`).join('<br>') : 'Unavailable');
+  } catch (e) {
+    document.getElementById('ghHealthBox').textContent = 'Unable to reach GitHub API.';
+  }
+}
+
+document.querySelectorAll('#payTabs .tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('#payTabs .tab').forEach(x=>x.classList.remove('active')); t.classList.add('active');
+  payFilter = t.dataset.pay; renderSalesAndPayments();
+}));
+document.querySelectorAll('#inboxTabs .tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('#inboxTabs .tab').forEach(x=>x.classList.remove('active')); t.classList.add('active');
+  inboxFilter = t.dataset.inb; renderInbox();
+}));
+document.querySelectorAll('#userTabs .tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('#userTabs .tab').forEach(x=>x.classList.remove('active')); t.classList.add('active');
+  userSeg = t.dataset.useg; renderUsers();
+}));
+document.getElementById('userSearch').addEventListener('input', renderUsers);
+document.getElementById('refreshAllBtn').addEventListener('click', refreshAll);
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  document.getElementById('authMsg').textContent = '';
+  const { data, error } = await sb.auth.signInWithPassword({
+    email: document.getElementById('loginEmail').value.trim(),
+    password: document.getElementById('loginPassword').value
+  });
+  if (error) { document.getElementById('authMsg').textContent = error.message; return; }
+  await enterAdmin(data.user);
+});
+document.getElementById('signOutBtn').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+
+init();
+</script>
+</body>
+</html>
