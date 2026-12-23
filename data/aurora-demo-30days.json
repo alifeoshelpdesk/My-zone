@@ -1,0 +1,1925 @@
+{
+  "app": "aurora-mission-control",
+  "version": 1,
+  "exportedAt": "2026-12-20T16:31:47Z",
+  "state": {
+    "ideas": [
+      {
+        "id": 1,
+        "title": "Habit Stacking — Atomic Habits",
+        "category": "Mindset",
+        "status": "Completed",
+        "source": "Book",
+        "saved": "29 days ago",
+        "fav": true,
+        "createdAt": 1795257107383,
+        "statusChangedAt": 1797427907383,
+        "notes": "Link every new routine directly after an existing morning trigger.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Zettelkasten Evergreen Notes",
+        "category": "Learning",
+        "status": "Applied",
+        "source": "Article",
+        "saved": "28 days ago",
+        "fav": true,
+        "createdAt": 1795350707383,
+        "statusChangedAt": 1797258707383,
+        "notes": "Write atomic concept notes in your own words and link laterally.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Zone 2 Cardio Protocol",
+        "category": "Fitness",
+        "status": "Testing",
+        "source": "YouTube",
+        "saved": "27 days ago",
+        "fav": true,
+        "createdAt": 1795444307383,
+        "statusChangedAt": 1797514307383,
+        "notes": "45 min steady nasal-breathing pace 3x/week for mitochondrial base.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Index Fund Rebalancing Rule",
+        "category": "Finance",
+        "status": "Completed",
+        "source": "Twitter",
+        "saved": "26 days ago",
+        "fav": true,
+        "createdAt": 1795523507383,
+        "statusChangedAt": 1796747507383,
+        "notes": "Check drift every quarter; rebalance only when band exceeds 5%.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Prompt Chaining for Daily Triage",
+        "category": "AI",
+        "status": "Applied",
+        "source": "Article",
+        "saved": "25 days ago",
+        "fav": true,
+        "createdAt": 1795602707383,
+        "statusChangedAt": 1797348707383,
+        "notes": "Break summarization into extract -> prioritize -> action draft.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Sleep Anchoring Consistency",
+        "category": "Health",
+        "status": "Completed",
+        "source": "Podcast",
+        "saved": "24 days ago",
+        "fav": false,
+        "createdAt": 1795703507383,
+        "statusChangedAt": 1796999507383,
+        "notes": "Fixed wake time matters more than variable bedtime on weekends.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Build in Public — Weekly Thread",
+        "category": "Career",
+        "status": "Scheduled",
+        "source": "Reddit",
+        "saved": "23 days ago",
+        "fav": false,
+        "createdAt": 1795789907383,
+        "statusChangedAt": 1797604307383,
+        "notes": "Share one real metric, one lesson, and one question every Friday.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Box Breathing Reset (4-4-4-4)",
+        "category": "Health",
+        "status": "Applied",
+        "source": "YouTube",
+        "saved": "22 days ago",
+        "fav": true,
+        "createdAt": 1795858307383,
+        "statusChangedAt": 1797093107383,
+        "notes": "Use two minutes between meetings to down-regulate stress spikes.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Deep Work 90-Minute Blocks",
+        "category": "Habits",
+        "status": "Completed",
+        "source": "Book",
+        "saved": "21 days ago",
+        "fav": true,
+        "createdAt": 1795959107383,
+        "statusChangedAt": 1797168707383,
+        "notes": "Single tab, phone in another room, written outcome before starting.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Zero-Based Monthly Budget",
+        "category": "Finance",
+        "status": "Applied",
+        "source": "Article",
+        "saved": "20 days ago",
+        "fav": false,
+        "createdAt": 1796031107383,
+        "statusChangedAt": 1796913107383,
+        "notes": "Assign every rupee/dollar a job before the month begins.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 11,
+        "title": "Async Standup Template",
+        "category": "Business",
+        "status": "Completed",
+        "source": "Twitter",
+        "saved": "19 days ago",
+        "fav": false,
+        "createdAt": 1796124707383,
+        "statusChangedAt": 1796833907383,
+        "notes": "Done / Next / Blocker format cuts meeting bloat by half.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 12,
+        "title": "Implementation Intentions",
+        "category": "Psychology",
+        "status": "Applied",
+        "source": "Book",
+        "saved": "18 days ago",
+        "fav": true,
+        "createdAt": 1796225507383,
+        "statusChangedAt": 1797427907383,
+        "notes": "When X happens, I will do Y — doubles follow-through in studies.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 13,
+        "title": "TypeScript Narrowing Patterns",
+        "category": "Coding",
+        "status": "Reviewing",
+        "source": "Article",
+        "saved": "17 days ago",
+        "fav": false,
+        "createdAt": 1796304707383,
+        "statusChangedAt": 1797348707383,
+        "notes": "Prefer discriminated unions over optional property bags.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 14,
+        "title": "Morning Sunlight Within 20m",
+        "category": "Health",
+        "status": "Completed",
+        "source": "Podcast",
+        "saved": "16 days ago",
+        "fav": true,
+        "createdAt": 1796383907383,
+        "statusChangedAt": 1797521507383,
+        "notes": "10 min outdoor light sets cortisol peak and evening melatonin timer.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 15,
+        "title": "Cold Shower Finish (60s)",
+        "category": "Fitness",
+        "status": "Testing",
+        "source": "Instagram",
+        "saved": "15 days ago",
+        "fav": false,
+        "createdAt": 1796463107383,
+        "statusChangedAt": 1797600707383,
+        "notes": "End warm shower with 60s cool water; focus on slow exhale.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 16,
+        "title": "RAG Eval Metrics Cheat Sheet",
+        "category": "AI",
+        "status": "Reviewing",
+        "source": "GitHub",
+        "saved": "14 days ago",
+        "fav": true,
+        "createdAt": 1796560307383,
+        "statusChangedAt": 1797438707383,
+        "notes": "Track faithfulness, context precision, and answer relevance separately.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 17,
+        "title": "Two-Minute Rule for Friction",
+        "category": "Habits",
+        "status": "Completed",
+        "source": "Book",
+        "saved": "13 days ago",
+        "fav": false,
+        "createdAt": 1796650307383,
+        "statusChangedAt": 1797262307383,
+        "notes": "Scale down hard habits until starting takes under 120 seconds.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 18,
+        "title": "Executive Memo Structure",
+        "category": "Career",
+        "status": "Applied",
+        "source": "Article",
+        "saved": "12 days ago",
+        "fav": false,
+        "createdAt": 1796729507383,
+        "statusChangedAt": 1797525107383,
+        "notes": "BLUF first: decision needed, context, 3 options, recommendation.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 19,
+        "title": "Loss Aversion & Sunk Costs",
+        "category": "Psychology",
+        "status": "Reviewing",
+        "source": "YouTube",
+        "saved": "11 days ago",
+        "fav": false,
+        "createdAt": 1796823107383,
+        "statusChangedAt": 1797611507383,
+        "notes": "Ask: if starting fresh today, would I still pick this option?",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 20,
+        "title": "CSS Subgrid Card Alignment",
+        "category": "Coding",
+        "status": "Completed",
+        "source": "Article",
+        "saved": "10 days ago",
+        "fav": false,
+        "createdAt": 1796920307383,
+        "statusChangedAt": 1797690707383,
+        "notes": "Align nested headers and footers across multi-column dashboards.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 21,
+        "title": "Protein-First Breakfast",
+        "category": "Health",
+        "status": "Applied",
+        "source": "Podcast",
+        "saved": "9 days ago",
+        "fav": false,
+        "createdAt": 1796999507383,
+        "statusChangedAt": 1797517907383,
+        "notes": "30g protein before noon stabilizes energy through afternoon.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 22,
+        "title": "Customer Discovery Questions",
+        "category": "Business",
+        "status": "Testing",
+        "source": "Book",
+        "saved": "8 days ago",
+        "fav": true,
+        "createdAt": 1797089507383,
+        "statusChangedAt": 1797600707383,
+        "notes": "From The Mom Test: ask about past behavior, never hypotheticals.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 23,
+        "title": "Spaced Repetition for Books",
+        "category": "Learning",
+        "status": "Scheduled",
+        "source": "Reddit",
+        "saved": "7 days ago",
+        "fav": false,
+        "createdAt": 1797168707383,
+        "statusChangedAt": 1797687107383,
+        "notes": "Review 3 key highlights at 3d, 14d, and 30d intervals.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 24,
+        "title": "Weekly Shutdown Ritual",
+        "category": "Mindset",
+        "status": "Testing",
+        "source": "Article",
+        "saved": "6 days ago",
+        "fav": true,
+        "createdAt": 1797240707383,
+        "statusChangedAt": 1797690707383,
+        "notes": "Clear inbox, review top 3 wins, write Mondays first domino.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 25,
+        "title": "Mobility Flow — Hips & T-Spine",
+        "category": "Fitness",
+        "status": "Scheduled",
+        "source": "YouTube",
+        "saved": "5 days ago",
+        "fav": false,
+        "createdAt": 1797334307383,
+        "statusChangedAt": 1797694307383,
+        "notes": "12-minute desk recovery routine after lunch.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 26,
+        "title": "Local-First Web App Patterns",
+        "category": "Coding",
+        "status": "Inbox",
+        "source": "Twitter",
+        "saved": "4 days ago",
+        "fav": true,
+        "createdAt": 1797417107383,
+        "statusChangedAt": 1797435107383,
+        "notes": "Offline storage, instant optimistic updates, clean JSON portability.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 27,
+        "title": "Negotiation Anchoring Framework",
+        "category": "Career",
+        "status": "Reviewing",
+        "source": "Podcast",
+        "saved": "4 days ago",
+        "fav": false,
+        "createdAt": 1797431507383,
+        "statusChangedAt": 1797600707383,
+        "notes": "Lead with data-backed range and clear business impact.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 28,
+        "title": "Cognitive Offloading Checklist",
+        "category": "Psychology",
+        "status": "Inbox",
+        "source": "Article",
+        "saved": "3 days ago",
+        "fav": false,
+        "createdAt": 1797503507383,
+        "statusChangedAt": 1797514307383,
+        "notes": "Dump every open loop onto paper before trying to prioritize.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 29,
+        "title": "Emergency Fund Tiering",
+        "category": "Finance",
+        "status": "Scheduled",
+        "source": "Reddit",
+        "saved": "2 days ago",
+        "fav": false,
+        "createdAt": 1797586307383,
+        "statusChangedAt": 1797611507383,
+        "notes": "Split cash between instant access and higher-yield reserve.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 30,
+        "title": "Voice-First Capture Workflow",
+        "category": "AI",
+        "status": "Inbox",
+        "source": "Voice",
+        "saved": "2 days ago",
+        "fav": true,
+        "createdAt": 1797604307383,
+        "statusChangedAt": 1797611507383,
+        "notes": "Speak raw thoughts fast; refine and categorize during evening review.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 31,
+        "title": "Minimalist Desk Reset",
+        "category": "Habits",
+        "status": "Applied",
+        "source": "Instagram",
+        "saved": "1 day ago",
+        "fav": false,
+        "createdAt": 1797690707383,
+        "statusChangedAt": 1797777107383,
+        "notes": "End each day leaving only laptop and notebook on desk.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 32,
+        "title": "Old Crypto Momentum Thread",
+        "category": "Finance",
+        "status": "Archived",
+        "source": "Twitter",
+        "saved": "27 days ago",
+        "fav": false,
+        "createdAt": 1795437107383,
+        "statusChangedAt": 1796229107383,
+        "notes": "Too noisy and short-term; archived to stay focused on long horizon.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 33,
+        "title": "Generic Todo App Idea",
+        "category": "Business",
+        "status": "Archived",
+        "source": "Reddit",
+        "saved": "19 days ago",
+        "fav": false,
+        "createdAt": 1796121107383,
+        "statusChangedAt": 1796571107383,
+        "notes": "Market oversaturated without a sharper personal wedge.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 34,
+        "title": "Build Personal Reading Radar",
+        "category": "Learning",
+        "status": "Inbox",
+        "source": "Link",
+        "saved": "today",
+        "fav": false,
+        "createdAt": 1797773507383,
+        "statusChangedAt": 1797784307383,
+        "notes": "Curate 5 evergreen essays each Sunday for deep reading.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      }
+    ],
+    "experiments": [
+      {
+        "id": 1,
+        "title": "30-Day Morning Deep Work",
+        "days": 30,
+        "day": 18,
+        "metric": "Focused Hours/Day",
+        "change": 35,
+        "status": "active",
+        "hypothesis": "Protecting 90 minutes before checking messages doubles meaningful output.",
+        "linkedIdeaIds": [
+          9,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Zone 2 Cardio Base",
+        "days": 21,
+        "day": 12,
+        "metric": "Resting HR Drop",
+        "change": 15,
+        "status": "active",
+        "hypothesis": "Three 45-min Zone 2 sessions per week improves afternoon alertness.",
+        "linkedIdeaIds": [
+          3,
+          14
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Cold Shower Finish",
+        "days": 14,
+        "day": 14,
+        "metric": "Morning Alertness",
+        "change": 25,
+        "status": "completed",
+        "hypothesis": "Ending warm showers with 60s cold water lifts morning energy.",
+        "linkedIdeaIds": [
+          15
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Digital Sunset at 10 PM",
+        "days": 14,
+        "day": 14,
+        "metric": "Sleep Quality",
+        "change": 30,
+        "status": "completed",
+        "hypothesis": "Keeping phones out of the bedroom improves morning mood and energy.",
+        "linkedIdeaIds": [
+          6,
+          24
+        ]
+      }
+    ],
+    "habits": [
+      {
+        "id": "h_hydrate",
+        "name": "Morning Hydration (500ml)",
+        "icon": "💧",
+        "color": "#59C3FF",
+        "category": "Health",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "reminder": "07:15",
+        "tiny": "One glass before coffee",
+        "created": "2026-11-20",
+        "archived": false
+      },
+      {
+        "id": "h_deepwork",
+        "name": "Deep Work Block (90m)",
+        "icon": "🎯",
+        "color": "#9F7AEA",
+        "category": "Focus",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "reminder": "09:00",
+        "tiny": "Open timer & mute tabs",
+        "created": "2026-11-20",
+        "archived": false
+      },
+      {
+        "id": "h_read",
+        "name": "Read 20 Pages",
+        "icon": "📚",
+        "color": "#FFD93D",
+        "category": "Learning",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "reminder": "21:00",
+        "tiny": "Open book to bookmark",
+        "created": "2026-11-21",
+        "archived": false
+      },
+      {
+        "id": "h_zone2",
+        "name": "Zone 2 Walk / Cardio",
+        "icon": "🏃",
+        "color": "#5BE7A9",
+        "category": "Fitness",
+        "days": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "reminder": "17:30",
+        "tiny": "Put on walking shoes",
+        "created": "2026-11-22",
+        "archived": false
+      },
+      {
+        "id": "h_journal",
+        "name": "Evening Reflection",
+        "icon": "📝",
+        "color": "#FF7B72",
+        "category": "Mindset",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "reminder": "21:30",
+        "tiny": "Write 1 win + 1 lesson",
+        "created": "2026-11-22",
+        "archived": false
+      },
+      {
+        "id": "h_screens",
+        "name": "No Screens After 10 PM",
+        "icon": "🌙",
+        "color": "#818CF8",
+        "category": "Health",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "reminder": "22:00",
+        "tiny": "Charge phone outside",
+        "created": "2026-11-26",
+        "archived": false
+      },
+      {
+        "id": "h_mobility",
+        "name": "Desk Mobility (10m)",
+        "icon": "🧘",
+        "color": "#2DD4BF",
+        "category": "Fitness",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "reminder": "13:30",
+        "tiny": "Hip flexor & shoulder",
+        "created": "2026-11-29",
+        "archived": false
+      },
+      {
+        "id": "h_budget",
+        "name": "Weekly Money Check-in",
+        "icon": "💰",
+        "color": "#A3E635",
+        "category": "Finance",
+        "days": [
+          0
+        ],
+        "reminder": "18:00",
+        "tiny": "Review spend & goals",
+        "created": "2026-11-22",
+        "archived": false
+      }
+    ],
+    "habitChecks": {
+      "h_hydrate": {
+        "2026-12-20": true,
+        "2026-12-19": true,
+        "2026-12-18": true,
+        "2026-12-17": true,
+        "2026-12-16": true,
+        "2026-12-15": true,
+        "2026-12-14": true,
+        "2026-12-13": true,
+        "2026-12-12": true,
+        "2026-12-11": true,
+        "2026-12-10": true,
+        "2026-12-09": true,
+        "2026-12-08": true,
+        "2026-12-07": true,
+        "2026-12-06": true,
+        "2026-12-05": true,
+        "2026-12-04": true,
+        "2026-12-03": true,
+        "2026-12-02": true,
+        "2026-12-01": true,
+        "2026-11-29": true,
+        "2026-11-28": true,
+        "2026-11-27": true,
+        "2026-11-26": true,
+        "2026-11-25": true,
+        "2026-11-24": true,
+        "2026-11-23": true,
+        "2026-11-22": true,
+        "2026-11-21": true
+      },
+      "h_read": {
+        "2026-12-20": true,
+        "2026-12-19": true,
+        "2026-12-18": true,
+        "2026-12-17": true,
+        "2026-12-16": true,
+        "2026-12-15": true,
+        "2026-12-14": true,
+        "2026-12-13": true,
+        "2026-12-12": true,
+        "2026-12-11": true,
+        "2026-12-10": true,
+        "2026-12-09": true,
+        "2026-12-08": true,
+        "2026-12-07": true,
+        "2026-12-06": true,
+        "2026-12-05": true,
+        "2026-12-03": true,
+        "2026-12-01": true,
+        "2026-11-30": true,
+        "2026-11-29": true,
+        "2026-11-28": true,
+        "2026-11-27": true,
+        "2026-11-26": true,
+        "2026-11-23": true,
+        "2026-11-21": true
+      },
+      "h_journal": {
+        "2026-12-19": true,
+        "2026-12-18": true,
+        "2026-12-16": true,
+        "2026-12-15": true,
+        "2026-12-14": true,
+        "2026-12-13": true,
+        "2026-12-12": true,
+        "2026-12-10": true,
+        "2026-12-09": true,
+        "2026-12-08": true,
+        "2026-12-05": true,
+        "2026-12-04": true,
+        "2026-12-02": true,
+        "2026-12-01": true,
+        "2026-11-29": true,
+        "2026-11-27": true,
+        "2026-11-26": true,
+        "2026-11-25": true,
+        "2026-11-24": true,
+        "2026-11-23": true
+      },
+      "h_screens": {
+        "2026-12-16": true,
+        "2026-12-15": true,
+        "2026-12-14": true,
+        "2026-12-13": true,
+        "2026-12-09": true,
+        "2026-12-07": true,
+        "2026-12-06": true,
+        "2026-12-03": true,
+        "2026-12-02": true,
+        "2026-12-01": true,
+        "2026-11-30": true,
+        "2026-11-29": true,
+        "2026-11-26": true
+      },
+      "h_budget": {
+        "2026-12-13": true,
+        "2026-12-06": true,
+        "2026-11-29": true,
+        "2026-11-22": true
+      },
+      "h_zone2": {
+        "2026-12-19": true,
+        "2026-12-18": true,
+        "2026-12-16": true,
+        "2026-12-14": true,
+        "2026-12-12": true,
+        "2026-12-11": true,
+        "2026-12-09": true,
+        "2026-12-05": true,
+        "2026-12-04": true,
+        "2026-11-30": true,
+        "2026-11-28": true,
+        "2026-11-27": true,
+        "2026-11-25": true,
+        "2026-11-23": true
+      },
+      "h_deepwork": {
+        "2026-12-18": true,
+        "2026-12-16": true,
+        "2026-12-15": true,
+        "2026-12-11": true,
+        "2026-12-10": true,
+        "2026-12-09": true,
+        "2026-12-07": true,
+        "2026-12-04": true,
+        "2026-12-03": true,
+        "2026-12-02": true,
+        "2026-12-01": true,
+        "2026-11-30": true,
+        "2026-11-27": true,
+        "2026-11-26": true,
+        "2026-11-25": true,
+        "2026-11-23": true
+      },
+      "h_mobility": {
+        "2026-12-18": true,
+        "2026-12-17": true,
+        "2026-12-16": true,
+        "2026-12-15": true,
+        "2026-12-14": true,
+        "2026-12-11": true,
+        "2026-12-10": true,
+        "2026-12-09": true,
+        "2026-12-08": true,
+        "2026-12-04": true,
+        "2026-12-03": true,
+        "2026-12-02": true,
+        "2026-12-01": true,
+        "2026-11-30": true
+      }
+    },
+    "nextIdeaId": 35,
+    "nextExpId": 5,
+    "lastAdded": [
+      {
+        "id": 1,
+        "title": "Habit Stacking — Atomic Habits",
+        "category": "Mindset",
+        "status": "Completed",
+        "source": "Book",
+        "saved": "29 days ago",
+        "fav": true,
+        "createdAt": 1795257107383,
+        "statusChangedAt": 1797427907383,
+        "notes": "Link every new routine directly after an existing morning trigger.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Zettelkasten Evergreen Notes",
+        "category": "Learning",
+        "status": "Applied",
+        "source": "Article",
+        "saved": "28 days ago",
+        "fav": true,
+        "createdAt": 1795350707383,
+        "statusChangedAt": 1797258707383,
+        "notes": "Write atomic concept notes in your own words and link laterally.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Zone 2 Cardio Protocol",
+        "category": "Fitness",
+        "status": "Testing",
+        "source": "YouTube",
+        "saved": "27 days ago",
+        "fav": true,
+        "createdAt": 1795444307383,
+        "statusChangedAt": 1797514307383,
+        "notes": "45 min steady nasal-breathing pace 3x/week for mitochondrial base.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Index Fund Rebalancing Rule",
+        "category": "Finance",
+        "status": "Completed",
+        "source": "Twitter",
+        "saved": "26 days ago",
+        "fav": true,
+        "createdAt": 1795523507383,
+        "statusChangedAt": 1796747507383,
+        "notes": "Check drift every quarter; rebalance only when band exceeds 5%.",
+        "screenshots": [
+
+        ],
+        "videos": [
+
+        ],
+        "audios": [
+
+        ]
+      }
+    ],
+    "checkIns": [
+      {
+        "id": 1,
+        "ts": 1795365107383,
+        "date": "2026-11-22",
+        "note": "Week 1 focus: anchor morning hydration and deep work."
+      },
+      {
+        "id": 2,
+        "ts": 1795969907383,
+        "date": "2026-11-29",
+        "note": "Strong consistency on weekdays; weekends need a lighter minimum."
+      },
+      {
+        "id": 3,
+        "ts": 1796574707383,
+        "date": "2026-12-06",
+        "note": "Finished Cold Shower Finish experiment — noticeable energy boost."
+      },
+      {
+        "id": 4,
+        "ts": 1797179507383,
+        "date": "2026-12-13",
+        "note": "Digital Sunset completed; evening reading streak took off."
+      },
+      {
+        "id": 5,
+        "ts": 1797697907383,
+        "date": "2026-12-19",
+        "note": "Best month yet — execution rate and mood both trending up."
+      }
+    ],
+    "nextCheckInId": 6,
+    "mood": 4,
+    "energy": 94,
+    "moodLog": {
+      "2026-12-20": {
+        "mood": 4,
+        "energy": 94,
+        "note": "Sharp focus through morning block."
+      },
+      "2026-12-19": {
+        "mood": 4,
+        "energy": 92,
+        "note": "Solid walk cleared head after meetings."
+      },
+      "2026-12-18": {
+        "mood": 4,
+        "energy": 82,
+        "note": "A little sluggish mid-afternoon — box breathing helped."
+      },
+      "2026-12-17": {
+        "mood": 2,
+        "energy": 71,
+        "note": "Great momentum closing two old loops."
+      },
+      "2026-12-16": {
+        "mood": 4,
+        "energy": 81,
+        "note": "Calm evening reading session."
+      },
+      "2026-12-15": {
+        "mood": 4,
+        "energy": 90,
+        "note": "Felt energized after hitting the gym early."
+      },
+      "2026-12-14": {
+        "mood": 3,
+        "energy": 77,
+        "note": "Busy day, kept habits minimal and stayed consistent."
+      },
+      "2026-12-13": {
+        "mood": 4,
+        "energy": 91,
+        "note": "Clear priorities made execution effortless."
+      },
+      "2026-12-12": {
+        "mood": 4,
+        "energy": 84,
+        "note": "Slept well and woke up before the alarm."
+      },
+      "2026-12-11": {
+        "mood": 4,
+        "energy": 77,
+        "note": "Bit distracted late day — reset desk for tomorrow."
+      },
+      "2026-12-10": {
+        "mood": 3,
+        "energy": 84,
+        "note": "Sharp focus through morning block."
+      },
+      "2026-12-09": {
+        "mood": 4,
+        "energy": 93,
+        "note": "Solid walk cleared head after meetings."
+      },
+      "2026-12-08": {
+        "mood": 3,
+        "energy": 74,
+        "note": "A little sluggish mid-afternoon — box breathing helped."
+      },
+      "2026-12-07": {
+        "mood": 3,
+        "energy": 66,
+        "note": "Great momentum closing two old loops."
+      },
+      "2026-12-06": {
+        "mood": 3,
+        "energy": 75,
+        "note": "Calm evening reading session."
+      },
+      "2026-12-05": {
+        "mood": 4,
+        "energy": 87,
+        "note": "Felt energized after hitting the gym early."
+      },
+      "2026-12-04": {
+        "mood": 4,
+        "energy": 82,
+        "note": "Busy day, kept habits minimal and stayed consistent."
+      },
+      "2026-12-03": {
+        "mood": 4,
+        "energy": 80,
+        "note": "Clear priorities made execution effortless."
+      },
+      "2026-12-02": {
+        "mood": 3,
+        "energy": 75,
+        "note": "Slept well and woke up before the alarm."
+      },
+      "2026-12-01": {
+        "mood": 4,
+        "energy": 91,
+        "note": "Bit distracted late day — reset desk for tomorrow."
+      },
+      "2026-11-30": {
+        "mood": 3,
+        "energy": 68,
+        "note": "Sharp focus through morning block."
+      },
+      "2026-11-29": {
+        "mood": 4,
+        "energy": 83,
+        "note": "Solid walk cleared head after meetings."
+      },
+      "2026-11-28": {
+        "mood": 4,
+        "energy": 83,
+        "note": "A little sluggish mid-afternoon — box breathing helped."
+      },
+      "2026-11-27": {
+        "mood": 4,
+        "energy": 86,
+        "note": "Great momentum closing two old loops."
+      },
+      "2026-11-26": {
+        "mood": 4,
+        "energy": 94,
+        "note": "Calm evening reading session."
+      },
+      "2026-11-25": {
+        "mood": 3,
+        "energy": 85,
+        "note": "Felt energized after hitting the gym early."
+      },
+      "2026-11-24": {
+        "mood": 3,
+        "energy": 70,
+        "note": "Busy day, kept habits minimal and stayed consistent."
+      },
+      "2026-11-23": {
+        "mood": 4,
+        "energy": 86,
+        "note": "Clear priorities made execution effortless."
+      },
+      "2026-11-22": {
+        "mood": 3,
+        "energy": 62,
+        "note": "Slept well and woke up before the alarm."
+      },
+      "2026-11-21": {
+        "mood": 4,
+        "energy": 89,
+        "note": "Bit distracted late day — reset desk for tomorrow."
+      }
+    },
+    "name": "Chris",
+    "avatar": "🚀",
+    "theme": "Neo Brutalism",
+    "weeklyGoal": 8,
+    "monthlyGoal": 30,
+    "defaultStartPage": "dashboard",
+    "habitConfetti": true,
+    "notifVoice": true,
+    "notifPrefs": {
+      "stuck": true,
+      "goals": true,
+      "mood": true,
+      "experiments": true,
+      "habits": true
+    },
+    "voiceWelcomeEnabled": true,
+    "voiceGender": "female",
+    "voiceStyle": "sweet",
+    "notifications": [
+
+    ],
+    "notifDismissed": {
+    },
+    "customReminders": [
+      {
+        "id": 1,
+        "text": "Friday weekly shutdown & inbox review",
+        "when": "Friday 17:00",
+        "done": false
+      },
+      {
+        "id": 2,
+        "text": "Review Zone 2 Cardio Base experiment results",
+        "when": "Next Tuesday",
+        "done": false
+      }
+    ],
+    "nextReminderId": 3,
+    "auroraLearned": [
+
+    ],
+    "auroraFeedback": {
+      "categories": {
+      },
+      "gapLog": [
+
+      ]
+    },
+    "activityLog": [
+      {
+        "ts": 1797783107383,
+        "type": "habit",
+        "text": "Completed \"Morning Hydration (500ml)\""
+      },
+      {
+        "ts": 1797781507383,
+        "type": "habit",
+        "text": "Completed \"Deep Work Block (90m)\""
+      },
+      {
+        "ts": 1797779807383,
+        "type": "custom",
+        "text": "Finished quarterly goal roadmap before noon"
+      },
+      {
+        "ts": 1797778207383,
+        "type": "capture",
+        "text": "Saved \"Build Personal Reading Radar\""
+      },
+      {
+        "ts": 1797694307383,
+        "type": "apply",
+        "text": "Applied \"Minimalist Desk Reset\""
+      },
+      {
+        "ts": 1797690707383,
+        "type": "complete",
+        "text": "Completed \"CSS Subgrid Card Alignment\""
+      },
+      {
+        "ts": 1797687107383,
+        "type": "experiment",
+        "text": "Logged Day 18 of \"30-Day Morning Deep Work\""
+      },
+      {
+        "ts": 1797608507383,
+        "type": "capture",
+        "text": "Saved \"Voice-First Capture Workflow\""
+      },
+      {
+        "ts": 1797602507383,
+        "type": "habit",
+        "text": "Completed \"Read 20 Pages\""
+      },
+      {
+        "ts": 1797579107383,
+        "type": "habit",
+        "text": "Kept 100% habit consistency"
+      },
+      {
+        "ts": 1797521107383,
+        "type": "experiment",
+        "text": "Logged Day 12 of \"Zone 2 Cardio Base\""
+      },
+      {
+        "ts": 1797514107383,
+        "type": "apply",
+        "text": "Applied \"Executive Memo Structure\""
+      },
+      {
+        "ts": 1797436707383,
+        "type": "review",
+        "text": "Reviewed 4 inbox ideas"
+      },
+      {
+        "ts": 1797430707383,
+        "type": "custom",
+        "text": "Hit 6-day consecutive reading streak"
+      },
+      {
+        "ts": 1797391907383,
+        "type": "habit",
+        "text": "Kept 100% habit consistency"
+      },
+      {
+        "ts": 1797347307383,
+        "type": "apply",
+        "text": "Applied \"Prompt Chaining for Daily Triage\""
+      },
+      {
+        "ts": 1797262907383,
+        "type": "complete",
+        "text": "Completed \"Two-Minute Rule for Friction\""
+      },
+      {
+        "ts": 1797219107383,
+        "type": "habit",
+        "text": "Kept 86% habit consistency"
+      },
+      {
+        "ts": 1797173507383,
+        "type": "experiment",
+        "text": "Completed 14-day \"Digital Sunset at 10 PM\""
+      },
+      {
+        "ts": 1797089107383,
+        "type": "apply",
+        "text": "Applied \"Box Breathing Reset (4-4-4-4)\""
+      },
+      {
+        "ts": 1797057107383,
+        "type": "habit",
+        "text": "Kept 100% habit consistency"
+      },
+      {
+        "ts": 1796999707383,
+        "type": "complete",
+        "text": "Completed \"Morning Sunlight Within 20m\""
+      },
+      {
+        "ts": 1796915307383,
+        "type": "habit",
+        "text": "Completed \"Weekly Money Check-in\""
+      },
+      {
+        "ts": 1796887907383,
+        "type": "habit",
+        "text": "Kept 83% habit consistency"
+      },
+      {
+        "ts": 1796830907383,
+        "type": "complete",
+        "text": "Completed \"Async Standup Template\""
+      },
+      {
+        "ts": 1796741507383,
+        "type": "apply",
+        "text": "Applied \"Zero-Based Monthly Budget\""
+      },
+      {
+        "ts": 1796718707383,
+        "type": "habit",
+        "text": "Kept 67% habit consistency"
+      },
+      {
+        "ts": 1796570707383,
+        "type": "experiment",
+        "text": "Completed 14-day \"Cold Shower Finish\""
+      },
+      {
+        "ts": 1796545907383,
+        "type": "habit",
+        "text": "Kept 80% habit consistency"
+      },
+      {
+        "ts": 1796483307383,
+        "type": "review",
+        "text": "Archived 2 low-signal ideas to stay focused"
+      },
+      {
+        "ts": 1796355107383,
+        "type": "habit",
+        "text": "Kept 83% habit consistency"
+      },
+      {
+        "ts": 1796312507383,
+        "type": "apply",
+        "text": "Applied \"Implementation Intentions\""
+      },
+      {
+        "ts": 1796196707383,
+        "type": "habit",
+        "text": "Kept 71% habit consistency"
+      },
+      {
+        "ts": 1796136707383,
+        "type": "complete",
+        "text": "Completed \"Deep Work 90-Minute Blocks\""
+      },
+      {
+        "ts": 1796020307383,
+        "type": "habit",
+        "text": "Kept 71% habit consistency"
+      },
+      {
+        "ts": 1795965907383,
+        "type": "experiment",
+        "text": "Started experiment \"Zone 2 Cardio Base\""
+      },
+      {
+        "ts": 1795854707383,
+        "type": "habit",
+        "text": "Kept 75% habit consistency"
+      },
+      {
+        "ts": 1795705707383,
+        "type": "complete",
+        "text": "Completed \"Sleep Anchoring Consistency\""
+      },
+      {
+        "ts": 1795671107383,
+        "type": "habit",
+        "text": "Kept 100% habit consistency"
+      },
+      {
+        "ts": 1795534907383,
+        "type": "complete",
+        "text": "Completed \"Index Fund Rebalancing Rule\""
+      },
+      {
+        "ts": 1795509107383,
+        "type": "habit",
+        "text": "Kept 50% habit consistency"
+      },
+      {
+        "ts": 1795360107383,
+        "type": "apply",
+        "text": "Applied \"Zettelkasten Evergreen Notes\""
+      },
+      {
+        "ts": 1795321907383,
+        "type": "habit",
+        "text": "Kept 50% habit consistency"
+      },
+      {
+        "ts": 1795274707383,
+        "type": "complete",
+        "text": "Completed \"Habit Stacking — Atomic Habits\""
+      }
+    ]
+  },
+  "habits": [
+    {
+      "id": "h_hydrate",
+      "name": "Morning Hydration (500ml)",
+      "icon": "💧",
+      "color": "#59C3FF",
+      "category": "Health",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "reminder": "07:15",
+      "tiny": "One glass before coffee",
+      "created": "2026-11-20",
+      "archived": false
+    },
+    {
+      "id": "h_deepwork",
+      "name": "Deep Work Block (90m)",
+      "icon": "🎯",
+      "color": "#9F7AEA",
+      "category": "Focus",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reminder": "09:00",
+      "tiny": "Open timer & mute tabs",
+      "created": "2026-11-20",
+      "archived": false
+    },
+    {
+      "id": "h_read",
+      "name": "Read 20 Pages",
+      "icon": "📚",
+      "color": "#FFD93D",
+      "category": "Learning",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "reminder": "21:00",
+      "tiny": "Open book to bookmark",
+      "created": "2026-11-21",
+      "archived": false
+    },
+    {
+      "id": "h_zone2",
+      "name": "Zone 2 Walk / Cardio",
+      "icon": "🏃",
+      "color": "#5BE7A9",
+      "category": "Fitness",
+      "days": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "reminder": "17:30",
+      "tiny": "Put on walking shoes",
+      "created": "2026-11-22",
+      "archived": false
+    },
+    {
+      "id": "h_journal",
+      "name": "Evening Reflection",
+      "icon": "📝",
+      "color": "#FF7B72",
+      "category": "Mindset",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "reminder": "21:30",
+      "tiny": "Write 1 win + 1 lesson",
+      "created": "2026-11-22",
+      "archived": false
+    },
+    {
+      "id": "h_screens",
+      "name": "No Screens After 10 PM",
+      "icon": "🌙",
+      "color": "#818CF8",
+      "category": "Health",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "reminder": "22:00",
+      "tiny": "Charge phone outside",
+      "created": "2026-11-26",
+      "archived": false
+    },
+    {
+      "id": "h_mobility",
+      "name": "Desk Mobility (10m)",
+      "icon": "🧘",
+      "color": "#2DD4BF",
+      "category": "Fitness",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reminder": "13:30",
+      "tiny": "Hip flexor & shoulder",
+      "created": "2026-11-29",
+      "archived": false
+    },
+    {
+      "id": "h_budget",
+      "name": "Weekly Money Check-in",
+      "icon": "💰",
+      "color": "#A3E635",
+      "category": "Finance",
+      "days": [
+        0
+      ],
+      "reminder": "18:00",
+      "tiny": "Review spend & goals",
+      "created": "2026-11-22",
+      "archived": false
+    }
+  ],
+  "checks": {
+    "h_hydrate": {
+      "2026-12-20": true,
+      "2026-12-19": true,
+      "2026-12-18": true,
+      "2026-12-17": true,
+      "2026-12-16": true,
+      "2026-12-15": true,
+      "2026-12-14": true,
+      "2026-12-13": true,
+      "2026-12-12": true,
+      "2026-12-11": true,
+      "2026-12-10": true,
+      "2026-12-09": true,
+      "2026-12-08": true,
+      "2026-12-07": true,
+      "2026-12-06": true,
+      "2026-12-05": true,
+      "2026-12-04": true,
+      "2026-12-03": true,
+      "2026-12-02": true,
+      "2026-12-01": true,
+      "2026-11-29": true,
+      "2026-11-28": true,
+      "2026-11-27": true,
+      "2026-11-26": true,
+      "2026-11-25": true,
+      "2026-11-24": true,
+      "2026-11-23": true,
+      "2026-11-22": true,
+      "2026-11-21": true
+    },
+    "h_read": {
+      "2026-12-20": true,
+      "2026-12-19": true,
+      "2026-12-18": true,
+      "2026-12-17": true,
+      "2026-12-16": true,
+      "2026-12-15": true,
+      "2026-12-14": true,
+      "2026-12-13": true,
+      "2026-12-12": true,
+      "2026-12-11": true,
+      "2026-12-10": true,
+      "2026-12-09": true,
+      "2026-12-08": true,
+      "2026-12-07": true,
+      "2026-12-06": true,
+      "2026-12-05": true,
+      "2026-12-03": true,
+      "2026-12-01": true,
+      "2026-11-30": true,
+      "2026-11-29": true,
+      "2026-11-28": true,
+      "2026-11-27": true,
+      "2026-11-26": true,
+      "2026-11-23": true,
+      "2026-11-21": true
+    },
+    "h_journal": {
+      "2026-12-19": true,
+      "2026-12-18": true,
+      "2026-12-16": true,
+      "2026-12-15": true,
+      "2026-12-14": true,
+      "2026-12-13": true,
+      "2026-12-12": true,
+      "2026-12-10": true,
+      "2026-12-09": true,
+      "2026-12-08": true,
+      "2026-12-05": true,
+      "2026-12-04": true,
+      "2026-12-02": true,
+      "2026-12-01": true,
+      "2026-11-29": true,
+      "2026-11-27": true,
+      "2026-11-26": true,
+      "2026-11-25": true,
+      "2026-11-24": true,
+      "2026-11-23": true
+    },
+    "h_screens": {
+      "2026-12-16": true,
+      "2026-12-15": true,
+      "2026-12-14": true,
+      "2026-12-13": true,
+      "2026-12-09": true,
+      "2026-12-07": true,
+      "2026-12-06": true,
+      "2026-12-03": true,
+      "2026-12-02": true,
+      "2026-12-01": true,
+      "2026-11-30": true,
+      "2026-11-29": true,
+      "2026-11-26": true
+    },
+    "h_budget": {
+      "2026-12-13": true,
+      "2026-12-06": true,
+      "2026-11-29": true,
+      "2026-11-22": true
+    },
+    "h_zone2": {
+      "2026-12-19": true,
+      "2026-12-18": true,
+      "2026-12-16": true,
+      "2026-12-14": true,
+      "2026-12-12": true,
+      "2026-12-11": true,
+      "2026-12-09": true,
+      "2026-12-05": true,
+      "2026-12-04": true,
+      "2026-11-30": true,
+      "2026-11-28": true,
+      "2026-11-27": true,
+      "2026-11-25": true,
+      "2026-11-23": true
+    },
+    "h_deepwork": {
+      "2026-12-18": true,
+      "2026-12-16": true,
+      "2026-12-15": true,
+      "2026-12-11": true,
+      "2026-12-10": true,
+      "2026-12-09": true,
+      "2026-12-07": true,
+      "2026-12-04": true,
+      "2026-12-03": true,
+      "2026-12-02": true,
+      "2026-12-01": true,
+      "2026-11-30": true,
+      "2026-11-27": true,
+      "2026-11-26": true,
+      "2026-11-25": true,
+      "2026-11-23": true
+    },
+    "h_mobility": {
+      "2026-12-18": true,
+      "2026-12-17": true,
+      "2026-12-16": true,
+      "2026-12-15": true,
+      "2026-12-14": true,
+      "2026-12-11": true,
+      "2026-12-10": true,
+      "2026-12-09": true,
+      "2026-12-08": true,
+      "2026-12-04": true,
+      "2026-12-03": true,
+      "2026-12-02": true,
+      "2026-12-01": true,
+      "2026-11-30": true
+    }
+  }
+}
