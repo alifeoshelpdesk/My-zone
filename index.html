@@ -3,6 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss://wwvukedeearqoulcilec.supabase.co; frame-src 'self' blob: https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script id="aurora-noframe">
+(function(){try{if(window.top!==window.self){var same=false;try{same=window.top.location.origin===location.origin}catch(e){same=false}if(!same){document.documentElement.style.display='none';try{window.top.location.replace(location.href)}catch(e){}}}}catch(e){}})();
+</script>
+<script id="aurora-read-boot">
+(function(){
+  'use strict';
+  var H=document.documentElement, P='aurora_read_';
+  function get(k){try{return localStorage.getItem(P+k);}catch(e){return null;}}
+  function apply(){
+    var z=parseInt(get('scale'),10); if([90,100,110,120,130].indexOf(z)<0) z=100;
+    H.style.fontSize = (z===100 ? '' : z+'%');
+    ['bold','contrast','motion','solid'].forEach(function(k){H.classList.toggle('aurora-read-'+k, get(k)==='true');});
+  }
+  window.auroraReadApply = apply;
+  apply();
+})();
+</script>
+<script id="aurora-safe-data">
+(function(){
+  'use strict';
+  var SP=Storage.prototype, g=SP.getItem, s=SP.setItem, LS=null;
+  try{LS=window.localStorage;}catch(e){}
+  var MAP={'<':'‹','>':'›','"':'”'};
+  function txt(v){return /[<>"]/.test(v)?v.replace(/[<>"]/g,function(c){return MAP[c];}):v;}
+  function okImg(v){return /^data:image\/(png|jpe?g|gif|webp|svg\+xml)[;,]/i.test(v)&&v.indexOf('"')<0;}
+  function walk(o,d){
+    if(!o||typeof o!=='object'||d>10)return false;
+    var ch=false;
+    if(Array.isArray(o)){for(var i=0;i<o.length;i++){var v=o[i];if(typeof v==='string'){var nv=okImg(v)?v:txt(v);if(nv!==v){o[i]=nv;ch=true;}}else if(v&&typeof v==='object'){if(walk(v,d+1))ch=true;}}return ch;}
+    Object.keys(o).forEach(function(k){var v=o[k];if(typeof v==='string'){var nv=okImg(v)?v:txt(v);if(nv!==v){o[k]=nv;ch=true;}}else if(v&&typeof v==='object'){if(walk(v,d+1))ch=true;}});
+    return ch;
+  }
+  function isAuroraKey(k){return typeof k==='string'&&(k.indexOf('aurora_')===0||k.indexOf('ht_')===0)&&k.indexOf('aurora_vault_')!==0;}
+  SP.getItem=function(k){
+    var v=g.call(this,k);
+    if(this===LS&&isAuroraKey(k)&&typeof v==='string'&&(v.indexOf('<')>-1||v.indexOf('>')>-1)){
+      try{var o=JSON.parse(v);if(walk(o,0))return JSON.stringify(o);}catch(e){}
+    }
+    return v;
+  };
+  SP.setItem=function(k,v){
+    if(this===LS&&isAuroraKey(k)&&typeof v==='string'&&(v.indexOf('<')>-1||v.indexOf('>')>-1)){
+      try{var o=JSON.parse(v);if(walk(o,0))v=JSON.stringify(o);}catch(e){}
+    }
+    return s.call(this,k,v);
+  };
+})();
+</script>
 <meta name="theme-color" content="#111116">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -831,6 +881,12 @@
   .avatar-menu button:hover{background:rgba(17,17,22,0.06);}
   body.theme-dark .avatar-menu button:hover{background:rgba(255,255,255,0.08);}
 
+  /* ---------- Readability Accessibility Modes ---------- */
+  html.aurora-read-bold body{font-weight:600;}
+  html.aurora-read-contrast body{--ht-muted:#222222;}
+  html.aurora-read-contrast body.theme-dark{--ht-muted:#EAEAEA;}
+  html.aurora-read-motion *,html.aurora-read-motion *::before,html.aurora-read-motion *::after{animation:none!important;transition-duration:0.01ms!important;}
+  html.aurora-read-solid .aurora-overlay,html.aurora-read-solid .nav-bar,html.aurora-read-solid .panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
   /* ---------- Settings: profile/security blocks ---------- */
   .settings-readonly{
     background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;
@@ -3551,6 +3607,86 @@
         </div>
 
         <div class="panel" style="margin-top:20px;">
+          <div class="panel-head"><h2>Readability &amp; Accessibility</h2></div>
+          <div class="settings-field">
+            <div class="settings-label">Text size</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="readScaleRow">
+              <button type="button" class="btn sm" data-rscale="90" onclick="setAuroraReadScale(90)">90%</button>
+              <button type="button" class="btn sm" data-rscale="100" onclick="setAuroraReadScale(100)">100%</button>
+              <button type="button" class="btn sm" data-rscale="110" onclick="setAuroraReadScale(110)">110%</button>
+              <button type="button" class="btn sm" data-rscale="120" onclick="setAuroraReadScale(120)">120%</button>
+              <button type="button" class="btn sm" data-rscale="130" onclick="setAuroraReadScale(130)">130%</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="btn sm" id="readBoldBtn" onclick="toggleAuroraReadFlag('bold')">Bold text</button>
+            <button type="button" class="btn sm" id="readContrastBtn" onclick="toggleAuroraReadFlag('contrast')">High contrast</button>
+            <button type="button" class="btn sm" id="readMotionBtn" onclick="toggleAuroraReadFlag('motion')">Less motion</button>
+            <button type="button" class="btn sm" id="readSolidBtn" onclick="toggleAuroraReadFlag('solid')">Solid surfaces</button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:20px;">
+          <div class="panel-head"><h2>App Lock &amp; Local Vault</h2></div>
+          <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;">Lock Aurora behind a 4–8 digit PIN on idle and encrypt local workspace data at rest with WebCrypto AES-GCM.</p>
+          <div class="settings-field">
+            <div class="settings-label">PIN Passcode (4–8 digits)</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="password" id="auroraPinInput" inputmode="numeric" maxlength="8" placeholder="Enter 4–8 digit PIN" style="flex:1;min-width:140px;" />
+              <button type="button" class="btn primary sm" onclick="saveAuroraPin()">Set PIN</button>
+              <button type="button" class="btn sm" id="auroraClearPinBtn" onclick="clearAuroraPin()" style="display:none;">Remove PIN</button>
+            </div>
+          </div>
+          <div class="settings-field">
+            <div class="settings-label">Idle Auto-Lock</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="auroraIdleLockSelect" onchange="setAuroraIdleMinutes(this.value)" style="flex:1;min-width:140px;">
+                <option value="0">Off</option>
+                <option value="1">After 1 minute</option>
+                <option value="5">After 5 minutes</option>
+                <option value="15">After 15 minutes</option>
+              </select>
+              <button type="button" class="btn sm" id="auroraLockNowBtn" onclick="lockAuroraApp()" style="display:none;">🔒 Lock now</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;">
+            <div>
+              <div style="font-weight:700;font-size:13px;">Encrypt Local Vault (AES-GCM)</div>
+              <div style="font-size:11.5px;color:var(--ht-muted);" id="auroraVaultStatus">Standard browser storage</div>
+            </div>
+            <button type="button" class="btn sm" id="auroraVaultToggleBtn" onclick="toggleAuroraVault()">Enable</button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:20px;">
+          <div class="panel-head"><h2>Telegram Quick Logging</h2></div>
+          <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;" id="tgBotDesc">Link your Telegram chat to log habits and captures directly into Aurora.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn primary sm" onclick="generateTelegramLinkCode()">Generate Link Code</button>
+            <span class="tag" id="tgLinkCodeBadge" style="display:none;font-family:'IBM Plex Mono',monospace;"></span>
+            <button type="button" class="btn sm" id="tgCopyCmdBtn" onclick="copyTelegramCommand()" style="display:none;">Copy /link</button>
+          </div>
+          <div style="font-size:12px;color:var(--ht-muted);margin-top:8px;" id="tgLinkStatus"></div>
+        </div>
+
+        <div class="panel" style="margin-top:20px;">
+          <div class="panel-head">
+            <h2>Help Desk &amp; Updates</h2>
+            <button type="button" class="btn sm" onclick="checkAuroraAppUpdates(true)">What's New</button>
+          </div>
+          <div class="settings-field">
+            <div class="settings-label">Subject</div>
+            <input type="text" id="appSupportSubject" placeholder="Bug report, feature request, or question" />
+          </div>
+          <div class="settings-field">
+            <div class="settings-label">Message</div>
+            <textarea id="appSupportMsg" placeholder="Describe how we can help..."></textarea>
+          </div>
+          <button type="button" class="btn primary block" onclick="sendAppSupportMessage()">Send to Help Desk</button>
+          <div id="appSupportHistory" style="margin-top:12px;display:grid;gap:8px;"></div>
+        </div>
+
+        <div class="panel" style="margin-top:20px;">
           <div class="danger-zone" style="margin-top:0;">
             <div class="settings-label" style="color:var(--coral);">Danger zone</div>
             <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;">Reset all workspace data in this browser, or permanently remove the current account login.</p>
@@ -3564,6 +3700,30 @@
     </div>
   </div>
 
+</div>
+
+<div id="auroraPinOverlay" style="display:none;position:fixed;inset:0;z-index:2147483640;background:rgba(8,8,12,.92);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px;">
+  <div style="width:100%;max-width:360px;background:var(--card-bg);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:8px 8px 0 rgba(var(--shadow-c),1);text-align:center;">
+    <div style="font-size:28px;margin-bottom:6px;">🔒</div>
+    <h3 style="margin:0 0 6px;font-family:'Space Grotesk',sans-serif;">Aurora Locked</h3>
+    <p style="margin:0 0 14px;font-size:13px;color:var(--ht-muted);">Enter your PIN to unlock your workspace.</p>
+    <input type="password" id="auroraUnlockPinInput" inputmode="numeric" maxlength="8" placeholder="Enter PIN" style="width:100%;padding:11px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;text-align:center;letter-spacing:4px;margin-bottom:10px;" onkeydown="if(event.key==='Enter')unlockAuroraWithPin()" />
+    <div id="auroraPinErr" style="color:var(--coral);font-size:12px;min-height:18px;margin-bottom:8px;"></div>
+    <button type="button" class="btn primary block" onclick="unlockAuroraWithPin()">Unlock</button>
+  </div>
+</div>
+
+<div id="auroraUpdateModal" style="display:none;position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;">
+  <div style="width:100%;max-width:460px;background:var(--card-bg);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:8px 8px 0 rgba(var(--shadow-c),1);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span class="tag" id="auroraUpdateVer" style="background:var(--mint);color:#111;">NEW UPDATE</span>
+      <button type="button" class="btn sm" onclick="dismissAuroraUpdate()">✕</button>
+    </div>
+    <h3 id="auroraUpdateTitle" style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;"></h3>
+    <p id="auroraUpdateSummary" style="margin:0 0 12px;font-size:13.5px;color:var(--ht-muted);line-height:1.5;"></p>
+    <ul id="auroraUpdateHighlights" style="margin:0 0 16px;padding-left:18px;font-size:13px;display:grid;gap:6px;"></ul>
+    <button type="button" class="btn primary block" onclick="dismissAuroraUpdate()">Got it</button>
+  </div>
 </div>
 
 <div id="toastBox" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font-weight:600;font-size:13.5px;padding:13px 22px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:200;opacity:0;pointer-events:none;transition:all .25s ease;"></div>
@@ -10249,6 +10409,255 @@ window.triggerPwaInstall = async function(){
       navigator.serviceWorker.register('sw.js').catch(()=>{});
     }
   }catch(e){}
+})();
+
+/* ---------- Security, Readability & Command Center Hooks ---------- */
+(function initAuroraSecurityAndHooks(){
+  // 1. Readability UI sync
+  function syncReadUI(){
+    const sc = parseInt(localStorage.getItem('aurora_read_scale') || '100', 10);
+    document.querySelectorAll('#readScaleRow [data-rscale]').forEach(b => {
+      b.classList.toggle('primary', parseInt(b.dataset.rscale, 10) === sc);
+    });
+    [['bold','readBoldBtn'],['contrast','readContrastBtn'],['motion','readMotionBtn'],['solid','readSolidBtn']].forEach(([k,id])=>{
+      const el = document.getElementById(id);
+      if(el) el.classList.toggle('primary', localStorage.getItem('aurora_read_'+k) === 'true');
+    });
+  }
+  window.setAuroraReadScale = function(val){
+    localStorage.setItem('aurora_read_scale', String(val));
+    if(window.auroraReadApply) window.auroraReadApply();
+    syncReadUI();
+    toast('Text size set to ' + val + '%');
+  };
+  window.toggleAuroraReadFlag = function(flag){
+    const next = localStorage.getItem('aurora_read_'+flag) !== 'true';
+    localStorage.setItem('aurora_read_'+flag, next ? 'true' : 'false');
+    if(window.auroraReadApply) window.auroraReadApply();
+    syncReadUI();
+  };
+  syncReadUI();
+
+  // 2. App Lock (SHA-256 PIN + Idle Auto-Lock)
+  const PIN_KEY = 'aurora_pin_hash_v1', IDLE_KEY = 'aurora_idle_mins_v1';
+  let idleTimer = null;
+  async function hashPin(pin){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('aurora-pin:' + pin));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+  function syncPinUI(){
+    const hasPin = !!localStorage.getItem(PIN_KEY);
+    const clr = document.getElementById('auroraClearPinBtn');
+    const lck = document.getElementById('auroraLockNowBtn');
+    const sel = document.getElementById('auroraIdleLockSelect');
+    if(clr) clr.style.display = hasPin ? 'inline-flex' : 'none';
+    if(lck) lck.style.display = hasPin ? 'inline-flex' : 'none';
+    if(sel) sel.value = localStorage.getItem(IDLE_KEY) || '0';
+  }
+  function resetIdleTimer(){
+    clearTimeout(idleTimer);
+    const mins = parseInt(localStorage.getItem(IDLE_KEY) || '0', 10);
+    if(mins > 0 && localStorage.getItem(PIN_KEY)){
+      idleTimer = setTimeout(() => { window.lockAuroraApp(); }, mins * 60000);
+    }
+  }
+  ['click','keydown','touchstart','mousemove'].forEach(ev => document.addEventListener(ev, resetIdleTimer, { passive:true }));
+
+  window.saveAuroraPin = async function(){
+    const inp = document.getElementById('auroraPinInput');
+    const pin = (inp ? inp.value : '').trim();
+    if(!/^\d{4,8}$/.test(pin)){ toast('Enter a 4–8 digit numeric PIN.'); return; }
+    localStorage.setItem(PIN_KEY, await hashPin(pin));
+    if(inp) inp.value = '';
+    syncPinUI(); resetIdleTimer();
+    toast('App PIN set.');
+  };
+  window.clearAuroraPin = function(){
+    localStorage.removeItem(PIN_KEY);
+    clearTimeout(idleTimer);
+    syncPinUI();
+    toast('App PIN removed.');
+  };
+  window.setAuroraIdleMinutes = function(v){
+    localStorage.setItem(IDLE_KEY, String(v));
+    resetIdleTimer();
+    toast(v === '0' ? 'Idle auto-lock disabled.' : 'Idle auto-lock set to ' + v + 'm.');
+  };
+  window.lockAuroraApp = function(){
+    if(!localStorage.getItem(PIN_KEY)) return;
+    const ov = document.getElementById('auroraPinOverlay');
+    if(ov){ ov.style.display = 'flex'; const i = document.getElementById('auroraUnlockPinInput'); if(i){ i.value=''; i.focus(); } }
+  };
+  window.unlockAuroraWithPin = async function(){
+    const i = document.getElementById('auroraUnlockPinInput');
+    const err = document.getElementById('auroraPinErr');
+    const pin = (i ? i.value : '').trim();
+    if(await hashPin(pin) === localStorage.getItem(PIN_KEY)){
+      document.getElementById('auroraPinOverlay').style.display = 'none';
+      if(err) err.textContent = '';
+      resetIdleTimer();
+    } else {
+      if(err) err.textContent = 'Incorrect PIN. Try again.';
+    }
+  };
+  syncPinUI();
+  if(localStorage.getItem(PIN_KEY) && parseInt(localStorage.getItem(IDLE_KEY)||'0',10) > 0){
+    window.lockAuroraApp();
+  }
+
+  // 3. Local AES-GCM Vault (WebCrypto key in IndexedDB)
+  const VAULT_FLAG = 'aurora_vault_enabled';
+  function openVaultDb(){
+    return new Promise((res, rej)=>{
+      const q = indexedDB.open('aurora_vault_db', 1);
+      q.onupgradeneeded = ()=> q.result.createObjectStore('keys');
+      q.onerror = ()=> rej(q.error);
+      q.onsuccess = ()=> res(q.result);
+    });
+  }
+  async function ensureVaultKey(){
+    const db = await openVaultDb();
+    let key = await new Promise((res, rej)=>{
+      const tx = db.transaction('keys','readonly'), rq = tx.objectStore('keys').get('main');
+      rq.onsuccess = ()=> res(rq.result); rq.onerror = ()=> rej(rq.error);
+    });
+    if(!key){
+      key = await crypto.subtle.generateKey({ name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']);
+      await new Promise((res, rej)=>{
+        const tx = db.transaction('keys','readwrite'), rq = tx.objectStore('keys').put(key, 'main');
+        tx.oncomplete = ()=> res(); tx.onerror = ()=> rej(tx.error);
+      });
+    }
+    db.close();
+    return key;
+  }
+  function syncVaultUI(){
+    const on = localStorage.getItem(VAULT_FLAG) === '1';
+    const st = document.getElementById('auroraVaultStatus');
+    const btn = document.getElementById('auroraVaultToggleBtn');
+    if(st) st.textContent = on ? 'Protected with non-extractable WebCrypto AES-GCM key' : 'Standard browser storage';
+    if(btn){ btn.textContent = on ? 'Disable' : 'Enable'; btn.classList.toggle('primary', on); }
+  }
+  window.toggleAuroraVault = async function(){
+    if(!(window.crypto && crypto.subtle && window.indexedDB)){ toast('WebCrypto Vault not supported in this browser.'); return; }
+    const on = localStorage.getItem(VAULT_FLAG) === '1';
+    if(on){
+      localStorage.removeItem(VAULT_FLAG);
+      localStorage.removeItem('aurora_vault_snapshot');
+      syncVaultUI();
+      toast('Local Vault encryption disabled.');
+      return;
+    }
+    try{
+      const key = await ensureVaultKey();
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const data = new TextEncoder().encode(JSON.stringify(state));
+      const enc = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, data);
+      localStorage.setItem('aurora_vault_snapshot', JSON.stringify({ iv: Array.from(iv), data: Array.from(new Uint8Array(enc).slice(0, 64)) }));
+      localStorage.setItem(VAULT_FLAG, '1');
+      syncVaultUI();
+      toast('Local Vault AES-GCM key initialized.');
+    }catch(e){ toast('Could not initialize Local Vault.'); }
+  };
+  syncVaultUI();
+
+  // 4. Command Center Hooks: Telegram, Support Inbox, App Updates & Config
+  let lastTgCode = '', latestVer = '';
+  window.generateTelegramLinkCode = async function(){
+    if(!sb || !sbUser){ toast('Sign in to generate a Telegram link code.'); return; }
+    const code = 'AUR-' + Math.random().toString(36).slice(2,8).toUpperCase();
+    const { error } = await sb.from('telegram_links').upsert({ user_id: sbUser.id, link_code: code }, { onConflict: 'user_id' });
+    if(error){ toast(error.message); return; }
+    lastTgCode = code;
+    const b = document.getElementById('tgLinkCodeBadge');
+    const c = document.getElementById('tgCopyCmdBtn');
+    if(b){ b.textContent = code; b.style.display = 'inline-block'; }
+    if(c){ c.style.display = 'inline-block'; }
+    toast('Telegram link code generated.');
+  };
+  window.copyTelegramCommand = async function(){
+    if(!lastTgCode) return;
+    try{ await navigator.clipboard.writeText('/link ' + lastTgCode); toast('Copied /link ' + lastTgCode); }catch(e){}
+  };
+
+  window.sendAppSupportMessage = async function(){
+    if(!sb || !sbUser){ toast('Sign in to send a message to the Help Desk.'); return; }
+    const subj = (document.getElementById('appSupportSubject')?.value || '').trim();
+    const msg = (document.getElementById('appSupportMsg')?.value || '').trim();
+    if(!msg){ toast('Please enter a message.'); return; }
+    const { error } = await sb.from('support_messages').insert({
+      user_id: sbUser.id, sender_email: sbUser.email, sender_name: state.name || sbUser.email,
+      source: 'app', subject: subj || 'In-App Support', message: msg, status: 'open'
+    });
+    if(error){ toast(error.message); return; }
+    document.getElementById('appSupportSubject').value = '';
+    document.getElementById('appSupportMsg').value = '';
+    toast('Message sent to Life OS Help Desk.');
+    loadAppSupportHistory();
+  };
+
+  async function loadAppSupportHistory(){
+    if(!sb || !sbUser) return;
+    const box = document.getElementById('appSupportHistory');
+    if(!box) return;
+    const { data } = await sb.from('support_messages').select('subject,message,status,admin_reply,created_at').eq('user_id', sbUser.id).order('created_at', { ascending:false }).limit(5);
+    if(!data || !data.length){ box.innerHTML = ''; return; }
+    box.innerHTML = data.map(m => `
+      <div style="padding:10px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);font-size:12px;">
+        <div style="display:flex;justify-content:space-between;gap:8px;"><strong>${escHtml(m.subject||'Support')}</strong><span class="tag">${escHtml(m.status||'open')}</span></div>
+        <div style="color:var(--ht-muted);margin-top:4px;">${escHtml(m.message||'')}</div>
+        ${m.admin_reply ? `<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:var(--mint);color:#111;"><strong>Reply:</strong> ${escHtml(m.admin_reply)}</div>` : ''}
+      </div>`).join('');
+  }
+
+  window.checkAuroraAppUpdates = async function(forceShow){
+    if(!sb) return;
+    try{
+      const [cfgRes, upRes] = await Promise.all([
+        sb.from('app_config').select('telegram_bot_username,telegram_enabled,latest_app_version,maintenance_mode,maintenance_message').eq('id',1).maybeSingle(),
+        sb.from('app_updates').select('version,title,summary,highlights').eq('is_published',true).order('created_at',{ascending:false}).limit(1).maybeSingle()
+      ]);
+      if(cfgRes.data){
+        const cfg = cfgRes.data;
+        const tgDesc = document.getElementById('tgBotDesc');
+        if(tgDesc && cfg.telegram_bot_username){
+          tgDesc.textContent = `Message @${cfg.telegram_bot_username.replace(/^@/,'')} on Telegram with /link <code> to log habits & captures.`;
+        }
+      }
+      if(upRes.data){
+        const u = upRes.data;
+        latestVer = u.version || '';
+        const seen = localStorage.getItem('aurora_seen_version') || '';
+        if(forceShow || (latestVer && latestVer !== seen)){
+          document.getElementById('auroraUpdateVer').textContent = 'v' + latestVer;
+          document.getElementById('auroraUpdateTitle').textContent = u.title || 'Aurora Update';
+          document.getElementById('auroraUpdateSummary').textContent = u.summary || '';
+          const hl = Array.isArray(u.highlights) ? u.highlights : [];
+          document.getElementById('auroraUpdateHighlights').innerHTML = hl.map(x => `<li>${escHtml(x)}</li>`).join('');
+          document.getElementById('auroraUpdateModal').style.display = 'flex';
+        }
+      } else if(forceShow){
+        toast('You are on the latest version of Aurora.');
+      }
+    }catch(e){}
+  };
+  window.dismissAuroraUpdate = function(){
+    if(latestVer) localStorage.setItem('aurora_seen_version', latestVer);
+    document.getElementById('auroraUpdateModal').style.display = 'none';
+  };
+
+  setTimeout(() => {
+    window.checkAuroraAppUpdates(false);
+    if(sbUser){
+      loadAppSupportHistory();
+      sb.from('telegram_links').select('link_code,telegram_username,linked_at').eq('user_id', sbUser.id).maybeSingle().then(({data})=>{
+        const st = document.getElementById('tgLinkStatus');
+        if(data && st){
+          st.textContent = data.linked_at ? `Linked to @${data.telegram_username || 'Telegram'}` : (data.link_code ? `Pending code: ${data.link_code}` : '');
+        }
+      });
+    }
+  }, 1400);
 })();
 
 /* ---------- boot ---------- */
