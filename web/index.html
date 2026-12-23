@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08080A">
+<meta name="theme-color" content="#F7F5F2">
 <title id="metaTitle">Aurora Life OS — Personal Mission Control</title>
 <meta id="metaDesc" name="description" content="Capture ideas, master daily habits, run experiments, and focus with Northern Lights AI voice guidance.">
 <meta id="metaKeywords" name="keywords" content="Aurora Life OS, habit tracker, productivity app, focus timer, personal mission control, PWA">
@@ -105,7 +105,7 @@
   }
 </style>
 </head>
-<body class="theme-dark">
+<body class="theme-light">
   <div id="promoBar" class="promo-bar">
     <span id="promoText">Welcome to Aurora Life OS — Your personal mission control.</span>
     <a id="promoCta" class="promo-cta" href="https://aurora-life-os-peach.vercel.app/">Launch App</a>
@@ -292,8 +292,11 @@ document.getElementById('deckPrev').onclick = () => { deckIdx = (deckIdx - 1 + D
 document.getElementById('deckNext').onclick = () => { deckIdx = (deckIdx + 1) % DECK.length; renderDeck(); };
 renderDeck();
 
+const savedTheme = localStorage.getItem('aurora_web_theme');
+if (savedTheme === 'dark') document.body.classList.remove('theme-light');
 document.getElementById('themeToggleBtn').addEventListener('click', () => {
-  document.body.classList.toggle('theme-light');
+  const isLight = document.body.classList.toggle('theme-light');
+  localStorage.setItem('aurora_web_theme', isLight ? 'light' : 'dark');
 });
 
 function esc(s){ const d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
