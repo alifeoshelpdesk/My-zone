@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F5F2">
-<title>Aurora Life OS — Personal Mission Control</title>
-<meta name="description" content="Capture ideas, master daily habits, run experiments, and focus with Northern Lights AI voice guidance.">
+<title>Aurora Life OS — Personal Mission Control for Builders &amp; Deep Thinkers</title>
+<meta name="description" content="Stop juggling 5 productivity apps. Aurora Life OS unifies daily focus, habits, experiments, mood, and Northern Lights AI voice in one installable PWA.">
 <meta name="keywords" content="Aurora Life OS, habit tracker, productivity app, focus timer, personal mission control, PWA">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -20,27 +20,27 @@
 
     <section class="hero">
       <div>
-        <div class="pill"><span class="pill-dot"></span><span>Installable PWA • Cloud Synced</span></div>
-        <h1 id="heroHeadline">Your Life, Engineered in One Mission Control.</h1>
-        <p id="heroSubheadline">Capture ideas, master daily habits, run experiments, and focus with Northern Lights AI voice guidance — synced securely across devices.</p>
+        <div class="pill"><span class="pill-dot"></span><span>Built for Solo Builders, Creators &amp; Deep-Work Thinkers</span></div>
+        <h1 id="heroHeadline">Stop Juggling 5 Apps Just to Run Your Day.</h1>
+        <p id="heroSubheadline">Aurora Life OS turns scattered notes, forgotten habits, focus timers, and mood check-ins into one calm, fast Mission Control—with a speech-reactive Northern Lights AI companion and Telegram logging.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="./account.html">Create Account →</a>
-          <a class="btn btn-yellow" href="./pricing.html">See Plans</a>
-          <a class="btn" href="./features.html">Explore Features</a>
+          <a class="btn btn-primary" href="./account.html">Try Aurora Free →</a>
+          <a class="btn btn-yellow" href="./pricing.html">View Packs</a>
+          <a class="btn" href="./features.html">See Every Module</a>
         </div>
         <div class="hero-meta mono">
-          <span>✓ Email Verification</span>
-          <span>✓ Offline-First PWA</span>
-          <span>✓ Telegram Bot Logging</span>
+          <span>✓ 60-Second Setup</span>
+          <span>✓ Works Offline (PWA)</span>
+          <span>✓ Cloud + Telegram Sync</span>
         </div>
       </div>
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <span class="mono" style="font-size:12px;color:var(--muted);" id="deckCounter">01 / 05 • DASHBOARD</span>
-          <span class="mono" style="font-size:11px;padding:3px 9px;border:var(--border) solid var(--ink);border-radius:999px;background:var(--mint);color:#111;">LIVE PREVIEW</span>
+          <span class="mono" style="font-size:11px;padding:3px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--mint);color:#111;font-weight:700;">INTERACTIVE PREVIEW</span>
         </div>
-        <div id="deckBody" style="background:var(--soft);border:var(--border) solid var(--ink);border-radius:14px;padding:16px;min-height:175px;"></div>
+        <div id="deckBody" style="background:var(--soft);border:var(--border) solid var(--ink);border-radius:14px;padding:14px;min-height:225px;"></div>
         <div class="deck-controls">
           <button class="btn" id="deckPrev" type="button">← Prev</button>
           <div class="dots" id="deckDots"></div>
@@ -50,20 +50,92 @@
     </section>
 
     <section class="metrics-strip">
-      <div class="metric"><div class="v" style="color:#0D8A57;">9+</div><div class="l">Integrated Life OS Modules</div></div>
-      <div class="metric"><div class="v" style="color:#A67B00;">3</div><div class="l">Themes (Light, Dark, Minimal)</div></div>
-      <div class="metric"><div class="v" style="color:#0B6FA4;">100%</div><div class="l">Offline-Ready PWA</div></div>
-      <div class="metric"><div class="v" style="color:#6B46C1;">24/7</div><div class="l">Telegram &amp; Cloud Sync</div></div>
+      <div class="metric"><div class="v" style="color:#0D8A57;">10s</div><div class="l">Morning Check-In Flow</div></div>
+      <div class="metric"><div class="v" style="color:#A67B00;">9+</div><div class="l">Unified Life OS Modules</div></div>
+      <div class="metric"><div class="v" style="color:#0B6FA4;">3</div><div class="l">Distinct Visual Modes</div></div>
+      <div class="metric"><div class="v" style="color:#6B46C1;">24/7</div><div class="l">Telegram + Cloud Sync</div></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Why Builders Switch</span>
+          <h2>One Mission Control vs. App Chaos</h2>
+          <p>Most productivity stacks fail because capturing an idea, checking a habit, and starting a focus block live in different tabs.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card compare-bad">
+          <span class="tag" style="background:var(--coral);">The Old Way</span>
+          <h3>5 Disconnected Tabs</h3>
+          <ul class="compare-list">
+            <li>✕ Notes buried in one app, habits in another, timers in a third</li>
+            <li>✕ Endless scrolling just to log your mood or daily priorities</li>
+            <li>✕ Bloated workspaces that slow down when you just want to execute</li>
+            <li>✕ No quick way to log wins or habits from chat on the go</li>
+          </ul>
+        </div>
+        <div class="card compare-good">
+          <span class="tag" style="background:var(--mint);">With Aurora Life OS</span>
+          <h3>One Action-First Workspace</h3>
+          <ul class="compare-list">
+            <li>✓ Top 3 Focus outcomes, Quick Capture, Mood &amp; Habits right at the top</li>
+            <li>✓ Streak multipliers &amp; letter-coded heatmaps make momentum visible</li>
+            <li>✓ Northern Lights AI Voice mode reacts live to your speech cadence</li>
+            <li>✓ Send <code>/habit</code> or <code>/capture</code> from Telegram and sync instantly</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Adaptive Aesthetic</span>
+          <h2>Pick the Vibe That Keeps You Focused</h2>
+          <p>Switch themes inside Aurora anytime—click below to preview how the workspace transforms.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" type="button" onclick="setThemeDemo('light')">Light</button>
+          <button class="btn" type="button" onclick="setThemeDemo('dark')">Pure B&amp;W Dark</button>
+          <button class="btn btn-yellow" type="button" onclick="setThemeDemo('neo')">Neo-Brutalism</button>
+        </div>
+      </div>
+      <div id="themeStage" class="theme-stage st-light">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <strong style="font-family:'Space Grotesk',sans-serif;font-size:18px;" id="themeStageTitle">Light Mode — Crisp Daylight Clarity</strong>
+          <span class="mock-pill" style="background:var(--yellow);">STREAK 14 DAYS • 2.0x</span>
+        </div>
+        <div class="grid-3">
+          <div style="padding:12px;border-radius:12px;border:2px solid currentColor;"><strong>Today's Focus</strong><div style="font-size:13px;opacity:.8;margin-top:4px;">Ship v2 landing hooks &amp; test flow</div></div>
+          <div style="padding:12px;border-radius:12px;border:2px solid currentColor;"><strong>Energy &amp; Mood</strong><div style="font-size:13px;opacity:.8;margin-top:4px;">High Focus • Calm • Ready</div></div>
+          <div style="padding:12px;border-radius:12px;border:2px solid currentColor;"><strong>Next Milestone</strong><div style="font-size:13px;opacity:.8;margin-top:4px;">21-Day Builder Streak (7 left)</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Zero Friction Onboarding</span>
+          <h2>Up and Running in 60 Seconds</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><span class="tag" style="background:var(--yellow);">Step 01</span><h3>Create Your Account</h3><p style="margin:6px 0 0;color:var(--muted);font-size:14px;">Register in seconds with email verification—or explore the 30-day sample dataset right inside Settings.</p></div>
+        <div class="card"><span class="tag" style="background:var(--blue);">Step 02</span><h3>Set Your Top 3 &amp; Habits</h3><p style="margin:6px 0 0;color:var(--muted);font-size:14px;">Lock in today's priorities, choose your daily habits, and optionally link your Telegram bot.</p></div>
+        <div class="card"><span class="tag" style="background:var(--mint);">Step 03</span><h3>Install &amp; Sync Everywhere</h3><p style="margin:6px 0 0;color:var(--muted);font-size:14px;">Add Aurora to your iPhone, Android, or desktop home screen as an offline-ready PWA.</p></div>
+      </div>
     </section>
 
     <section class="cta-box">
       <div>
-        <h2 style="font-size:28px;margin-bottom:6px;">Ready to launch your Mission Control?</h2>
-        <p style="margin:0;font-weight:500;">Register in seconds, pick a plan, or open Aurora directly in your browser.</p>
+        <h2 style="font-size:28px;margin-bottom:6px;">See how calm a structured day feels.</h2>
+        <p style="margin:0;font-weight:500;">Create your free account or open Aurora directly in your browser to test the workflow.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn" style="background:#111;color:#fff;" href="./account.html">Register &amp; Purchase</a>
-        <a class="btn" style="background:#fff;color:#111;" href="https://aurora-life-os-peach.vercel.app/">Open App →</a>
+        <a class="btn" style="background:#111;color:#fff;" href="./account.html">Create Free Account →</a>
+        <a class="btn" style="background:#fff;color:#111;" href="https://aurora-life-os-peach.vercel.app/">Open Live App</a>
       </div>
     </section>
 
@@ -71,24 +143,97 @@
   </div>
 <script src="./assets/site.js"></script>
 <script>
+const focusDone = [true, false, false];
+function toggleMockTask(i){ focusDone[i] = !focusDone[i]; renderDeck(); }
+
 const DECK = [
-  { tag: '01 / 05 • DASHBOARD', title: "Today's Focus & Quick Capture", body: 'Prioritize your top 3 outcomes, capture thoughts in one click, and track Mood & Energy without scrolling.' },
-  { tag: '02 / 05 • HABITS', title: 'Habit Tracker & Streak Multipliers', body: 'Daily check-off cards, live progress bars, milestone celebrations, and completion leaderboards.' },
-  { tag: '03 / 05 • AI VOICE', title: 'Northern Lights Voice Mode', body: 'Speech-reactive polar aurora canvas with Calm, Neutral, and Supportive voice profiles.' },
-  { tag: '04 / 05 • INSIGHTS', title: 'Category × Status Heatmap', body: 'Interactive 14-day analytics, letter-coded activity tiles, and selected-day breakdown inspector.' },
-  { tag: '05 / 05 • TELEGRAM', title: 'Log from Telegram Chat', body: 'Send /habit or /capture from Telegram and watch your Aurora workspace update automatically.' }
+  {
+    tag: '01 / 05 • ACTION-FIRST DASHBOARD',
+    render: () => `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-family:'Space Grotesk',sans-serif;">Today's Focus (Click to test)</strong>
+        <span class="mock-pill" style="background:var(--yellow);">MOOD: DIALED IN</span>
+      </div>
+      <div style="display:grid;gap:7px;">
+        ${['Finalize product launch hooks', '30m Deep Work focus sprint', 'Log evening reflection & win'].map((t,i)=>`
+          <div class="mock-row ${focusDone[i]?'done':''}" onclick="toggleMockTask(${i})">
+            <span>${focusDone[i]?'☑':'☐'} ${t}</span>
+            <span class="mock-pill" style="background:${focusDone[i]?'var(--mint)':'var(--soft)'};color:#111;">${focusDone[i]?'DONE':'ACTIVE'}</span>
+          </div>`).join('')}
+      </div>`
+  },
+  {
+    tag: '02 / 05 • HABITS & STREAK MULTIPLIERS',
+    render: () => `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-family:'Space Grotesk',sans-serif;">Habit Momentum</strong>
+        <span class="mock-pill" style="background:var(--mint);">2.0x STREAK</span>
+      </div>
+      <div style="display:grid;gap:8px;font-size:13px;">
+        <div><div style="display:flex;justify-content:space-between;"><span>Deep Work (60m)</span><b>14d streak</b></div><div style="height:8px;border:1.5px solid var(--ink);border-radius:99px;background:var(--card-bg);overflow:hidden;margin-top:4px;"><div style="width:88%;height:100%;background:var(--mint);"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;"><span>Morning Hydration &amp; Walk</span><b>9d streak</b></div><div style="height:8px;border:1.5px solid var(--ink);border-radius:99px;background:var(--card-bg);overflow:hidden;margin-top:4px;"><div style="width:72%;height:100%;background:var(--blue);"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;"><span>Zero-Distraction Reading</span><b>6d streak</b></div><div style="height:8px;border:1.5px solid var(--ink);border-radius:99px;background:var(--card-bg);overflow:hidden;margin-top:4px;"><div style="width:60%;height:100%;background:var(--yellow);"></div></div></div>
+      </div>`
+  },
+  {
+    tag: '03 / 05 • NORTHERN LIGHTS AI VOICE',
+    render: () => `
+      <div class="mock-aurora">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" style="font-size:11px;opacity:.85;">AURORA AI • SPEECH-REACTIVE</span>
+          <span class="mock-pill" style="background:var(--mint);">LIVE</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;margin:14px 0;">“Ready for your evening check-in. What was your biggest win today?”</div>
+        <div style="display:flex;gap:8px;justify-content:center;">
+          <span class="mock-pill" style="background:rgba(255,255,255,.9);">🎙 Mic</span>
+          <span class="mock-pill" style="background:rgba(255,255,255,.9);">🔇 Mute</span>
+          <span class="mock-pill" style="background:var(--coral);">✕ End</span>
+        </div>
+      </div>`
+  },
+  {
+    tag: '04 / 05 • KNOWLEDGE HEATMAP',
+    render: () => `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong style="font-family:'Space Grotesk',sans-serif;">Category × Status Matrix</strong>
+        <span class="mono" style="font-size:11px;color:var(--muted);">F=Focus H=Habit E=Exp W=Win</span>
+      </div>
+      <div class="mock-hm">
+        <span style="background:var(--mint);">F</span><span style="background:var(--yellow);">H</span><span style="background:var(--blue);">E</span><span style="background:var(--mint);">W</span>
+        <span style="background:var(--blue);">F</span><span style="background:var(--mint);">H</span><span style="background:var(--coral);">E</span><span style="background:var(--yellow);">W</span>
+        <span style="background:var(--mint);">F</span><span style="background:var(--mint);">H</span><span style="background:var(--blue);">E</span><span style="background:var(--mint);">W</span>
+      </div>`
+  },
+  {
+    tag: '05 / 05 • TELEGRAM QUICK LOGGING',
+    render: () => `
+      <div class="mock-tg">
+        <div class="mock-bubble me">/habit Deep Work 60m</div>
+        <div class="mock-bubble bot">✓ Logged <strong>Deep Work (60m)</strong> to Aurora. Streak is now 15 days!</div>
+        <div class="mock-bubble me">/capture Test onboarding hook</div>
+        <div class="mock-bubble bot">✓ Saved to <strong>Capture</strong> &amp; synced to cloud.</div>
+      </div>`
+  }
 ];
 let deckIdx = 0;
 function renderDeck(){
   const item = DECK[deckIdx];
   document.getElementById('deckCounter').textContent = item.tag;
-  document.getElementById('deckBody').innerHTML = `<h3 style="margin-bottom:8px;">${item.title}</h3><p style="margin:0;color:var(--muted);font-size:14px;">${item.body}</p>`;
+  document.getElementById('deckBody').innerHTML = item.render();
   document.getElementById('deckDots').innerHTML = DECK.map((_,i)=>`<button class="dot ${i===deckIdx?'active':''}" onclick="setDeck(${i})" aria-label="Slide ${i+1}"></button>`).join('');
 }
+window.toggleMockTask = toggleMockTask;
 window.setDeck = (i) => { deckIdx = i; renderDeck(); };
 document.getElementById('deckPrev').onclick = () => { deckIdx = (deckIdx - 1 + DECK.length) % DECK.length; renderDeck(); };
 document.getElementById('deckNext').onclick = () => { deckIdx = (deckIdx + 1) % DECK.length; renderDeck(); };
 renderDeck();
+
+window.setThemeDemo = (mode) => {
+  const st = document.getElementById('themeStage');
+  const title = document.getElementById('themeStageTitle');
+  st.className = 'theme-stage ' + (mode === 'dark' ? 'st-dark' : mode === 'neo' ? 'st-neo' : 'st-light');
+  title.textContent = mode === 'dark' ? 'Pure B&W Dark — Crisp White Borders & Shadows' : mode === 'neo' ? 'Neo-Brutalism — Bold Cards & High-Contrast Focus' : 'Light Mode — Crisp Daylight Clarity';
+};
 </script>
 </body>
 </html>
