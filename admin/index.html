@@ -94,6 +94,12 @@
     .kpi-grid{grid-template-columns:repeat(2,1fr);}
     .grid-2{grid-template-columns:1fr;}
   }
+  .pack-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+  .pack-pill{padding:7px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--soft);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;cursor:pointer;}
+  .pack-pill.active{background:var(--mint);color:#111;}
+  .feat-circle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--soft);margin-bottom:8px;cursor:pointer;user-select:none;}
+  .feat-circle-dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--card-bg);color:transparent;transition:all .15s ease;}
+  .feat-circle-row.on .feat-circle-dot{background:var(--mint);color:#111;}
 </style>
 </head>
 <body class="theme-light">
@@ -228,6 +234,7 @@
       <div class="grid-2">
         <div class="card">
           <h3 style="margin-bottom:12px;">Packs &amp; Feature Permissions</h3>
+          <div class="pack-pills" id="packPillsBar"></div>
           <div class="field"><label>Select Pack to Configure</label><select id="planSelect"></select></div>
           <form id="planForm">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -363,6 +370,11 @@
           <div class="toggle-row"><label>Enable Focus Music Player</label><input id="acMusic" type="checkbox"></div>
           <div class="toggle-row"><label>Maintenance Mode (Admins bypass)</label><input id="acMaint" type="checkbox"></div>
           <div class="field"><label>Maintenance Message</label><input id="acMaintMsg" type="text"></div>
+          <div class="toggle-row"><label>Enable Install Android APK Button (App &amp; Website)</label><input id="acApkEnabled" type="checkbox"></div>
+          <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;">
+            <div class="field"><label>APK Version</label><input id="acApkVersion" type="text" placeholder="1.0.0"></div>
+            <div class="field"><label>Android APK Download URL</label><input id="acApkUrl" type="url" placeholder="https://github.com/.../aurora-life-os.apk"></div>
+          </div>
           <button class="btn btn-mint" type="submit">Save App &amp; Storage Controls</button>
           <div id="acMsg" class="msg"></div>
         </form>
@@ -524,15 +536,11 @@ async function refreshAll(){
   inbox = inbRes.data || [];
   appCfg = cfgRes.data || {};
 
-  renderOverview();
-  renderSalesAndPayments();
-  renderPlans();
-  renderDiscounts();
-  renderInbox();
-  renderUsers();
-  renderConfigForms();
-  renderUpdates(upRes.data || []);
-  renderTelegram(tgRes.data || []);
+  [renderOverview, renderSalesAndPayments, renderPlans, renderDiscounts, renderInbox, renderUsers, renderConfigForms].forEach(fn => {
+    try { fn(); } catch (err) { console.error(err); }
+  });
+  try { renderUpdates(upRes.data || []); } catch (err) { console.error(err); }
+  try { renderTelegram(tgRes.data || []); } catch (err) { console.error(err); }
   renderHealth(ms);
 }
 
@@ -613,34 +621,53 @@ window.rejectPayment = async function(id){
 
 function renderPlans(){
   const sel = document.getElementById('planSelect');
-  if (!plans.length) return;
+  const pills = document.getElementById('packPillsBar');
+  if (!plans.length) {
+    sel.innerHTML = '<option value="">No packs found</option>';
+    if (pills) pills.innerHTML = '';
+    return;
+  }
   const cur = sel.value || plans[0].id;
   sel.innerHTML = plans.map(p => `<option value="${p.id}">${esc(p.name)} ($${p.price_monthly}/mo)</option>`).join('');
   sel.value = plans.some(p => p.id === cur) ? cur : plans[0].id;
+  if (pills) {
+    pills.innerHTML = plans.map(p => `<button type="button" class="pack-pill ${p.id===sel.value?'active':''}" onclick="selectPackPill('${p.id}')">${esc(p.name)}</button>`).join('');
+  }
   loadSelectedPlan();
 }
+window.selectPackPill = (id) => {
+  document.getElementById('planSelect').value = id;
+  document.querySelectorAll('#packPillsBar .pack-pill').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes(id)));
+  loadSelectedPlan();
+};
 
 function loadSelectedPlan(){
   const p = plans.find(x => x.id === document.getElementById('planSelect').value);
   if (!p) return;
+  document.querySelectorAll('#packPillsBar .pack-pill').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes(p.id)));
   document.getElementById('planMonthly').value = p.price_monthly;
   document.getElementById('planYearly').value = p.price_yearly;
   document.getElementById('planDesc').value = p.description || '';
   const af = p.allowed_features || {};
   document.getElementById('planFeaturesBox').innerHTML = Object.keys(FEATURE_LABELS).map(k => `
-    <div class="toggle-row">
-      <label>${FEATURE_LABELS[k]}</label>
-      <input type="checkbox" class="plan-feat-cb" data-feat="${k}" ${af[k] ? 'checked' : ''}>
+    <div class="feat-circle-row ${af[k] ? 'on' : ''}" onclick="togglePlanFeatCircle(this)" data-feat="${k}" data-on="${af[k] ? '1' : '0'}">
+      <span>${FEATURE_LABELS[k]}</span>
+      <span class="feat-circle-dot">✓</span>
     </div>
   `).join('');
 }
+window.togglePlanFeatCircle = (row) => {
+  const next = row.dataset.on !== '1';
+  row.dataset.on = next ? '1' : '0';
+  row.classList.toggle('on', next);
+};
 document.getElementById('planSelect').addEventListener('change', loadSelectedPlan);
 
 document.getElementById('planForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const id = document.getElementById('planSelect').value;
   const allowed_features = {};
-  document.querySelectorAll('.plan-feat-cb').forEach(cb => { allowed_features[cb.dataset.feat] = cb.checked; });
+  document.querySelectorAll('#planFeaturesBox [data-feat]').forEach(el => { allowed_features[el.dataset.feat] = el.dataset.on === '1'; });
   const { error } = await sb.from('plans').update({
     price_monthly: Number(document.getElementById('planMonthly').value || 0),
     price_yearly: Number(document.getElementById('planYearly').value || 0),
@@ -769,6 +796,9 @@ function renderConfigForms(){
   document.getElementById('acMusic').checked = !!appCfg.feature_focus_music;
   document.getElementById('acMaint').checked = !!appCfg.maintenance_mode;
   document.getElementById('acMaintMsg').value = appCfg.maintenance_message || '';
+  document.getElementById('acApkEnabled').checked = !!appCfg.apk_enabled;
+  document.getElementById('acApkVersion').value = appCfg.apk_version || '1.0.0';
+  document.getElementById('acApkUrl').value = appCfg.apk_url || '';
 
   document.getElementById('tgEnabled').checked = !!appCfg.telegram_enabled;
   document.getElementById('tgBotUser').value = appCfg.telegram_bot_username || '';
@@ -804,6 +834,9 @@ document.getElementById('appCtrlForm').addEventListener('submit', async (e) => {
     feature_focus_music: document.getElementById('acMusic').checked,
     maintenance_mode: document.getElementById('acMaint').checked,
     maintenance_message: document.getElementById('acMaintMsg').value.trim(),
+    apk_enabled: document.getElementById('acApkEnabled').checked,
+    apk_version: document.getElementById('acApkVersion').value.trim() || '1.0.0',
+    apk_url: document.getElementById('acApkUrl').value.trim(),
     updated_at: new Date().toISOString()
   }).eq('id', 1);
   document.getElementById('acMsg').textContent = error ? error.message : 'App & Storage controls saved ✓';
