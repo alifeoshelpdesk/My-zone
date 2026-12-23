@@ -89,6 +89,46 @@
     </section>
 
     <section class="section-block">
+      <div class="phone-showcase">
+        <div>
+          <span class="kicker">Mobile-First PWA Experience</span>
+          <h2 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:10px;">See How Aurora Feels in Your Hand.</h2>
+          <p style="color:var(--muted);max-width:520px;margin:0 0 18px;">Tap any tab inside the live mobile preview on the right—check off a task, inspect your habit streaks, or test the Northern Lights AI Voice mode.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+            <button class="btn btn-primary" type="button" onclick="setPhoneTab('home')">📱 Dashboard</button>
+            <button class="btn" type="button" onclick="setPhoneTab('habits')">🔥 Habits</button>
+            <button class="btn" type="button" onclick="setPhoneTab('ai')">✨ AI Voice</button>
+            <button class="btn" type="button" onclick="setPhoneTab('insights')">📊 Insights</button>
+            <button class="btn btn-yellow" type="button" id="phoneThemeBtn" onclick="togglePhoneTheme()">🌙 Preview Dark</button>
+          </div>
+          <div class="card" style="padding:16px;">
+            <strong style="font-family:'Space Grotesk',sans-serif;">Installable on iOS &amp; Android</strong>
+            <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">No App Store friction. Add Aurora to your home screen in two taps and use it offline with instant cloud sync when back online.</p>
+          </div>
+        </div>
+
+        <div class="phone-shell">
+          <div class="phone-screen" id="phoneScreen">
+            <div>
+              <div class="phone-notch"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 14px 8px;font-size:11px;font-weight:700;" class="mono">
+                <span>AURORA OS</span>
+                <span style="padding:2px 7px;border-radius:999px;background:var(--mint);color:#111;">SYNCED</span>
+              </div>
+            </div>
+            <div class="phone-body" id="phoneBody"></div>
+            <div class="phone-tabbar">
+              <button class="phone-tab active" data-ptab="home" onclick="setPhoneTab('home')">Home</button>
+              <button class="phone-tab" data-ptab="habits" onclick="setPhoneTab('habits')">Habits</button>
+              <button class="phone-tab" data-ptab="ai" onclick="setPhoneTab('ai')">AI</button>
+              <button class="phone-tab" data-ptab="insights" onclick="setPhoneTab('insights')">Stats</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
       <div class="section-head">
         <div>
           <span class="kicker">Adaptive Aesthetic</span>
@@ -219,7 +259,11 @@ let deckIdx = 0;
 function renderDeck(){
   const item = DECK[deckIdx];
   document.getElementById('deckCounter').textContent = item.tag;
-  document.getElementById('deckBody').innerHTML = item.render();
+  const db = document.getElementById('deckBody');
+  db.classList.remove('deck-anim');
+  void db.offsetWidth;
+  db.classList.add('deck-anim');
+  db.innerHTML = item.render();
   document.getElementById('deckDots').innerHTML = DECK.map((_,i)=>`<button class="dot ${i===deckIdx?'active':''}" onclick="setDeck(${i})" aria-label="Slide ${i+1}"></button>`).join('');
 }
 window.toggleMockTask = toggleMockTask;
@@ -227,6 +271,82 @@ window.setDeck = (i) => { deckIdx = i; renderDeck(); };
 document.getElementById('deckPrev').onclick = () => { deckIdx = (deckIdx - 1 + DECK.length) % DECK.length; renderDeck(); };
 document.getElementById('deckNext').onclick = () => { deckIdx = (deckIdx + 1) % DECK.length; renderDeck(); };
 renderDeck();
+
+let phoneTab = 'home';
+const phoneTasks = [true, false];
+window.togglePhoneTask = (i) => { phoneTasks[i] = !phoneTasks[i]; renderPhone(); };
+window.setPhoneTab = (tab) => {
+  phoneTab = tab;
+  document.querySelectorAll('.phone-tab').forEach(b => b.classList.toggle('active', b.dataset.ptab === tab));
+  renderPhone();
+};
+window.togglePhoneTheme = () => {
+  const scr = document.getElementById('phoneScreen');
+  const dark = scr.classList.toggle('ph-dark');
+  document.getElementById('phoneThemeBtn').textContent = dark ? '☀️ Preview Light' : '🌙 Preview Dark';
+};
+function renderPhone(){
+  const body = document.getElementById('phoneBody');
+  body.style.animation = 'none';
+  void body.offsetWidth;
+  body.style.animation = '';
+  if (phoneTab === 'home') {
+    body.innerHTML = `
+      <div style="padding:10px;border-radius:14px;border:2px solid var(--ink);background:var(--card-bg);margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:13px;">Today's Focus</strong>
+          <span class="mock-pill" style="background:var(--yellow);">14d STREAK</span>
+        </div>
+        ${['Ship morning sprint','Review habit goals'].map((t,i)=>`
+          <div class="mock-row ${phoneTasks[i]?'done':''}" style="margin-top:6px;font-size:12px;" onclick="togglePhoneTask(${i})">
+            <span>${phoneTasks[i]?'☑':'☐'} ${t}</span>
+          </div>`).join('')}
+      </div>
+      <div style="padding:10px;border-radius:14px;border:2px solid var(--ink);background:var(--soft);">
+        <strong style="font-size:12px;">Mood &amp; Energy</strong>
+        <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+          <span class="mock-pill" style="background:var(--mint);">⚡ High</span>
+          <span class="mock-pill" style="background:var(--blue);">🧠 Focused</span>
+        </div>
+      </div>`;
+  } else if (phoneTab === 'habits') {
+    body.innerHTML = `
+      <div style="padding:12px;border-radius:14px;border:2px solid var(--ink);background:var(--card-bg);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:13px;">Daily Habits</strong>
+          <span class="mock-pill" style="background:var(--mint);">2.0x</span>
+        </div>
+        <div style="display:grid;gap:9px;font-size:12px;">
+          <div><div style="display:flex;justify-content:space-between;"><span>Deep Work</span><b>14d</b></div><div style="height:7px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;margin-top:3px;"><div style="width:90%;height:100%;background:var(--mint);"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;"><span>Hydration</span><b>9d</b></div><div style="height:7px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;margin-top:3px;"><div style="width:74%;height:100%;background:var(--blue);"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;"><span>Reading</span><b>6d</b></div><div style="height:7px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;margin-top:3px;"><div style="width:58%;height:100%;background:var(--yellow);"></div></div></div>
+        </div>
+      </div>`;
+  } else if (phoneTab === 'ai') {
+    body.innerHTML = `
+      <div class="mock-aurora" style="min-height:290px;">
+        <span class="mono" style="font-size:10px;opacity:.85;">AURORA AI • MOBILE VOICE</span>
+        <div style="font-size:14px;font-weight:600;line-height:1.4;">“Good evening. You completed 2 of 3 priorities today—want to log a quick win?”</div>
+        <div style="display:flex;gap:6px;justify-content:center;">
+          <span class="mock-pill" style="background:#fff;">🎙 Mic</span>
+          <span class="mock-pill" style="background:#fff;">🔇 Mute</span>
+          <span class="mock-pill" style="background:var(--coral);">✕ End</span>
+        </div>
+      </div>`;
+  } else {
+    body.innerHTML = `
+      <div style="padding:12px;border-radius:14px;border:2px solid var(--ink);background:var(--card-bg);">
+        <strong style="font-size:13px;">Knowledge Heatmap</strong>
+        <div class="mock-hm">
+          <span style="background:var(--mint);">F</span><span style="background:var(--yellow);">H</span><span style="background:var(--blue);">E</span><span style="background:var(--mint);">W</span>
+          <span style="background:var(--blue);">F</span><span style="background:var(--mint);">H</span><span style="background:var(--coral);">E</span><span style="background:var(--yellow);">W</span>
+          <span style="background:var(--mint);">F</span><span style="background:var(--mint);">H</span><span style="background:var(--blue);">E</span><span style="background:var(--mint);">W</span>
+        </div>
+        <p style="margin:10px 0 0;font-size:11px;color:var(--muted);">Tap any tile in Aurora for your 14-day breakdown.</p>
+      </div>`;
+  }
+}
+renderPhone();
 
 window.setThemeDemo = (mode) => {
   const st = document.getElementById('themeStage');
