@@ -3537,6 +3537,7 @@
             <button class="btn" id="htCsvBtn" type="button">Export habits (.csv)</button>
             <button class="btn yellow" id="htDownloadHtmlBtn" type="button">Download snapshot (.html)</button>
             <button class="btn" id="pwaInstallBtn" type="button" onclick="triggerPwaInstall()">📲 Install App</button>
+            <a class="btn yellow" id="apkInstallBtn" href="#" target="_blank" rel="noopener" style="display:none;">📦 Install APK</a>
             <input type="file" id="settingsImportJsonFile" accept="application/json,.json" class="ht-hidden" aria-label="Choose a JSON backup file to restore" />
           </div>
         </div>
@@ -10614,7 +10615,7 @@ window.triggerPwaInstall = async function(){
     if(!sb) return;
     try{
       const [cfgRes, upRes] = await Promise.all([
-        sb.from('app_config').select('telegram_bot_username,telegram_enabled,latest_app_version,maintenance_mode,maintenance_message').eq('id',1).maybeSingle(),
+        sb.from('app_config').select('telegram_bot_username,telegram_enabled,latest_app_version,maintenance_mode,maintenance_message,apk_enabled,apk_url,apk_version').eq('id',1).maybeSingle(),
         sb.from('app_updates').select('version,title,summary,highlights').eq('is_published',true).order('created_at',{ascending:false}).limit(1).maybeSingle()
       ]);
       if(cfgRes.data){
@@ -10622,6 +10623,16 @@ window.triggerPwaInstall = async function(){
         const tgDesc = document.getElementById('tgBotDesc');
         if(tgDesc && cfg.telegram_bot_username){
           tgDesc.textContent = `Message @${cfg.telegram_bot_username.replace(/^@/,'')} on Telegram with /link <code> to log habits & captures.`;
+        }
+        const apkBtn = document.getElementById('apkInstallBtn');
+        if(apkBtn){
+          if(cfg.apk_enabled && cfg.apk_url){
+            apkBtn.href = cfg.apk_url;
+            apkBtn.textContent = `📦 Install APK (${cfg.apk_version || 'v1.0'})`;
+            apkBtn.style.display = 'inline-flex';
+          } else {
+            apkBtn.style.display = 'none';
+          }
         }
       }
       if(upRes.data){
