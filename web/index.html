@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080A">
+<title>Aurora Life OS — Personal Mission Control</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080A;
+    --ink:#FFFFFF;
+    --card-bg:#111115;
+    --soft:#1B1B22;
+    --muted:#B8B8C2;
+    --yellow:#FFD93D;
+    --blue:#59C3FF;
+    --mint:#5BE7A9;
+    --coral:#FF7B72;
+    --purple:#9F7AEA;
+    --shadow-c:255,255,255;
+    --border:2px;
+    --r-lg:22px;
+    --r-md:16px;
+  }
+  body.theme-light{
+    --bg:#F7F5F2;
+    --ink:#111111;
+    --card-bg:#FFFFFF;
+    --soft:#EAE6DF;
+    --muted:#555555;
+    --shadow-c:17,17,17;
+    --border:3px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:clip;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    background-image:radial-gradient(circle at 1px 1px, rgba(var(--shadow-c),0.14) 1px, transparent 0);
+    background-size:22px 22px;
+    line-height:1.55;
+  }
+  h1,h2,h3,h4,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .promo-bar{
+    display:none;
+    background:var(--yellow);
+    color:#111111;
+    border-bottom:var(--border) solid var(--ink);
+    padding:10px 18px;
+    text-align:center;
+    font-size:13px;
+    font-weight:600;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .promo-bar.show{display:flex;}
+  .promo-cta{
+    background:#111111;
+    color:#FFFFFF;
+    padding:4px 12px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px;}
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:var(--card-bg);
+    border:var(--border) solid var(--ink);
+    border-radius:999px;
+    padding:10px 18px;
+    box-shadow:5px 5px 0 rgba(var(--shadow-c),0.95);
+    position:sticky;top:16px;z-index:50;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;}
+  .brand-mark{
+    width:32px;height:32px;border-radius:10px;
+    border:var(--border) solid var(--ink);
+    display:grid;place-items:center;background:#111116;
+  }
+  .nav-links{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:600;color:var(--muted);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-actions{display:flex;align-items:center;gap:10px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:10px 18px;border-radius:12px;
+    border:var(--border) solid var(--ink);
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;
+    background:var(--card-bg);color:var(--ink);
+    box-shadow:3px 3px 0 rgba(var(--shadow-c),0.95);
+    cursor:pointer;transition:transform .14s ease, box-shadow .14s ease;
+  }
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(var(--shadow-c),1);}
+  .btn-primary{background:var(--mint);color:#111111;}
+  .btn-yellow{background:var(--yellow);color:#111111;}
+  .hero{
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:28px;align-items:center;
+    margin-top:46px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;border-radius:999px;
+    border:var(--border) solid var(--ink);
+    background:var(--soft);font-size:12px;font-weight:700;
+    margin-bottom:18px;
+  }
+  .pill-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);}
+  .hero h1{font-size:clamp(34px,5vw,56px);line-height:1.06;margin-bottom:18px;}
+  .hero p{font-size:17px;color:var(--muted);max-width:560px;margin:0 0 26px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted);}
+  .card{
+    background:var(--card-bg);
+    border:var(--border) solid var(--ink);
+    border-radius:var(--r-lg);
+    padding:22px;
+    box-shadow:6px 6px 0 rgba(var(--shadow-c),0.95);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(var(--shadow-c),1);}
+  .preview-stack{display:grid;gap:14px;}
+  .mini-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .mini-stat{
+    background:var(--soft);
+    border:var(--border) solid var(--ink);
+    border-radius:14px;padding:12px;
+  }
+  .mini-stat .v{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;}
+  .mini-stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+  .section-head{margin:72px 0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .section-head h2{font-size:30px;}
+  .section-head p{margin:0;color:var(--muted);max-width:520px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .tag{
+    display:inline-block;padding:4px 10px;border-radius:999px;
+    font-size:11px;font-weight:700;border:var(--border) solid var(--ink);
+    margin-bottom:12px;color:#111111;
+  }
+  .card h3{font-size:20px;margin-bottom:8px;}
+  .card p{margin:0;color:var(--muted);font-size:14px;}
+  .cta-box{
+    margin-top:72px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    background:var(--card-bg);
+    border:var(--border) solid var(--ink);
+    border-radius:var(--r-lg);
+    padding:32px;
+    box-shadow:8px 8px 0 rgba(var(--shadow-c),0.95);
+  }
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(var(--shadow-c),0.2);
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    color:var(--muted);font-size:13px;
+  }
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;}
+    .grid-3{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body class="theme-dark">
+  <div id="promoBar" class="promo-bar">
+    <span id="promoText">Welcome to Aurora Life OS — Your personal mission control.</span>
+    <a id="promoCta" class="promo-cta" href="https://aurora-life-os-peach.vercel.app/">Launch App</a>
+  </div>
+
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 128 128" fill="none">
+            <path d="M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z" fill="#5BE7A9"/>
+            <path d="M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z" fill="#FFD93D"/>
+          </svg>
+        </span>
+        <span>Aurora Life OS</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#ai-voice">Aurora AI</a>
+        <a href="#sync">Cloud Sync</a>
+        <a href="https://aurora-life-os-peach.vercel.app/admin.html">Admin</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn" id="themeToggleBtn" type="button" title="Toggle theme">Theme</button>
+        <a class="btn btn-primary" href="https://aurora-life-os-peach.vercel.app/">Open App</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="pill"><span class="pill-dot"></span><span>Installable PWA • Cloud Synced</span></div>
+        <h1 id="heroHeadline">Your Life, Engineered in One Mission Control.</h1>
+        <p id="heroSubheadline">Capture ideas, master daily habits, run experiments, and focus with Northern Lights AI voice guidance — synced securely across devices.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://aurora-life-os-peach.vercel.app/">Launch Aurora Free →</a>
+          <a class="btn btn-yellow" href="https://aurora-life-os-peach.vercel.app/admin.html">Owner Admin Panel</a>
+        </div>
+        <div class="hero-meta mono">
+          <span>✓ Email Verification &amp; Auth</span>
+          <span>✓ Offline-First PWA</span>
+          <span>✓ Light / Dark / Neo-Brutal</span>
+        </div>
+      </div>
+
+      <div class="card preview-stack">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" style="font-size:12px;color:var(--muted);">LIVE WORKSPACE SNAPSHOT</span>
+          <span class="mono" style="font-size:11px;padding:3px 9px;border:var(--border) solid var(--ink);border-radius:999px;background:var(--mint);color:#111;">ONLINE</span>
+        </div>
+        <div class="mini-stat-row">
+          <div class="mini-stat">
+            <div class="v" style="color:var(--mint);">14d</div>
+            <div class="l">Streak</div>
+          </div>
+          <div class="mini-stat">
+            <div class="v" style="color:var(--yellow);">92%</div>
+            <div class="l">Focus</div>
+          </div>
+          <div class="mini-stat">
+            <div class="v" style="color:var(--blue);">28</div>
+            <div class="l">Insights</div>
+          </div>
+        </div>
+        <div style="background:var(--soft);border:var(--border) solid var(--ink);border-radius:14px;padding:14px;">
+          <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Aurora Northern Lights Voice Mode</div>
+          <div style="font-size:13px;color:var(--muted);">Reactive polar aurora canvas with Calm, Neutral, and Supportive voice profiles.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head" id="features">
+      <div>
+        <h2>Built for Daily Execution</h2>
+        <p>Every module works together without clutter—from quick capture to 14-day analytics.</p>
+      </div>
+    </div>
+
+    <section class="grid-3">
+      <div class="card">
+        <span class="tag" style="background:var(--mint);">Execution</span>
+        <h3>Action-First Dashboard</h3>
+        <p>Today's Focus, Quick Capture, Habits, Wins, and Mood &amp; Energy arranged for zero-friction daily check-ins.</p>
+      </div>
+      <div class="card" id="ai-voice">
+        <span class="tag" style="background:var(--purple);">Voice AI</span>
+        <h3>Northern Lights AI Mode</h3>
+        <p>Interactive voice assistant with speech-reactive aurora curtains, floating Mic/Mute/End controls, and dashboard actions.</p>
+      </div>
+      <div class="card" id="sync">
+        <span class="tag" style="background:var(--blue);">Cloud &amp; PWA</span>
+        <h3>Supabase Auth + Sync</h3>
+        <p>Register with email verification, sync your workspace automatically in the background, and install as a native-feel PWA.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--yellow);">Analytics</span>
+        <h3>Insights &amp; Heatmaps</h3>
+        <p>Category × Status matrix with letter indicators, 14-day interactive charts, and habit completion leaderboards.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--coral);">Growth</span>
+        <h3>Experiments &amp; Timeline</h3>
+        <p>Test personal hypotheses, track milestones, and review your progress chronologically on an interactive timeline.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--mint);">Audio</span>
+        <h3>Focus Music Studio</h3>
+        <p>Built-in Web Audio soundscapes with custom MP3 support and a clean, distraction-free player.</p>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <div>
+        <h2 style="font-size:28px;margin-bottom:6px;">Ready to take control of your day?</h2>
+        <p style="margin:0;color:var(--muted);">Start using Aurora Life OS in your browser or install it on your phone in seconds.</p>
+      </div>
+      <a class="btn btn-primary" href="https://aurora-life-os-peach.vercel.app/">Open Aurora Mission Control →</a>
+    </section>
+
+    <footer>
+      <span>Aurora Life OS • Personal Mission Control</span>
+      <div style="display:flex;gap:16px;">
+        <a href="https://aurora-life-os-peach.vercel.app/">Launch App</a>
+        <a href="https://aurora-life-os-peach.vercel.app/admin.html">Admin Panel</a>
+      </div>
+    </footer>
+  </div>
+
+<script>
+const SUPABASE_URL = 'https://wwvukedeearqoulcilec.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_0RzA3eApMTNx4OPbZBe5iw_W9Yg0Y2K';
+const sb = (window.supabase && typeof window.supabase.createClient === 'function')
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+
+document.getElementById('themeToggleBtn').addEventListener('click', () => {
+  document.body.classList.toggle('theme-light');
+  document.body.classList.toggle('theme-dark');
+});
+
+(async function loadPublicConfig(){
+  if (!sb) return;
+  try {
+    const { data } = await sb.from('app_config').select('*').eq('id', 1).maybeSingle();
+    if (!data) return;
+    if (data.hero_headline) document.getElementById('heroHeadline').textContent = data.hero_headline;
+    if (data.hero_subheadline) document.getElementById('heroSubheadline').textContent = data.hero_subheadline;
+    if (data.announcement_enabled && data.announcement_text) {
+      const bar = document.getElementById('promoBar');
+      document.getElementById('promoText').textContent = data.announcement_text;
+      const cta = document.getElementById('promoCta');
+      cta.textContent = data.announcement_cta_label || 'Open App';
+      cta.href = data.announcement_cta_url || 'https://aurora-life-os-peach.vercel.app/';
+      bar.classList.add('show');
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
