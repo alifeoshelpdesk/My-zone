@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F5F2">
+<title>Account &amp; Purchase — Aurora Life OS</title>
+<meta name="description" content="Register your Aurora Life OS account, verify your email, and choose your plan.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body class="theme-light">
+  <div id="sitePromoSlot"></div>
+  <div class="wrap">
+    <div id="siteNavSlot"></div>
+
+    <div class="page-hero">
+      <div class="pill"><span class="pill-dot"></span><span>Register &amp; Purchase</span></div>
+      <h1>Your Aurora Account</h1>
+      <p>Create your verified account or sign in to purchase a pack and launch Aurora Life OS.</p>
+    </div>
+
+    <div class="grid-2" id="authPanel">
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Create Account</h3>
+        <form id="regForm">
+          <input id="rName" type="text" required placeholder="Full name">
+          <input id="rEmail" type="email" required placeholder="Email address">
+          <input id="rPass" type="password" required minlength="6" placeholder="Password (min 6 chars)">
+          <button class="btn btn-primary" type="submit" style="width:100%;">Register &amp; Verify Email</button>
+          <div id="regMsg" class="mono" style="font-size:12px;margin-top:10px;"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Sign In</h3>
+        <form id="signForm">
+          <input id="sEmail" type="email" required placeholder="Email address">
+          <input id="sPass" type="password" required placeholder="Password">
+          <button class="btn btn-yellow" type="submit" style="width:100%;">Sign In</button>
+          <div id="signMsg" class="mono" style="font-size:12px;margin-top:10px;"></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card" id="purchasePanel" style="display:none;max-width:640px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <h3 id="acctEmail">Signed in</h3>
+          <span class="mono" style="font-size:12px;color:var(--muted);">Select a pack to activate your Aurora Life OS plan</span>
+        </div>
+        <button class="btn" id="acctSignOut" type="button">Sign Out</button>
+      </div>
+      <form id="buyForm">
+        <label class="mono" style="font-size:12px;display:block;margin-bottom:6px;">Choose Pack</label>
+        <select id="buyPlan" style="width:100%;padding:10px 12px;border-radius:11px;border:var(--border) solid var(--ink);background:var(--soft);color:var(--ink);margin-bottom:10px;"></select>
+        <label class="mono" style="font-size:12px;display:block;margin-bottom:6px;">Discount Code (optional)</label>
+        <input id="buyCode" type="text" placeholder="AURORA25">
+        <button class="btn btn-primary" type="submit" style="width:100%;">Submit Purchase Request →</button>
+        <div id="buyMsg" class="mono" style="font-size:12px;margin-top:10px;"></div>
+      </form>
+      <div style="margin-top:16px;">
+        <a class="btn btn-yellow" href="https://aurora-life-os-peach.vercel.app/">Open Aurora Life OS App →</a>
+      </div>
+    </div>
+
+    <div id="siteFooterSlot"></div>
+  </div>
+<script src="./assets/site.js"></script>
+<script>
+const sb = window.auroraSb;
+const urlPlan = new URLSearchParams(location.search).get('plan') || '';
+
+async function refreshSession(){
+  if (!sb) return;
+  const { data: { session } } = await sb.auth.getSession();
+  if (session && session.user) {
+    document.getElementById('authPanel').style.display = 'none';
+    document.getElementById('purchasePanel').style.display = 'block';
+    document.getElementById('acctEmail').textContent = session.user.email;
+    const { data: plans } = await sb.from('plans').select('*').eq('is_active', true).order('sort_order', { ascending: true });
+    const sel = document.getElementById('buyPlan');
+    if (plans && plans.length) {
+      sel.innerHTML = plans.map(p => `<option value="${auroraEsc(p.slug)}" data-amt="${p.price_monthly}">${auroraEsc(p.name)} — $${Number(p.price_monthly).toFixed(2)}/mo</option>`).join('');
+      if (urlPlan && plans.some(p => p.slug === urlPlan)) sel.value = urlPlan;
+    }
+  } else {
+    document.getElementById('authPanel').style.display = 'grid';
+    document.getElementById('purchasePanel').style.display = 'none';
+  }
+}
+
+document.getElementById('regForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('regMsg');
+  msg.textContent = 'Creating account...';
+  const { error } = await sb.auth.signUp({
+    email: document.getElementById('rEmail').value.trim(),
+    password: document.getElementById('rPass').value,
+    options: {
+      data: { full_name: document.getElementById('rName').value.trim() },
+      emailRedirectTo: 'https://aurora-life-os-peach.vercel.app/'
+    }
+  });
+  msg.style.color = error ? '#B91C1C' : '#0D8A57';
+  msg.textContent = error ? error.message : 'Check your email to verify your account, then sign in!';
+});
+
+document.getElementById('signForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('signMsg');
+  msg.textContent = 'Signing in...';
+  const { error } = await sb.auth.signInWithPassword({
+    email: document.getElementById('sEmail').value.trim(),
+    password: document.getElementById('sPass').value
+  });
+  if (error) { msg.style.color = '#B91C1C'; msg.textContent = error.message; return; }
+  await refreshSession();
+});
+
+document.getElementById('buyForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('buyMsg');
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return;
+  const sel = document.getElementById('buyPlan');
+  const opt = sel.options[sel.selectedIndex];
+  const amt = Number(opt ? opt.dataset.amt : 0);
+  const { error } = await sb.from('payments').insert({
+    user_id: session.user.id,
+    user_email: session.user.email,
+    plan_slug: sel.value,
+    amount: amt,
+    status: amt === 0 ? 'confirmed' : 'pending',
+    checkout_state: 'completed',
+    discount_code: document.getElementById('buyCode').value.trim().toUpperCase()
+  });
+  msg.style.color = error ? '#B91C1C' : '#0D8A57';
+  msg.textContent = error ? error.message : (amt === 0 ? 'Free Starter activated!' : 'Purchase request submitted! Pending confirmation.');
+});
+
+document.getElementById('acctSignOut').addEventListener('click', async () => { await sb.auth.signOut(); await refreshSession(); });
+refreshSession();
+</script>
+</body>
+</html>
