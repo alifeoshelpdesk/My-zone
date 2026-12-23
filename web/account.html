@@ -60,6 +60,11 @@
         <button class="btn" id="acctSignOut" type="button">Sign Out</button>
       </div>
 
+      <div id="adminBypassNotice" style="display:none;padding:14px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--mint);color:#111;margin-bottom:14px;">
+        <strong>Administrator Account — Full Access Active</strong>
+        <div style="font-size:13px;margin-top:4px;">Your account has unlimited storage and full access to all Aurora Life OS modules—no pack purchase needed.</div>
+      </div>
+
       <form id="buyForm">
         <div class="grid-2">
           <div>
@@ -139,11 +144,15 @@ async function refreshSession(){
     document.getElementById('authPanel').style.display = 'none';
     document.getElementById('purchasePanel').style.display = 'block';
     document.getElementById('acctEmail').textContent = session.user.email;
-    const [{ data: plans }, { data: cfg }, { data: myPays }] = await Promise.all([
+    const [{ data: plans }, { data: cfg }, { data: myPays }, { data: prof }] = await Promise.all([
       sb.from('plans').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
       sb.from('app_config').select('*').eq('id', 1).maybeSingle(),
-      sb.from('payments').select('*').eq('user_id', session.user.id).order('created_at', { ascending: false }).limit(5)
+      sb.from('payments').select('*').eq('user_id', session.user.id).order('created_at', { ascending: false }).limit(5),
+      sb.from('profiles').select('is_admin,plan_slug,plan_status').eq('id', session.user.id).maybeSingle()
     ]);
+    const isAdmin = !!(prof && prof.is_admin);
+    document.getElementById('adminBypassNotice').style.display = isAdmin ? 'block' : 'none';
+    document.getElementById('buyForm').style.display = isAdmin ? 'none' : 'block';
     plansList = plans || [];
     appCfg = cfg || {};
     const sel = document.getElementById('buyPlan');
