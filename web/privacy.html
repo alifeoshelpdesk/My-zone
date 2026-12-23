@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F5F2">
+<title>Privacy &amp; Security — Aurora Life OS</title>
+<meta name="description" content="How Aurora Life OS protects your personal data with Row Level Security, local-first storage, and full JSON export/reset.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body class="theme-light">
+  <div id="sitePromoSlot"></div>
+  <div class="wrap">
+    <div id="siteNavSlot"></div>
+
+    <div class="page-hero">
+      <div class="pill"><span class="pill-dot"></span><span>Your Data Belongs to You</span></div>
+      <h1>Privacy &amp; Security</h1>
+      <p>Personal habits, captures, and reflections deserve strict isolation and full portability.</p>
+    </div>
+
+    <section class="grid-3">
+      <div class="card"><span class="tag" style="background:var(--mint);">Isolation</span><h3>Row Level Security</h3><p>Every database table enforces strict per-user policies (`auth.uid()`), so only your verified account can read or update your workspace.</p></div>
+      <div class="card"><span class="tag" style="background:var(--blue);">Verification</span><h3>Verified Accounts</h3><p>Email verification and password reset flows keep unauthorized logins out of your personal mission control.</p></div>
+      <div class="card"><span class="tag" style="background:var(--yellow);">Portability</span><h3>Export, Restore &amp; Reset</h3><p>Export your entire workspace as JSON, restore backups anytime, or wipe your data completely inside Settings.</p></div>
+    </section>
+
+    <div id="siteFooterSlot"></div>
+  </div>
+<script src="./assets/site.js"></script>
+</body>
+</html>
