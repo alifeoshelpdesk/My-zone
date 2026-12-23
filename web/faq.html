@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F5F2">
+<title>FAQ — Aurora Life OS</title>
+<meta name="description" content="Frequently asked questions about Aurora Life OS, cloud sync, offline PWA usage, Telegram logging, and plans.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body class="theme-light">
+  <div id="sitePromoSlot"></div>
+  <div class="wrap">
+    <div id="siteNavSlot"></div>
+
+    <div class="page-hero">
+      <div class="pill"><span class="pill-dot"></span><span>Quick Answers</span></div>
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about getting started with Aurora Life OS.</p>
+    </div>
+
+    <section class="card">
+      <details class="faq-item" open>
+        <summary>Is my data private and backed up?</summary>
+        <p>Yes. Your workspace runs locally for instant speed and syncs securely to your private Supabase account protected by Row Level Security.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I use Aurora offline?</summary>
+        <p>Yes. Aurora Life OS is an installable PWA with service-worker caching, and syncs automatically when you reconnect.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does Telegram logging work?</summary>
+        <p>Link your Telegram account from Settings using your one-time code, then send <code>/habit</code>, <code>/capture</code>, or <code>/win</code> anytime.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I switch between Light and Dark themes?</summary>
+        <p>Yes! Both the marketing site and Aurora Life OS support instant Light and Dark theme switching, plus Minimal mode inside the app.</p>
+      </details>
+    </section>
+
+    <div id="siteFooterSlot"></div>
+  </div>
+<script src="./assets/site.js"></script>
+</body>
+</html>
