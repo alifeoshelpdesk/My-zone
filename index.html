@@ -11,6 +11,7 @@
 <title>Aurora — Mission Control</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
 <link rel="manifest" id="auroraManifestLink" href="manifest.webmanifest">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -2631,6 +2632,17 @@
       <button class="btn primary block" onclick="completeSignup()">Create account</button>
     </div>
 
+    <!-- ---- VERIFY EMAIL STEP (Supabase Auth) ---- -->
+    <div class="auth-step" id="authStep-verify">
+      <a class="auth-back" onclick="goToAuthStep('login')">← Back to login</a>
+      <h1 class="auth-title">Check your email</h1>
+      <p class="auth-sub">We sent a verification link to <b id="verifyEmailAddr">your email</b>. Click the link in your inbox to activate your Aurora account, then log in.</p>
+      <div class="auth-error" id="verifyError"></div>
+      <div class="auth-success" id="verifySuccess"></div>
+      <button class="btn primary block" type="button" onclick="resendVerificationEmail()">Resend verification email</button>
+      <div class="auth-switch" style="margin-top:16px;"><a onclick="goToAuthStep('login')">Already verified? Log in →</a></div>
+    </div>
+
     <!-- ---- FORGOT PASSWORD STEP 1: identify ---- -->
     <div class="auth-step" id="authStep-forgot1">
       <a class="auth-back" onclick="goToAuthStep('login')">← Back to login</a>
@@ -4025,6 +4037,16 @@ const NAV = [
   { id:'settings', label:'Settings' },
 ];
 
+const SUPABASE_URL = 'https://wwvukedeearqoulcilec.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0RzA3eApMTNx4OPbZBe5iw_W9Yg0Y2K';
+const sb = (window.supabase && typeof window.supabase.createClient === 'function')
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    })
+  : null;
+let sbUser = null;
+let cloudSyncTimer = null;
+
 const STORE_KEY = 'aurora_state_v1';
 const ACCOUNTS_KEY = 'aurora_accounts_v1';
 const SESSION_KEY = 'aurora_session_v1';
@@ -4135,6 +4157,7 @@ if(!state.moodLog) state.moodLog = {};
 
 function getStoreKey(){
   try{
+    if(sbUser && sbUser.id) return `${STORE_KEY}_sb_${sbUser.id}`;
     const user = localStorage.getItem(SESSION_KEY);
     return user ? `${STORE_KEY}_${user}` : STORE_KEY;
   }catch(e){ return STORE_KEY; }
@@ -4180,6 +4203,54 @@ function saveState(){
     console.warn('Aurora: failed to save state', e);
     if(typeof toast === 'function') toast('Storage full — remove large attachments or export a JSON backup.');
   }
+  scheduleCloudSync();
+}
+function scheduleCloudSync(){
+  if(!sb || !sbUser || !sbUser.id) return;
+  if(cloudSyncTimer) clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = setTimeout(()=>{ syncWorkspaceToCloud(false); }, 700);
+}
+async function syncWorkspaceToCloud(showToast){
+  if(!sb || !sbUser || !sbUser.id) return;
+  try{
+    const { error } = await sb.from('aurora_workspaces').upsert({
+      user_id: sbUser.id,
+      state_json: state,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+    if(error) throw error;
+    const badge = document.getElementById('cloudSyncBadge');
+    if(badge) badge.textContent = 'Synced to Supabase ✓';
+    if(showToast) toast('Synced to Supabase.');
+  }catch(e){
+    const badge = document.getElementById('cloudSyncBadge');
+    if(badge) badge.textContent = 'Offline / local only';
+  }
+}
+async function pullWorkspaceFromCloud(user){
+  if(!sb || !user || !user.id) return null;
+  try{
+    const { data, error } = await sb.from('aurora_workspaces')
+      .select('state_json, updated_at')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    if(error || !data || !data.state_json || typeof data.state_json !== 'object') return null;
+    return data.state_json;
+  }catch(e){ return null; }
+}
+async function upsertProfileToCloud(user, meta){
+  if(!sb || !user || !user.id) return;
+  try{
+    await sb.from('profiles').upsert({
+      id: user.id,
+      full_name: meta.fullName || meta.full_name || user.user_metadata?.full_name || '',
+      username: meta.username || user.user_metadata?.username || user.email?.split('@')[0] || user.id.slice(0,8),
+      why_seek: meta.whySeek || meta.why_seek || user.user_metadata?.why_seek || '',
+      purpose: meta.purpose || user.user_metadata?.purpose || '',
+      goal: meta.goal || user.user_metadata?.goal || '',
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'id' });
+  }catch(e){}
 }
 
 if(!state.activityLog) state.activityLog = [];
@@ -8555,14 +8626,63 @@ document.addEventListener('click', (e)=>{
   if(wrap && !wrap.contains(e.target)) document.getElementById('avatarMenu')?.classList.remove('show');
 });
 
-function handleLogin(){
+async function handleLogin(){
   clearAuthErrors();
   const identifier = document.getElementById('loginUsername').value.trim();
   const password = document.getElementById('loginPassword').value;
-  if(!identifier || !password){ showAuthError('loginError', 'Please enter your username/email and password.'); return; }
+  if(!identifier || !password){ showAuthError('loginError', 'Please enter your email and password.'); return; }
+
+  if(sb && identifier.includes('@')){
+    const { data, error } = await sb.auth.signInWithPassword({ email: identifier, password });
+    if(error){
+      if(/email not confirmed/i.test(error.message || '')){
+        pendingVerifyEmail = identifier;
+        document.getElementById('verifyEmailAddr').textContent = identifier;
+        goToAuthStep('verify');
+        showAuthError('verifyError', 'Please verify your email first, or click Resend below.');
+        return;
+      }
+      // Fall back to local account only if it exists locally
+      const localAcc = findAccountByIdentifier(identifier);
+      if(localAcc && localAcc.password === password){
+        setSession(localAcc.username); enterApp(localAcc); return;
+      }
+      showAuthError('loginError', error.message || 'Incorrect email or password.');
+      return;
+    }
+    if(data && data.user){
+      await enterSupabaseUser(data.user);
+      return;
+    }
+  }
+
   const account = findAccountByIdentifier(identifier);
-  if(!account || account.password !== password){ showAuthError('loginError', 'Incorrect username/email or password.'); return; }
+  if(!account || account.password !== password){
+    showAuthError('loginError', sb && !identifier.includes('@') ? 'Enter your email address to sign in with Supabase (or a local username).' : 'Incorrect email or password.');
+    return;
+  }
   setSession(account.username); enterApp(account);
+}
+let pendingVerifyEmail = '';
+async function resendVerificationEmail(){
+  const errEl = document.getElementById('verifyError');
+  const okEl = document.getElementById('verifySuccess');
+  if(errEl){ errEl.classList.remove('show'); errEl.textContent=''; }
+  if(okEl){ okEl.classList.remove('show'); okEl.textContent=''; }
+  if(!sb || !pendingVerifyEmail){
+    if(errEl){ errEl.textContent = 'No pending email address found.'; errEl.classList.add('show'); }
+    return;
+  }
+  const { error } = await sb.auth.resend({
+    type: 'signup',
+    email: pendingVerifyEmail,
+    options: { emailRedirectTo: window.location.href.split('#')[0].split('?')[0] }
+  });
+  if(error){
+    if(errEl){ errEl.textContent = error.message || 'Could not resend email.'; errEl.classList.add('show'); }
+  } else {
+    if(okEl){ okEl.textContent = 'Verification email sent! Check your inbox or spam folder.'; okEl.classList.add('show'); }
+  }
 }
 function goToSignupStep2(){
   clearAuthErrors();
@@ -8590,7 +8710,7 @@ function goToSignupStep3(){
 function toggleCustomQuestion(){
   document.getElementById('suCustomQuestionField').style.display = document.getElementById('suSecurityQuestion').value === '__custom__' ? 'block' : 'none';
 }
-function completeSignup(){
+async function completeSignup(){
   clearAuthErrors();
   const qSelect = document.getElementById('suSecurityQuestion').value;
   const customQ = document.getElementById('suCustomQuestion').value.trim();
@@ -8599,6 +8719,43 @@ function completeSignup(){
   const question = qSelect === '__custom__' ? customQ : qSelect;
   if(qSelect === '__custom__' && !customQ){ showAuthError('signup3Error', 'Please write your custom security question.'); return; }
   if(!answer){ showAuthError('signup3Error', 'Please provide an answer to your security question.'); return; }
+
+  if(sb){
+    const { data, error } = await sb.auth.signUp({
+      email: pendingSignup.email,
+      password: pendingSignup.password,
+      options: {
+        emailRedirectTo: window.location.href.split('#')[0].split('?')[0],
+        data: {
+          full_name: pendingSignup.fullName,
+          username: pendingSignup.username,
+          why_seek: pendingSignup.whySeek,
+          purpose: pendingSignup.purpose,
+          goal: pendingSignup.goal
+        }
+      }
+    });
+    if(error){
+      showAuthError('signup3Error', error.message || 'Could not create Supabase account.');
+      return;
+    }
+    if(data && data.user && !data.session){
+      pendingVerifyEmail = pendingSignup.email;
+      pendingSignup = {};
+      document.getElementById('verifyEmailAddr').textContent = pendingVerifyEmail;
+      const okEl = document.getElementById('verifySuccess');
+      if(okEl){ okEl.textContent = 'Account created! Please check your inbox and click the verification link.'; okEl.classList.add('show'); }
+      goToAuthStep('verify');
+      return;
+    }
+    if(data && data.user && data.session){
+      await upsertProfileToCloud(data.user, pendingSignup);
+      pendingSignup = {};
+      await enterSupabaseUser(data.user, true);
+      return;
+    }
+  }
+
   const account = {
     fullName: pendingSignup.fullName, username: pendingSignup.username, email: pendingSignup.email,
     password: pendingSignup.password, whySeek: pendingSignup.whySeek, purpose: pendingSignup.purpose,
@@ -8607,10 +8764,20 @@ function completeSignup(){
   const accounts = loadAccounts(); accounts.push(account); saveAccounts(accounts); pendingSignup = {};
   setSession(account.username); enterApp(account, true);
 }
-function findSecurityQuestion(){
+async function findSecurityQuestion(){
   clearAuthErrors();
   const identifier = document.getElementById('forgotIdentifier').value.trim();
-  if(!identifier){ showAuthError('forgot1Error', 'Please enter your username or email.'); return; }
+  if(!identifier){ showAuthError('forgot1Error', 'Please enter your email or username.'); return; }
+  if(sb && identifier.includes('@')){
+    const { error } = await sb.auth.resetPasswordForEmail(identifier, {
+      redirectTo: window.location.href.split('#')[0].split('?')[0]
+    });
+    if(!error){
+      toast('Password reset email sent! Check your inbox.');
+      goToAuthStep('login');
+      return;
+    }
+  }
   const account = findAccountByIdentifier(identifier);
   if(!account){ showAuthError('forgot1Error', 'No account found with that username or email.'); return; }
   pendingReset = { username: account.username };
@@ -8638,6 +8805,37 @@ function resetPassword(){
   account.password = pw; saveAccounts(accounts); pendingReset = {};
   setSession(account.username); toast('Password reset! You\'re logged in.'); enterApp(account);
 }
+async function enterSupabaseUser(user, isNew){
+  sbUser = user;
+  const meta = user.user_metadata || {};
+  const acct = {
+    username: meta.username || (user.email ? user.email.split('@')[0] : user.id.slice(0,8)),
+    fullName: meta.full_name || (user.email ? user.email.split('@')[0] : 'Aurora User'),
+    email: user.email || '',
+    whySeek: meta.why_seek || '',
+    purpose: meta.purpose || '',
+    goal: meta.goal || '',
+    securityQuestion: ''
+  };
+  await upsertProfileToCloud(user, acct);
+  const cloudState = await pullWorkspaceFromCloud(user);
+  if(cloudState){
+    state = Object.assign(defaultState(), cloudState);
+    try{ localStorage.setItem(getStoreKey(), JSON.stringify(state)); }catch(e){}
+  } else {
+    state = loadState();
+    if(isNew){ state.name = (acct.fullName.split(' ')[0] || acct.fullName).slice(0, 10); }
+    await syncWorkspaceToCloud(false);
+  }
+  document.getElementById('authScreen').style.display = 'none';
+  applyTheme(state.theme);
+  renderAvatar();
+  document.getElementById('avatarName').textContent = state.name || '';
+  document.getElementById('avatarMenuName').textContent = acct.fullName;
+  document.getElementById('avatarMenuEmail').textContent = acct.email;
+  refreshNotifications();
+  buildNav(); goTo(state.defaultStartPage || 'dashboard'); speakWelcome(state.name);
+}
 function enterApp(account, isNewAccount){
   document.getElementById('authScreen').style.display = 'none';
   state = loadState();
@@ -8650,8 +8848,11 @@ function enterApp(account, isNewAccount){
   refreshNotifications();
   buildNav(); goTo(state.defaultStartPage || 'dashboard'); speakWelcome(state.name);
 }
-function logoutUser(){
-  toggleAvatarMenu(false); clearSession();
+async function logoutUser(){
+  toggleAvatarMenu(false);
+  sbUser = null;
+  if(sb){ try{ await sb.auth.signOut(); }catch(e){} }
+  clearSession();
   document.getElementById('loginUsername').value = '';
   document.getElementById('loginPassword').value = '';
   goToAuthStep('login');
@@ -10056,7 +10257,23 @@ goTo(state.defaultStartPage || 'dashboard');
 initInsightsUI();
 _startGreetingClock();
 
-(function bootAuth(){
+(async function bootAuth(){
+  if(sb){
+    sb.auth.onAuthStateChange((event, session)=>{
+      if(event === 'SIGNED_IN' && session && session.user && (!sbUser || sbUser.id !== session.user.id)){
+        enterSupabaseUser(session.user);
+      } else if(event === 'SIGNED_OUT'){
+        sbUser = null;
+      }
+    });
+    try{
+      const { data } = await sb.auth.getSession();
+      if(data && data.session && data.session.user){
+        await enterSupabaseUser(data.session.user);
+        return;
+      }
+    }catch(e){}
+  }
   const account = getCurrentAccount();
   if(account){
     document.getElementById('authScreen').style.display = 'none';
