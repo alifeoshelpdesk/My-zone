@@ -109,4 +109,22 @@ window.auroraEsc = function(s){
       }
     }).catch(() => {});
   }
+
+  // Scroll-triggered reveal animations across all marketing pages
+  const revEls = Array.from(document.querySelectorAll('.card, .metric, .section-block, .theme-stage, .cta-box'));
+  if ('IntersectionObserver' in window && revEls.length) {
+    revEls.forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = ((idx % 4) * 55) + 'ms';
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in-view');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    revEls.forEach(el => io.observe(el));
+  }
 })();
