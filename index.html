@@ -2448,41 +2448,40 @@
   }
   @media(max-width:1060px){
     .nav-shell{padding:max(10px,env(safe-area-inset-top)) 12px 4px;}
+    .nav{border-radius:16px;padding:8px 10px;}
+    .nav-center{display:none;}
+    .mobile-nav{display:flex;align-items:center;}
   }
-  @media(max-width:640px){
-    html,body{max-width:100%;overflow-x:clip;}
-    .app,.wrap,.main{padding-left:12px!important;padding-right:12px!important;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important;}
-    .panel,.card,.momentum-panel{min-width:0;max-width:100%;padding:16px;}
-    .ht-two-col{grid-template-columns:1fr!important;}
-    .settings-col{min-width:0!important;width:100%!important;max-width:100%!important;}
-    input,textarea,select{font-size:16px!important;}
-  }
-  /* ---------- Glowing Aurora Boot Splash (0-100%) ---------- */
+  /* ---------- Glowing Aurora Boot Splash (0-100%, Theme-Aware) ---------- */
   #auroraBootSplash{
     position:fixed;inset:0;z-index:2147483645;
-    background:radial-gradient(circle at 50% 35%, rgba(91,231,169,.16), transparent 55%),radial-gradient(circle at 75% 65%, rgba(159,122,234,.14), transparent 55%),#07080D;
-    color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 35%, rgba(91,231,169,.22), transparent 55%),radial-gradient(circle at 75% 65%, rgba(89,195,255,.16), transparent 55%),#F7F5F2;
+    color:#111111;display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:24px env(safe-area-inset-right) calc(24px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
     transition:opacity .38s ease, visibility .38s ease;
+  }
+  #auroraBootSplash.splash-dark{
+    background:radial-gradient(circle at 50% 35%, rgba(91,231,169,.16), transparent 55%),radial-gradient(circle at 75% 65%, rgba(159,122,234,.14), transparent 55%),#07080D;
+    color:#FFFFFF;
   }
   #auroraBootSplash.hide{opacity:0;visibility:hidden;pointer-events:none;}
   .aurora-boot-orb{
     width:92px;height:92px;border-radius:26px;display:grid;place-items:center;
-    background:#111116;border:2px solid rgba(91,231,169,.65);
-    box-shadow:0 0 34px rgba(91,231,169,.45), 0 0 70px rgba(89,195,255,.25);
+    background:#111116;border:2.5px solid #111111;
+    box-shadow:0 0 32px rgba(91,231,169,.45), 0 0 64px rgba(89,195,255,.25);
     animation:auroraOrbGlow 2.2s ease-in-out infinite alternate;
     margin-bottom:20px;
+  }
+  #auroraBootSplash.splash-dark .aurora-boot-orb{
+    border-color:rgba(91,231,169,.65);
   }
   @keyframes auroraOrbGlow{
     0%{transform:scale(.97);box-shadow:0 0 26px rgba(91,231,169,.4),0 0 54px rgba(159,122,234,.22);}
     100%{transform:scale(1.04);box-shadow:0 0 46px rgba(91,231,169,.75),0 0 90px rgba(89,195,255,.4);}
   }
-  .aurora-boot-bar{width:220px;max-width:75vw;height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;border:1px solid rgba(255,255,255,.2);margin-top:12px;}
+  .aurora-boot-bar{width:220px;max-width:75vw;height:9px;border-radius:999px;background:rgba(17,17,17,.12);overflow:hidden;border:1.5px solid rgba(17,17,17,.22);margin-top:12px;}
+  #auroraBootSplash.splash-dark .aurora-boot-bar{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);}
   .aurora-boot-fill{height:100%;width:0%;background:linear-gradient(90deg,#5BE7A9,#59C3FF,#9F7AEA);border-radius:999px;transition:width .12s linear;}
-    .nav{border-radius:16px;padding:8px 10px;}
-    .nav-center{display:none;}
-    .mobile-nav{display:flex;align-items:center;}
-  }
   @media(max-width:980px){
     .grid{grid-template-columns:1fr;}
     .stat-strip{grid-template-columns:repeat(2,1fr);}
@@ -2567,11 +2566,17 @@
     min-width:0;
   }
   @media(max-width:640px){
+    html,body{max-width:100%;overflow-x:clip;}
     .nav-shell{padding:max(8px, env(safe-area-inset-top)) 10px 4px;}
-    .stat-strip{gap:10px;margin-bottom:24px;}
-    .stat-card{padding:14px 12px;}
+    .wrap,.app,.main{padding-left:12px!important;padding-right:12px!important;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important;}
+    .stat-strip{grid-template-columns:repeat(2,1fr)!important;gap:10px;margin-bottom:24px;}
+    .stat-card{padding:14px 12px;min-width:0;}
+    .stat-card .label{font-size:10.5px;}
     .stat-card .value{font-size:22px;}
-    .panel{padding:18px 14px;}
+    .panel,.card,.momentum-panel{min-width:0;max-width:100%;padding:16px 14px;}
+    .ht-two-col{grid-template-columns:1fr!important;}
+    .settings-col{min-width:0!important;width:100%!important;max-width:100%!important;}
+    input,textarea,select{font-size:16px!important;}
     .me-mood-grid{gap:5px;}
     .me-mood-btn{padding:8px 3px;}
     .dh-mini-week{gap:3px;}
@@ -2597,12 +2602,28 @@
     </svg>
   </div>
   <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;">Aurora Life OS</div>
-  <div id="auroraBootPct" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5BE7A9;margin-top:6px;">0%</div>
+  <div id="auroraBootPct" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:#0D8A57;margin-top:6px;">0%</div>
   <div class="aurora-boot-bar"><div class="aurora-boot-fill" id="auroraBootFill"></div></div>
 </div>
 <script>
 (function(){
   try{
+    var splash = document.getElementById('auroraBootSplash');
+    var pctEl = document.getElementById('auroraBootPct');
+    var t = localStorage.getItem('aurora_boot_theme') || '';
+    if(!t){
+      for(var j=0;j<localStorage.length;j++){
+        var sk = localStorage.key(j);
+        if(sk && sk.indexOf('aurora_')===0){
+          var sv = localStorage.getItem(sk);
+          if(sv && sv.indexOf('"theme":"Dark"')>-1){ t='Dark'; break; }
+        }
+      }
+    }
+    if(t === 'Dark'){
+      splash.classList.add('splash-dark');
+      if(pctEl) pctEl.style.color = '#5BE7A9';
+    }
     var hasSb = false;
     for(var i=0;i<localStorage.length;i++){
       var k = localStorage.key(i);
@@ -2610,7 +2631,6 @@
     }
     var hasLocal = !!localStorage.getItem('aurora_current_user');
     if(hasSb || hasLocal){
-      document.getElementById('auroraBootSplash').style.display = 'flex';
       var st = document.createElement('style');
       st.id = 'aurora-prehide-auth';
       st.textContent = '#authScreen{display:none!important;}';
@@ -4366,6 +4386,7 @@ function applyTheme(theme){
   document.body.classList.remove('theme-minimal','theme-dark');
   if(theme === 'Minimal') document.body.classList.add('theme-minimal');
   else if(theme === 'Dark') document.body.classList.add('theme-dark');
+  try{ localStorage.setItem('aurora_boot_theme', theme || 'Light'); }catch(e){}
 }
 applyTheme(state.theme);
 if(!state.moodLog) state.moodLog = {};
@@ -10749,23 +10770,22 @@ _startGreetingClock();
     if(fillEl) fillEl.style.width = pct + '%';
   }
   function startSplash(){
-    if(!splash || splash.style.display !== 'flex') return;
+    if(!splash) return;
+    splash.style.display = 'flex';
     setPct(12);
-    pctTimer = setInterval(()=>{ if(pct < 88) setPct(pct + 7); }, 65);
+    pctTimer = setInterval(()=>{ if(pct < 88) setPct(pct + 8); }, 55);
   }
   function finishSplash(showAuth){
     clearInterval(pctTimer);
-    const pre = document.getElementById('aurora-prehide-auth');
-    if(showAuth){
-      if(pre) pre.remove();
-      if(splash) splash.style.display = 'none';
-      document.getElementById('authScreen').style.display = 'flex';
-      return;
-    }
     setPct(100);
+    const pre = document.getElementById('aurora-prehide-auth');
     setTimeout(()=>{
-      if(splash){ splash.classList.add('hide'); setTimeout(()=>{ splash.style.display='none'; }, 400); }
-    }, 180);
+      if(showAuth){
+        if(pre) pre.remove();
+        document.getElementById('authScreen').style.display = 'flex';
+      }
+      if(splash){ splash.classList.add('hide'); setTimeout(()=>{ splash.style.display='none'; }, 380); }
+    }, 240);
   }
   startSplash();
 
