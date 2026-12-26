@@ -3639,7 +3639,7 @@
       <button type="button" class="settings-nav-btn" data-stab="read" onclick="setSettingsTab('read')">👁️ Readability &amp; Accessibility</button>
       <button type="button" class="settings-nav-btn" data-stab="notif" onclick="setSettingsTab('notif')">🔔 Notifications</button>
       <button type="button" class="settings-nav-btn" data-stab="sec" onclick="setSettingsTab('sec')">🔐 Security</button>
-      <button type="button" class="settings-nav-btn" data-stab="privacy" onclick="setSettingsTab('privacy')">🛡️ Privacy</button>
+      <button type="button" class="settings-nav-btn" data-stab="privacy" onclick="setSettingsTab('privacy')">🛡️ Privacy &amp; Sync</button>
       <button type="button" class="settings-nav-btn" data-stab="help" onclick="setSettingsTab('help')">💬 Help &amp; Updates</button>
     </div>
 
@@ -4006,9 +4006,19 @@
           </div>
 
           <div class="panel" style="margin-top:20px;">
-            <div class="panel-head"><h2>Data, Backup &amp; App Install</h2></div>
-            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 14px;line-height:1.5;">Export your full Aurora data, restore a backup, or install Aurora on Mac, Windows, Linux, Android, or iOS.</p>
-            <div class="ht-data-actions">
+            <div class="panel-head">
+              <h2>Sync &amp; Backup</h2>
+              <span class="tag" id="syncStatusTag">Checking...</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 10px;line-height:1.5;">See your live cloud sync status or force an immediate sync if needed.</p>
+            <div class="sec-row">
+              <div>
+                <strong>Supabase Cloud Sync</strong>
+                <div style="font-size:11.5px;color:var(--ht-muted);" id="syncLastTime">Not synced yet this session</div>
+              </div>
+              <button type="button" class="btn sm primary" id="manualSyncBtn" onclick="manualCloudSyncNow()">🔄 Manual Sync Now</button>
+            </div>
+            <div class="ht-data-actions" style="margin-top:12px;">
               <button class="btn primary" id="settingsExportJsonBtn" type="button">Export JSON</button>
               <button class="btn mint" id="settingsImportJsonBtn" type="button">Restore JSON</button>
               <button class="btn" id="htCsvBtn" type="button">Export habits (.csv)</button>
@@ -10905,6 +10915,39 @@ window.triggerPwaInstall = async function(){
     document.querySelectorAll('.settings-subpage').forEach(p => p.classList.toggle('active', p.id === 'stab-' + tab));
     if(tab === 'sec'){ loadAuroraMfaStatus(); loadYourDevices(); loadRecentSecurityAlerts(); }
     if(tab === 'help'){ loadAppSupportHistory(); }
+    if(tab === 'privacy'){ refreshSyncStatusUI(); }
+  };
+  function refreshSyncStatusUI(){
+    const tag = document.getElementById('syncStatusTag');
+    const tm = document.getElementById('syncLastTime');
+    if(!tag) return;
+    if(!sb || !sbUser){
+      tag.textContent = 'Local Only'; tag.style.background = ''; tag.style.color = '';
+      if(tm) tm.textContent = 'Sign in with Supabase to enable cloud sync';
+      return;
+    }
+    const last = localStorage.getItem('aurora_last_cloud_sync');
+    tag.textContent = navigator.onLine ? 'Synced' : 'Offline';
+    tag.style.background = navigator.onLine ? 'var(--mint)' : 'var(--coral)';
+    tag.style.color = '#111';
+    if(tm) tm.textContent = last ? ('Last synced: ' + window.auroraFormatDate(last) + ' ' + window.auroraFormatTime(last)) : 'Connected to Supabase Cloud';
+  }
+  window.manualCloudSyncNow = async function(){
+    const tag = document.getElementById('syncStatusTag');
+    const btn = document.getElementById('manualSyncBtn');
+    if(!sb || !sbUser){ toast('Sign in to sync with cloud.'); return; }
+    if(tag) tag.textContent = 'Syncing...';
+    if(btn) btn.disabled = true;
+    try{
+      await syncWorkspaceToCloud(true);
+      localStorage.setItem('aurora_last_cloud_sync', new Date().toISOString());
+      refreshSyncStatusUI();
+    }catch(e){
+      if(tag){ tag.textContent = 'Sync Error'; tag.style.background = 'var(--coral)'; }
+      toast('Sync failed. Check connection and retry.');
+    }finally{
+      if(btn) btn.disabled = false;
+    }
   };
 
   // 1. Readability & Accessibility UI
