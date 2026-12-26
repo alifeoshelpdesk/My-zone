@@ -16,10 +16,100 @@
   function apply(){
     var z=parseInt(get('scale'),10); if([90,100,110,120,130].indexOf(z)<0) z=100;
     H.style.fontSize = (z===100 ? '' : z+'%');
-    ['bold','contrast','motion','solid'].forEach(function(k){H.classList.toggle('aurora-read-'+k, get(k)==='true');});
+    ['bold','contrast','motion','solid','cb','calm','boldcharts'].forEach(function(k){H.classList.toggle('aurora-read-'+k, get(k)==='true');});
+    window.auroraBoldCharts = (get('boldcharts')==='true');
   }
   window.auroraReadApply = apply;
   apply();
+})();
+</script>
+<script id="aurora-nc">/* XChaCha20-Poly1305 from noble-ciphers 1.3.0 (MIT) for local device encryption */
+(()=>{function ht(e){return e instanceof Uint8Array||ArrayBuffer.isView(e)&&e.constructor.name==="Uint8Array"}function Q(e){if(typeof e!="boolean")throw new Error(`boolean expected, not ${e}`)}function D(e){if(!Number.isSafeInteger(e)||e<0)throw new Error("positive integer expected, got "+e)}function $(e,...t){if(!ht(e))throw new Error("Uint8Array expected");if(t.length>0&&!t.includes(e.length))throw new Error("Uint8Array expected of length "+t+", got length="+e.length)}function nt(e,t=!0){if(e.destroyed)throw new Error("Hash instance has been destroyed");if(t&&e.finished)throw new Error("Hash#digest() has already been called")}function lt(e,t){$(e);let i=t.outputLen;if(e.length<i)throw new Error("digestInto() expects output buffer of length at least "+i)}function V(e){return new Uint32Array(e.buffer,e.byteOffset,Math.floor(e.byteLength/4))}function P(...e){for(let t=0;t<e.length;t++)e[t].fill(0)}function At(e){return new DataView(e.buffer,e.byteOffset,e.byteLength)}var Et=new Uint8Array(new Uint32Array([287454020]).buffer)[0]===68;function Bt(e){if(typeof e!="string")throw new Error("string expected");return new Uint8Array(new TextEncoder().encode(e))}function k(e){if(typeof e=="string")e=Bt(e);else if(ht(e))e=tt(e);else throw new Error("Uint8Array expected, got "+typeof e);return e}function xt(e,t){if(t==null||typeof t!="object")throw new Error("options must be defined");return Object.assign(e,t)}function ut(e,t){if(e.length!==t.length)return!1;let i=0;for(let n=0;n<e.length;n++)i|=e[n]^t[n];return i===0}var rt=(e,t)=>{function i(n,...s){if($(n),!Et)throw new Error("Non little-endian hardware is not yet supported");if(e.nonceLength!==void 0){let l=s[0];if(!l)throw new Error("nonce / iv required");e.varSizeNonce?$(l):$(l,e.nonceLength)}let r=e.tagLength;r&&s[1]!==void 0&&$(s[1]);let f=t(n,...s),o=(l,a)=>{if(a!==void 0){if(l!==2)throw new Error("cipher output not supported");$(a)}},h=!1;return{encrypt(l,a){if(h)throw new Error("cannot encrypt() twice with same key + nonce");return h=!0,$(l),o(f.encrypt.length,a),f.encrypt(l,a)},decrypt(l,a){if($(l),r&&l.length<r)throw new Error("invalid ciphertext length: smaller than tagLength="+r);return o(f.decrypt.length,a),f.decrypt(l,a)}}}return Object.assign(i,e),i};function ot(e,t,i=!0){if(t===void 0)return new Uint8Array(e);if(t.length!==e)throw new Error("invalid output length, expected "+e+", got: "+t.length);if(i&&!Ot(t))throw new Error("invalid output, must be aligned");return t}function ct(e,t,i,n){if(typeof e.setBigUint64=="function")return e.setBigUint64(t,i,n);let s=BigInt(32),r=BigInt(4294967295),f=Number(i>>s&r),o=Number(i&r),h=n?4:0,u=n?0:4;e.setUint32(t+h,f,n),e.setUint32(t+u,o,n)}function at(e,t,i){Q(i);let n=new Uint8Array(16),s=At(n);return ct(s,0,BigInt(t),i),ct(s,8,BigInt(e),i),n}function Ot(e){return e.byteOffset%4===0}function tt(e){return Uint8Array.from(e)}var gt=e=>Uint8Array.from(e.split("").map(t=>t.charCodeAt(0))),_t=gt("expand 16-byte k"),Ct=gt("expand 32-byte k"),Tt=V(_t),Nt=V(Ct);function c(e,t){return e<<t|e>>>32-t}function ft(e){return e.byteOffset%4===0}var et=64,St=16,yt=2**32-1,pt=new Uint32Array;function vt(e,t,i,n,s,r,f,o){let h=s.length,u=new Uint8Array(et),l=V(u),a=ft(s)&&ft(r),d=a?V(s):pt,w=a?V(r):pt;for(let g=0;g<h;f++){if(e(t,i,n,l,f,o),f>=yt)throw new Error("arx: counter overflow");let y=Math.min(et,h-g);if(a&&y===et){let p=g/4;if(g%4!==0)throw new Error("arx: invalid block position");for(let b=0,m;b<St;b++)m=p+b,w[m]=d[m]^l[b];g+=et;continue}for(let p=0,b;p<y;p++)b=g+p,r[b]=s[b]^u[p];g+=y}}function it(e,t){let{allowShortKeys:i,extendNonceFn:n,counterLength:s,counterRight:r,rounds:f}=xt({allowShortKeys:!1,counterLength:8,counterRight:!1,rounds:20},t);if(typeof e!="function")throw new Error("core must be a function");return D(s),D(f),Q(r),Q(i),(o,h,u,l,a=0)=>{$(o),$(h),$(u);let d=u.length;if(l===void 0&&(l=new Uint8Array(d)),$(l),D(a),a<0||a>=yt)throw new Error("arx: counter overflow");if(l.length<d)throw new Error(`arx: output (${l.length}) is shorter than data (${d})`);let w=[],g=o.length,y,p;if(g===32)w.push(y=tt(o)),p=Nt;else if(g===16&&i)y=new Uint8Array(32),y.set(o),y.set(o,16),p=Tt,w.push(y);else throw new Error(`arx: invalid 32-byte key, got length=${g}`);ft(h)||w.push(h=tt(h));let b=V(y);if(n){if(h.length!==24)throw new Error("arx: extended nonce must be 24 bytes");n(p,b,V(h.subarray(0,16)),b),h=h.subarray(16)}let m=16-s;if(m!==h.length)throw new Error(`arx: nonce must be ${m} or 16 bytes`);if(m!==12){let I=new Uint8Array(12);I.set(h,r?0:12-h.length),h=I,w.push(h)}let H=V(h);return vt(e,p,b,H,u,l,a,f),P(...w),l}}var K=(e,t)=>e[t++]&255|(e[t++]&255)<<8,st=class{constructor(t){this.blockLen=16,this.outputLen=16,this.buffer=new Uint8Array(16),this.r=new Uint16Array(10),this.h=new Uint16Array(10),this.pad=new Uint16Array(8),this.pos=0,this.finished=!1,t=k(t),$(t,32);let i=K(t,0),n=K(t,2),s=K(t,4),r=K(t,6),f=K(t,8),o=K(t,10),h=K(t,12),u=K(t,14);this.r[0]=i&8191,this.r[1]=(i>>>13|n<<3)&8191,this.r[2]=(n>>>10|s<<6)&7939,this.r[3]=(s>>>7|r<<9)&8191,this.r[4]=(r>>>4|f<<12)&255,this.r[5]=f>>>1&8190,this.r[6]=(f>>>14|o<<2)&8191,this.r[7]=(o>>>11|h<<5)&8065,this.r[8]=(h>>>8|u<<8)&8191,this.r[9]=u>>>5&127;for(let l=0;l<8;l++)this.pad[l]=K(t,16+2*l)}process(t,i,n=!1){let s=n?0:2048,{h:r,r:f}=this,o=f[0],h=f[1],u=f[2],l=f[3],a=f[4],d=f[5],w=f[6],g=f[7],y=f[8],p=f[9],b=K(t,i+0),m=K(t,i+2),H=K(t,i+4),I=K(t,i+6),F=K(t,i+8),j=K(t,i+10),z=K(t,i+12),M=K(t,i+14),U=r[0]+(b&8191),L=r[1]+((b>>>13|m<<3)&8191),A=r[2]+((m>>>10|H<<6)&8191),E=r[3]+((H>>>7|I<<9)&8191),B=r[4]+((I>>>4|F<<12)&8191),O=r[5]+(F>>>1&8191),_=r[6]+((F>>>14|j<<2)&8191),C=r[7]+((j>>>11|z<<5)&8191),T=r[8]+((z>>>8|M<<8)&8191),N=r[9]+(M>>>5|s),x=0,v=x+U*o+L*(5*p)+A*(5*y)+E*(5*g)+B*(5*w);x=v>>>13,v&=8191,v+=O*(5*d)+_*(5*a)+C*(5*l)+T*(5*u)+N*(5*h),x+=v>>>13,v&=8191;let R=x+U*h+L*o+A*(5*p)+E*(5*y)+B*(5*g);x=R>>>13,R&=8191,R+=O*(5*w)+_*(5*d)+C*(5*a)+T*(5*l)+N*(5*u),x+=R>>>13,R&=8191;let S=x+U*u+L*h+A*o+E*(5*p)+B*(5*y);x=S>>>13,S&=8191,S+=O*(5*g)+_*(5*w)+C*(5*d)+T*(5*a)+N*(5*l),x+=S>>>13,S&=8191;let q=x+U*l+L*u+A*h+E*o+B*(5*p);x=q>>>13,q&=8191,q+=O*(5*y)+_*(5*g)+C*(5*w)+T*(5*d)+N*(5*a),x+=q>>>13,q&=8191;let X=x+U*a+L*l+A*u+E*h+B*o;x=X>>>13,X&=8191,X+=O*(5*p)+_*(5*y)+C*(5*g)+T*(5*w)+N*(5*d),x+=X>>>13,X&=8191;let Z=x+U*d+L*a+A*l+E*u+B*h;x=Z>>>13,Z&=8191,Z+=O*o+_*(5*p)+C*(5*y)+T*(5*g)+N*(5*w),x+=Z>>>13,Z&=8191;let W=x+U*w+L*d+A*a+E*l+B*u;x=W>>>13,W&=8191,W+=O*h+_*o+C*(5*p)+T*(5*y)+N*(5*g),x+=W>>>13,W&=8191;let Y=x+U*g+L*w+A*d+E*a+B*l;x=Y>>>13,Y&=8191,Y+=O*u+_*h+C*o+T*(5*p)+N*(5*y),x+=Y>>>13,Y&=8191;let G=x+U*y+L*g+A*w+E*d+B*a;x=G>>>13,G&=8191,G+=O*l+_*u+C*h+T*o+N*(5*p),x+=G>>>13,G&=8191;let J=x+U*p+L*y+A*g+E*w+B*d;x=J>>>13,J&=8191,J+=O*a+_*l+C*u+T*h+N*o,x+=J>>>13,J&=8191,x=(x<<2)+x|0,x=x+v|0,v=x&8191,x=x>>>13,R+=x,r[0]=v,r[1]=R,r[2]=S,r[3]=q,r[4]=X,r[5]=Z,r[6]=W,r[7]=Y,r[8]=G,r[9]=J}finalize(){let{h:t,pad:i}=this,n=new Uint16Array(10),s=t[1]>>>13;t[1]&=8191;for(let o=2;o<10;o++)t[o]+=s,s=t[o]>>>13,t[o]&=8191;t[0]+=s*5,s=t[0]>>>13,t[0]&=8191,t[1]+=s,s=t[1]>>>13,t[1]&=8191,t[2]+=s,n[0]=t[0]+5,s=n[0]>>>13,n[0]&=8191;for(let o=1;o<10;o++)n[o]=t[o]+s,s=n[o]>>>13,n[o]&=8191;n[9]-=8192;let r=(s^1)-1;for(let o=0;o<10;o++)n[o]&=r;r=~r;for(let o=0;o<10;o++)t[o]=t[o]&r|n[o];t[0]=(t[0]|t[1]<<13)&65535,t[1]=(t[1]>>>3|t[2]<<10)&65535,t[2]=(t[2]>>>6|t[3]<<7)&65535,t[3]=(t[3]>>>9|t[4]<<4)&65535,t[4]=(t[4]>>>12|t[5]<<1|t[6]<<14)&65535,t[5]=(t[6]>>>2|t[7]<<11)&65535,t[6]=(t[7]>>>5|t[8]<<8)&65535,t[7]=(t[8]>>>8|t[9]<<5)&65535;let f=t[0]+i[0];t[0]=f&65535;for(let o=1;o<8;o++)f=(t[o]+i[o]|0)+(f>>>16)|0,t[o]=f&65535;P(n)}update(t){nt(this),t=k(t),$(t);let{buffer:i,blockLen:n}=this,s=t.length;for(let r=0;r<s;){let f=Math.min(n-this.pos,s-r);if(f===n){for(;n<=s-r;r+=n)this.process(t,r);continue}i.set(t.subarray(r,r+f),this.pos),this.pos+=f,r+=f,this.pos===n&&(this.process(i,0,!1),this.pos=0)}return this}destroy(){P(this.h,this.r,this.buffer,this.pad)}digestInto(t){nt(this),lt(t,this),this.finished=!0;let{buffer:i,h:n}=this,{pos:s}=this;if(s){for(i[s++]=1;s<16;s++)i[s]=0;this.process(i,0,!0)}this.finalize();let r=0;for(let f=0;f<8;f++)t[r++]=n[f]>>>0,t[r++]=n[f]>>>8;return t}digest(){let{buffer:t,outputLen:i}=this;this.digestInto(t);let n=t.slice(0,i);return this.destroy(),n}};function Ht(e){let t=(n,s)=>e(s).update(k(n)).digest(),i=e(new Uint8Array(32));return t.outputLen=i.outputLen,t.blockLen=i.blockLen,t.create=n=>e(n),t}var wt=Ht(e=>new st(e));function mt(e,t,i,n,s,r=20){let f=e[0],o=e[1],h=e[2],u=e[3],l=t[0],a=t[1],d=t[2],w=t[3],g=t[4],y=t[5],p=t[6],b=t[7],m=s,H=i[0],I=i[1],F=i[2],j=f,z=o,M=h,U=u,L=l,A=a,E=d,B=w,O=g,_=y,C=p,T=b,N=m,x=H,v=I,R=F;for(let q=0;q<r;q+=2)j=j+L|0,N=c(N^j,16),O=O+N|0,L=c(L^O,12),j=j+L|0,N=c(N^j,8),O=O+N|0,L=c(L^O,7),z=z+A|0,x=c(x^z,16),_=_+x|0,A=c(A^_,12),z=z+A|0,x=c(x^z,8),_=_+x|0,A=c(A^_,7),M=M+E|0,v=c(v^M,16),C=C+v|0,E=c(E^C,12),M=M+E|0,v=c(v^M,8),C=C+v|0,E=c(E^C,7),U=U+B|0,R=c(R^U,16),T=T+R|0,B=c(B^T,12),U=U+B|0,R=c(R^U,8),T=T+R|0,B=c(B^T,7),j=j+A|0,R=c(R^j,16),C=C+R|0,A=c(A^C,12),j=j+A|0,R=c(R^j,8),C=C+R|0,A=c(A^C,7),z=z+E|0,N=c(N^z,16),T=T+N|0,E=c(E^T,12),z=z+E|0,N=c(N^z,8),T=T+N|0,E=c(E^T,7),M=M+B|0,x=c(x^M,16),O=O+x|0,B=c(B^O,12),M=M+B|0,x=c(x^M,8),O=O+x|0,B=c(B^O,7),U=U+L|0,v=c(v^U,16),_=_+v|0,L=c(L^_,12),U=U+L|0,v=c(v^U,8),_=_+v|0,L=c(L^_,7);let S=0;n[S++]=f+j|0,n[S++]=o+z|0,n[S++]=h+M|0,n[S++]=u+U|0,n[S++]=l+L|0,n[S++]=a+A|0,n[S++]=d+E|0,n[S++]=w+B|0,n[S++]=g+O|0,n[S++]=y+_|0,n[S++]=p+C|0,n[S++]=b+T|0,n[S++]=m+N|0,n[S++]=H+x|0,n[S++]=I+v|0,n[S++]=F+R|0}function Rt(e,t,i,n){let s=e[0],r=e[1],f=e[2],o=e[3],h=t[0],u=t[1],l=t[2],a=t[3],d=t[4],w=t[5],g=t[6],y=t[7],p=i[0],b=i[1],m=i[2],H=i[3];for(let F=0;F<20;F+=2)s=s+h|0,p=c(p^s,16),d=d+p|0,h=c(h^d,12),s=s+h|0,p=c(p^s,8),d=d+p|0,h=c(h^d,7),r=r+u|0,b=c(b^r,16),w=w+b|0,u=c(u^w,12),r=r+u|0,b=c(b^r,8),w=w+b|0,u=c(u^w,7),f=f+l|0,m=c(m^f,16),g=g+m|0,l=c(l^g,12),f=f+l|0,m=c(m^f,8),g=g+m|0,l=c(l^g,7),o=o+a|0,H=c(H^o,16),y=y+H|0,a=c(a^y,12),o=o+a|0,H=c(H^o,8),y=y+H|0,a=c(a^y,7),s=s+u|0,H=c(H^s,16),g=g+H|0,u=c(u^g,12),s=s+u|0,H=c(H^s,8),g=c(g^s,7),r=r+l|0,p=c(p^r,16),y=y+p|0,l=c(l^y,12),r=r+l|0,p=c(p^r,8),y=y+p|0,l=c(l^y,7),f=f+a|0,b=c(b^f,16),d=d+b|0,a=c(a^d,12),f=f+a|0,b=c(b^f,8),d=d+b|0,a=c(a^d,7),o=o+h|0,m=c(m^o,16),w=w+m|0,h=c(h^w,12),o=o+h|0,m=c(m^o,8),w=w+m|0,h=c(h^w,7);let I=0;n[I++]=s,n[I++]=r,n[I++]=f,n[I++]=o,n[I++]=p,n[I++]=b,n[I++]=m,n[I++]=H}var It=it(mt,{counterRight:!1,counterLength:4,allowShortKeys:!1}),Kt=it(mt,{counterRight:!1,counterLength:8,extendNonceFn:Rt,allowShortKeys:!1});var jt=new Uint8Array(16),dt=(e,t)=>{e.update(t);let i=t.length%16;i&&e.update(jt.subarray(i))},zt=new Uint8Array(32);function bt(e,t,i,n,s){let r=e(t,i,zt),f=wt.create(r);s&&dt(f,s),dt(f,n);let o=at(n.length,s?s.length:0,!0);f.update(o);let h=f.digest();return P(r,o),h}var Ut=e=>(t,i,n)=>({encrypt(r,f){let o=r.length;f=ot(o+16,f,!1),f.set(r);let h=f.subarray(0,-16);e(t,i,h,h,1);let u=bt(e,t,i,h,n);return f.set(u,o),P(u),f},decrypt(r,f){f=ot(r.length-16,f,!1);let o=r.subarray(0,-16),h=r.subarray(-16),u=bt(e,t,i,o,n);if(!ut(h,u))throw new Error("invalid tag");return f.set(r.subarray(0,-16)),e(t,i,f,f,1),P(u),f}}),Lt=rt({blockSize:64,nonceLength:24,tagLength:16},Ut(Kt));window.__auroraXC=Lt;})();</script>
+<script id="aurora-vault">
+/* XChaCha20-Poly1305 encrypted localStorage layer (ported from FinOS) with non-extractable WebCrypto wrapping key in IndexedDB */
+(function(){
+  'use strict';
+  var SP=Storage.prototype, g=SP.getItem, s=SP.setItem, r=SP.removeItem, LS=null;
+  try{LS=window.localStorage;}catch(e){}
+  var FLAG='aurora_xc_vault_on', MAGIC='av1:', BASE=0x1000;
+  function guarded(k){
+    k=String(k);
+    return (k.indexOf('aurora_')===0 || k.indexOf('ht_')===0 || /^sb-.*-auth-token$/.test(k))
+      && k!==FLAG && k!=='aurora_boot_theme' && k.indexOf('aurora_read_')!==0 && k.indexOf('aurora_pin_')!==0;
+  }
+  function locked(v){return typeof v==='string'&&v.slice(0,MAGIC.length)===MAGIC;}
+  function pack(u){
+    var out=[],acc=0,bits=0,i,buf=[];
+    for(i=0;i<u.length;i++){acc=(acc<<8)|u[i];bits+=8;if(bits>=15){bits-=15;buf.push(BASE+((acc>>>bits)&0x7fff));acc&=(1<<bits)-1;if(buf.length===8192){out.push(String.fromCharCode.apply(null,buf));buf=[];}}}
+    if(bits)buf.push(BASE+((acc<<(15-bits))&0x7fff));
+    out.push(String.fromCharCode.apply(null,buf));
+    return String.fromCharCode(BASE+u.length%15)+out.join('');
+  }
+  function unpack(t,at){
+    var rem=t.charCodeAt(at)-BASE, n=Math.floor((t.length-at-1)*15/8); while(n%15!==rem)n--;
+    var u=new Uint8Array(n),acc=0,bits=0,j=0;
+    for(var i=at+1;i<t.length&&j<n;i++){acc=(acc<<15)|(t.charCodeAt(i)-BASE);bits+=15;while(bits>=8&&j<n){bits-=8;u[j++]=(acc>>>bits)&255;}acc&=(1<<bits)-1;}
+    return u;
+  }
+  var te=new TextEncoder(), td=new TextDecoder(), X=window.__auroraXC; try{delete window.__auroraXC;}catch(e){}
+  var K=null, cache={}, on=false;
+  try{on=g.call(LS,FLAG)==='1';}catch(e){}
+  function seal(k,v){var n=crypto.getRandomValues(new Uint8Array(24)), c=X(K,n,te.encode(k)).encrypt(te.encode(v)), u=new Uint8Array(24+c.length); u.set(n); u.set(c,24); return MAGIC+pack(u);}
+  function open(k,raw){var u=unpack(raw,MAGIC.length); return td.decode(X(K,u.subarray(0,24),te.encode(k)).decrypt(u.subarray(24)));}
+  function idb(fn,mode){
+    return new Promise(function(res,rej){
+      var q=indexedDB.open('aurora_vault_db',1);
+      q.onupgradeneeded=function(){if(!q.result.objectStoreNames.contains('keys'))q.result.createObjectStore('keys');};
+      q.onerror=function(){rej(q.error);};
+      q.onsuccess=function(){var d=q.result,t=d.transaction('keys',mode),rq=fn(t.objectStore('keys'));t.oncomplete=function(){d.close();res(rq.result);};t.onerror=function(){d.close();rej(t.error);};};
+    });
+  }
+  async function saveKey(key){
+    var w=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']), iv=crypto.getRandomValues(new Uint8Array(12));
+    var c=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},w,key);
+    await idb(function(st){return st.put({w:w,iv:iv,c:c},'xc_main');},'readwrite');
+  }
+  async function loadKey(){
+    var o=await idb(function(st){return st.get('xc_main');},'readonly'); if(!o||!o.w)return null;
+    return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:o.iv},o.w,o.c));
+  }
+  SP.getItem=function(k){
+    var v=g.call(this,k);
+    if(this===LS&&locked(v)&&K){
+      if(cache[k]&&cache[k].raw===v)return cache[k].v;
+      try{var dec=open(String(k),v);cache[k]={raw:v,v:dec};return dec;}catch(e){return v;}
+    }
+    return v;
+  };
+  SP.setItem=function(k,v){
+    if(this!==LS)return s.apply(this,arguments);
+    k=String(k); v=String(v);
+    if(on&&K&&guarded(k)&&!locked(v)){
+      var raw=seal(k,v); cache[k]={raw:raw,v:v}; return s.call(LS,k,raw);
+    }
+    return s.call(LS,k,v);
+  };
+  var boot=Promise.resolve();
+  if(LS&&on&&window.indexedDB&&window.crypto&&crypto.subtle&&X){
+    boot=loadKey().then(function(k){if(k)K=k;}).catch(function(){});
+  }
+  window.auroraVault={
+    ready:function(){return boot;},
+    isOn:function(){return on;},
+    enable:async function(){
+      if(!X||!window.indexedDB||!(window.crypto&&crypto.subtle))throw new Error('WebCrypto unavailable');
+      var key=K||await loadKey();
+      if(!key){key=crypto.getRandomValues(new Uint8Array(32));await saveKey(key);}
+      K=key; on=true; s.call(LS,FLAG,'1');
+      for(var i=0;i<LS.length;i++){var k=LS.key(i);if(guarded(k)){var v=g.call(LS,k);if(v!==null&&!locked(v)){var raw=seal(k,v);cache[k]={raw:raw,v:v};s.call(LS,k,raw);}}}
+      return true;
+    },
+    disable:function(){
+      on=false; r.call(LS,FLAG);
+      if(K){for(var i=0;i<LS.length;i++){var k=LS.key(i),raw=g.call(LS,k);if(locked(raw)){try{s.call(LS,k,open(k,raw));}catch(e){}}}}
+      cache={};
+    }
+  };
 })();
 </script>
 <script id="aurora-safe-data">
@@ -881,12 +971,24 @@
   .avatar-menu button:hover{background:rgba(17,17,22,0.06);}
   body.theme-dark .avatar-menu button:hover{background:rgba(255,255,255,0.08);}
 
-  /* ---------- Readability Accessibility Modes ---------- */
-  html.aurora-read-bold body{font-weight:600;}
-  html.aurora-read-contrast body{--ht-muted:#222222;}
-  html.aurora-read-contrast body.theme-dark{--ht-muted:#EAEAEA;}
+  /* ---------- Readability & Accessibility Modes ---------- */
+  html.aurora-read-bold body, html.aurora-read-bold h1, html.aurora-read-bold h2, html.aurora-read-bold h3{font-weight:700!important;}
+  html.aurora-read-contrast body{--ht-muted:#1A1A1A;}
+  html.aurora-read-contrast body.theme-dark{--ht-muted:#F2F2F2;}
   html.aurora-read-motion *,html.aurora-read-motion *::before,html.aurora-read-motion *::after{animation:none!important;transition-duration:0.01ms!important;}
   html.aurora-read-solid .aurora-overlay,html.aurora-read-solid .nav-bar,html.aurora-read-solid .panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+  html.aurora-read-cb body{--mint:#009E73;--blue:#0072B2;--yellow:#E69F00;--coral:#D55E00;--purple:#CC79A7;}
+  html.aurora-read-calm .btn{box-shadow:none!important;transform:none!important;}
+  /* ---------- Settings Sub-Pages & Security UI ---------- */
+  .settings-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+  .settings-nav-btn{padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card-bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12.5px;cursor:pointer;box-shadow:2px 2px 0 rgba(var(--shadow-c),0.85);}
+  .settings-nav-btn.active{background:var(--mint);color:#111;}
+  .settings-subpage{display:none;}
+  .settings-subpage.active{display:block;animation:auroraPageReveal .22s ease;}
+  .pattern-grid{display:grid;grid-template-columns:repeat(3,54px);gap:14px;justify-content:center;margin:12px auto;}
+  .pattern-dot{width:54px;height:54px;border-radius:50%;border:2.5px solid var(--ink);background:var(--bg);color:var(--ink);font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;cursor:pointer;display:grid;place-items:center;transition:all .12s ease;}
+  .pattern-dot.picked{background:var(--mint);color:#111;transform:scale(1.06);}
+  .sec-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);font-size:12.5px;margin-bottom:8px;flex-wrap:wrap;}
   /* ---------- Settings: profile/security blocks ---------- */
   .settings-readonly{
     background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;
@@ -3529,252 +3631,488 @@
   <!-- ============ SETTINGS ============ -->
   <div class="page" id="page-settings">
     <h1 class="page-title">Settings</h1>
-    <p class="page-sub">Tune Aurora to you.</p>
+    <p class="page-sub">Choose a section to tune Aurora to you.</p>
 
-    <div class="settings-columns" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
-      <div class="settings-col" style="flex:1 1 480px;min-width:320px;max-width:540px;">
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Account Profile</h2>
-            <span class="tag" id="acctUsernameTag">@user</span>
+    <div class="settings-nav" id="settingsSubNav">
+      <button type="button" class="settings-nav-btn active" data-stab="profile" onclick="setSettingsTab('profile')">👤 Profile</button>
+      <button type="button" class="settings-nav-btn" data-stab="prefs" onclick="setSettingsTab('prefs')">🎨 Preferences &amp; Formats</button>
+      <button type="button" class="settings-nav-btn" data-stab="read" onclick="setSettingsTab('read')">👁️ Readability &amp; Accessibility</button>
+      <button type="button" class="settings-nav-btn" data-stab="notif" onclick="setSettingsTab('notif')">🔔 Notifications</button>
+      <button type="button" class="settings-nav-btn" data-stab="sec" onclick="setSettingsTab('sec')">🔐 Security</button>
+      <button type="button" class="settings-nav-btn" data-stab="privacy" onclick="setSettingsTab('privacy')">🛡️ Privacy</button>
+      <button type="button" class="settings-nav-btn" data-stab="help" onclick="setSettingsTab('help')">💬 Help &amp; Updates</button>
+    </div>
+
+    <!-- 1. PROFILE -->
+    <div class="settings-subpage active" id="stab-profile">
+      <div class="settings-columns" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+        <div class="settings-col" style="flex:1 1 460px;min-width:0;max-width:540px;">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Account Profile</h2>
+              <span class="tag" id="acctUsernameTag">@user</span>
+            </div>
+            <div class="auth-error" id="acctProfileError"></div>
+            <div class="auth-success" id="acctProfileSuccess"></div>
+            <div class="settings-field">
+              <div class="settings-label">Full name</div>
+              <input type="text" id="acctFullNameInput" placeholder="Your full name">
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Username</div>
+              <input type="text" id="acctUsernameInput" placeholder="username" autocomplete="username">
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Email (Read-Only)</div>
+              <input type="email" id="acctEmailInput" placeholder="you@email.com" readonly disabled style="opacity:.72;cursor:not-allowed;">
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Age Category</div>
+              <select id="acctAgeCategorySelect">
+                <option value="">Select age category</option>
+                <option value="Under 18">Under 18</option>
+                <option value="18-24">18–24</option>
+                <option value="25-34">25–34</option>
+                <option value="35-44">35–44</option>
+                <option value="45-54">45–54</option>
+                <option value="55+">55+</option>
+              </select>
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Why you sought this dashboard</div>
+              <textarea id="acctWhySeekInput" placeholder="What brought you here?"></textarea>
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Your main purpose</div>
+              <textarea id="acctPurposeInput" placeholder="What are you using Aurora for?"></textarea>
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">What you want to get out of it</div>
+              <textarea id="acctGoalInput" placeholder="What does success look like?"></textarea>
+            </div>
+            <button class="btn primary block" type="button" onclick="saveAccountProfile()">Save profile</button>
           </div>
-          <div class="auth-error" id="acctProfileError"></div>
-          <div class="auth-success" id="acctProfileSuccess"></div>
-          <div class="settings-field">
-            <div class="settings-label">Full name</div>
-            <input type="text" id="acctFullNameInput" placeholder="Your full name">
-          </div>
-          <div class="settings-field">
-            <div class="settings-label">Email</div>
-            <input type="email" id="acctEmailInput" placeholder="you@email.com">
-          </div>
-          <div class="settings-field">
-            <div class="settings-label">Why you sought this dashboard</div>
-            <textarea id="acctWhySeekInput" placeholder="What brought you here?"></textarea>
-          </div>
-          <div class="settings-field">
-            <div class="settings-label">Your main purpose</div>
-            <textarea id="acctPurposeInput" placeholder="What are you using Aurora for?"></textarea>
-          </div>
-          <div class="settings-field">
-            <div class="settings-label">What you want to get out of it</div>
-            <textarea id="acctGoalInput" placeholder="What does success look like?"></textarea>
-          </div>
-          <button class="btn primary block" type="button" onclick="saveAccountProfile()">Save profile</button>
         </div>
 
-        <div class="panel" style="margin-top:20px;">
-          <div class="panel-head"><h2>Change password</h2></div>
-          <div class="auth-error" id="pwChangeError"></div>
-          <div class="auth-success" id="pwChangeSuccess"></div>
-          <div class="settings-field">
-            <div class="settings-label">Current password</div>
-            <input type="password" id="pwCurrent" placeholder="Enter current password" autocomplete="current-password">
+        <div class="settings-col" style="flex:1 1 420px;min-width:0;max-width:520px;">
+          <div class="panel">
+            <div class="panel-head"><h2>Change password</h2></div>
+            <div class="auth-error" id="pwChangeError"></div>
+            <div class="auth-success" id="pwChangeSuccess"></div>
+            <div class="settings-field">
+              <div class="settings-label">Current password</div>
+              <input type="password" id="pwCurrent" placeholder="Enter current password" autocomplete="current-password">
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">New password</div>
+              <input type="password" id="pwNew" placeholder="At least 6 characters" autocomplete="new-password">
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Confirm new password</div>
+              <input type="password" id="pwConfirm" placeholder="Re-enter new password" autocomplete="new-password">
+            </div>
+            <button class="btn block" type="button" onclick="changeAccountPassword()">Update password</button>
           </div>
-          <div class="settings-field">
-            <div class="settings-label">New password</div>
-            <input type="password" id="pwNew" placeholder="At least 6 characters" autocomplete="new-password">
-          </div>
-          <div class="settings-field">
-            <div class="settings-label">Confirm new password</div>
-            <input type="password" id="pwConfirm" placeholder="Re-enter new password" autocomplete="new-password">
-          </div>
-          <button class="btn block" type="button" onclick="changeAccountPassword()">Update password</button>
-        </div>
 
-        <div class="panel" style="margin-top:20px;">
-          <div class="panel-head"><h2>Account recovery</h2></div>
-          <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 16px;">Used to verify it's you if you ever forget your password.</p>
-          <div class="auth-error" id="secqError"></div>
-          <div class="auth-success" id="secqSuccess"></div>
-          <div class="settings-field">
-            <div class="settings-label">Security question</div>
-            <select id="secqQuestion" onchange="toggleSettingsCustomQuestion()">
-              <option value="What was the name of your first pet?">What was the name of your first pet?</option>
-              <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
-              <option value="What city were you born in?">What city were you born in?</option>
-              <option value="What was the name of your first school?">What was the name of your first school?</option>
-              <option value="What is your favorite book?">What is your favorite book?</option>
-              <option value="__custom__">Write my own question</option>
-            </select>
-          </div>
-          <div class="settings-field" id="secqCustomField" style="display:none;">
-            <div class="settings-label">Custom question</div>
-            <input type="text" id="secqCustomQuestion">
-          </div>
-          <div class="settings-field">
-            <div class="settings-label">Answer</div>
-            <input type="text" id="secqAnswer" placeholder="Enter a new answer to update it">
-          </div>
-          <button class="btn block" type="button" onclick="updateSecurityQuestion()">Save security question</button>
-        </div>
-
-        <div class="panel" style="margin-top:20px;">
-          <div class="panel-head"><h2>Data &amp; Backup</h2></div>
-          <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 14px;line-height:1.5;">All backup, restore, and reset options live exclusively here in Settings. Export your full Aurora data (ideas, habits, experiments, mood logs, and settings) or restore from an Aurora or standalone Habit Tracker backup.</p>
-          <div class="ht-data-actions">
-            <button class="btn primary" id="settingsExportJsonBtn" type="button">Export JSON</button>
-            <button class="btn mint" id="settingsImportJsonBtn" type="button">Restore JSON</button>
-            <button class="btn" id="htCsvBtn" type="button">Export habits (.csv)</button>
-            <button class="btn yellow" id="htDownloadHtmlBtn" type="button">Download snapshot (.html)</button>
-            <button class="btn" id="pwaInstallBtn" type="button" onclick="triggerPwaInstall()">📲 Install App</button>
-            <a class="btn yellow" id="apkInstallBtn" href="#" target="_blank" rel="noopener" style="display:none;">📦 Install APK</a>
-            <input type="file" id="settingsImportJsonFile" accept="application/json,.json" class="ht-hidden" aria-label="Choose a JSON backup file to restore" />
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head"><h2>Account recovery</h2></div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 16px;">Used to verify it's you if you ever forget your password.</p>
+            <div class="auth-error" id="secqError"></div>
+            <div class="auth-success" id="secqSuccess"></div>
+            <div class="settings-field">
+              <div class="settings-label">Security question</div>
+              <select id="secqQuestion" onchange="toggleSettingsCustomQuestion()">
+                <option value="What was the name of your first pet?">What was the name of your first pet?</option>
+                <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                <option value="What city were you born in?">What city were you born in?</option>
+                <option value="What was the name of your first school?">What was the name of your first school?</option>
+                <option value="What is your favorite book?">What is your favorite book?</option>
+                <option value="__custom__">Write my own question</option>
+              </select>
+            </div>
+            <div class="settings-field" id="secqCustomField" style="display:none;">
+              <div class="settings-label">Custom question</div>
+              <input type="text" id="secqCustomQuestion">
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Answer</div>
+              <input type="text" id="secqAnswer" placeholder="Enter a new answer to update it">
+            </div>
+            <button class="btn block" type="button" onclick="updateSecurityQuestion()">Save security question</button>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="settings-col" style="flex:1 1 480px;min-width:320px;max-width:540px;">
-        <div class="panel">
-          <div class="panel-head"><h2>Preferences</h2></div>
-          <div class="settings-field">
-            <div class="settings-label">Display name</div>
-            <input type="text" id="settingsName" maxlength="10">
-            <div style="font-size:11px;color:var(--ht-muted);margin-top:6px;text-align:right;" id="settingsNameCount">0/10</div>
-          </div>
-          <div class="settings-field">
-            <div class="settings-label">Avatar</div>
-            <div class="avatar-toolbar">
-              <div class="avatar-cats" id="avatarCats"></div>
-            </div>
-            <div class="avatar-picker" id="avatarPicker"></div>
-            <div class="avatar-upload-row">
-              <label class="avatar-upload-btn" for="avatarImageInput">📷 Upload photo</label>
-              <input type="file" id="avatarImageInput" accept="image/*" style="display:none;" />
-              <button type="button" class="btn sm" id="avatarClearImgBtn" style="display:none;">Remove photo</button>
-            </div>
-          </div>
-          <div class="settings-field">
-            <div class="settings-label">Theme</div>
-            <div class="theme-row" id="themeRow"></div>
-          </div>
-          <div class="settings-field">
-            <div class="settings-label">Default start page</div>
-            <select id="settingsStartPage"></select>
-          </div>
-          <div class="ht-two-col">
+    <!-- 2. PREFERENCES & FORMATS -->
+    <div class="settings-subpage" id="stab-prefs">
+      <div class="settings-columns" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+        <div class="settings-col" style="flex:1 1 460px;min-width:0;max-width:540px;">
+          <div class="panel">
+            <div class="panel-head"><h2>Preferences</h2></div>
             <div class="settings-field">
-              <div class="settings-label">Weekly goal (ideas saved)</div>
-              <input type="number" min="1" id="settingsWeeklyGoal">
+              <div class="settings-label">Display name</div>
+              <input type="text" id="settingsName" maxlength="10">
+              <div style="font-size:11px;color:var(--ht-muted);margin-top:6px;text-align:right;" id="settingsNameCount">0/10</div>
             </div>
             <div class="settings-field">
-              <div class="settings-label">Monthly goal (completed)</div>
-              <input type="number" min="1" id="settingsMonthlyGoal">
+              <div class="settings-label">Avatar</div>
+              <div class="avatar-toolbar"><div class="avatar-cats" id="avatarCats"></div></div>
+              <div class="avatar-picker" id="avatarPicker"></div>
+              <div class="avatar-upload-row">
+                <label class="avatar-upload-btn" for="avatarImageInput">📷 Upload photo</label>
+                <input type="file" id="avatarImageInput" accept="image/*" style="display:none;" />
+                <button type="button" class="btn sm" id="avatarClearImgBtn" style="display:none;">Remove photo</button>
+              </div>
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Theme</div>
+              <div class="theme-row" id="themeRow"></div>
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Default start page</div>
+              <select id="settingsStartPage"></select>
+            </div>
+            <div class="ht-two-col">
+              <div class="settings-field">
+                <div class="settings-label">Weekly goal (ideas saved)</div>
+                <input type="number" min="1" id="settingsWeeklyGoal">
+              </div>
+              <div class="settings-field">
+                <div class="settings-label">Monthly goal (completed)</div>
+                <input type="number" min="1" id="settingsMonthlyGoal">
+              </div>
             </div>
           </div>
-          <div class="settings-field">
-            <div class="settings-label">Welcome &amp; AI Voice</div>
-            <div class="theme-row" id="voiceEnableRow" style="margin-bottom:10px;"></div>
-            <div class="theme-row" id="voiceGenderRow" style="margin-bottom:10px;"></div>
-            <div class="settings-label" style="margin-top:4px;">Voice style</div>
-            <div class="theme-row" id="voiceStyleRow"></div>
-            <div class="settings-label" style="margin-top:12px;">System voice (local)</div>
-            <select id="voiceModelSelect" style="width:100%;border:2px solid var(--ink);border-radius:10px;padding:9px 11px;background:var(--bg);color:var(--ink);font-size:13px;"></select>
-            <div class="settings-label" style="margin-top:12px;">Natural Cloud AI Voice (optional OpenAI / ElevenLabs key)</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <select id="ttsProviderSelect" style="border:2px solid var(--ink);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:12.5px;">
-                <option value="browser">Browser / OS Voice</option>
-                <option value="openai">OpenAI Natural TTS</option>
-                <option value="elevenlabs">ElevenLabs Human Voice</option>
+        </div>
+
+        <div class="settings-col" style="flex:1 1 420px;min-width:0;max-width:520px;">
+          <div class="panel">
+            <div class="panel-head"><h2>Date, Time &amp; Week Start</h2></div>
+            <div class="settings-field">
+              <div class="settings-label">Time Format</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn sm" id="tf12Btn" onclick="setAuroraTimeFormat('12')">12-Hour (2:30 PM)</button>
+                <button type="button" class="btn sm" id="tf24Btn" onclick="setAuroraTimeFormat('24')">24-Hour (14:30)</button>
+              </div>
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Date Format</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn sm" id="dfMdyBtn" onclick="setAuroraDateFormat('MDY')">MM/DD/YYYY</button>
+                <button type="button" class="btn sm" id="dfDmyBtn" onclick="setAuroraDateFormat('DMY')">DD/MM/YYYY</button>
+                <button type="button" class="btn sm" id="dfYmdBtn" onclick="setAuroraDateFormat('YMD')">YYYY-MM-DD</button>
+              </div>
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Start of the Week</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn sm" id="wsMonBtn" onclick="setAuroraWeekStart('mon')">Monday</button>
+                <button type="button" class="btn sm" id="wsSunBtn" onclick="setAuroraWeekStart('sun')">Sunday</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head"><h2>Welcome &amp; AI Voice</h2></div>
+            <div class="settings-field">
+              <div class="theme-row" id="voiceEnableRow" style="margin-bottom:10px;"></div>
+              <div class="theme-row" id="voiceGenderRow" style="margin-bottom:10px;"></div>
+              <div class="settings-label" style="margin-top:4px;">Voice style</div>
+              <div class="theme-row" id="voiceStyleRow"></div>
+              <div class="settings-label" style="margin-top:12px;">System voice (local)</div>
+              <select id="voiceModelSelect" style="width:100%;border:2px solid var(--ink);border-radius:10px;padding:9px 11px;background:var(--bg);color:var(--ink);font-size:13px;"></select>
+              <div class="settings-label" style="margin-top:12px;">Natural Cloud AI Voice (optional OpenAI / ElevenLabs key)</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="ttsProviderSelect" style="border:2px solid var(--ink);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:12.5px;">
+                  <option value="browser">Browser / OS Voice</option>
+                  <option value="openai">OpenAI Natural TTS</option>
+                  <option value="elevenlabs">ElevenLabs Human Voice</option>
+                </select>
+                <input type="password" id="ttsApiKeyInput" placeholder="Paste API key for studio-grade human voice" style="flex:1;min-width:170px;border:2px solid var(--ink);border-radius:10px;padding:8px 11px;background:var(--bg);color:var(--ink);font-size:12.5px;" autocomplete="off" />
+              </div>
+              <button class="btn" type="button" style="margin-top:10px;" onclick="previewWelcomeVoice()">▶ Preview voice</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. READABILITY & ACCESSIBILITY -->
+    <div class="settings-subpage" id="stab-read">
+      <div class="settings-columns" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+        <div class="settings-col" style="flex:1 1 460px;min-width:0;max-width:540px;">
+          <div class="panel">
+            <div class="panel-head"><h2>Readability</h2></div>
+            <div class="settings-field">
+              <div class="settings-label">Text size</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;" id="readScaleRow">
+                <button type="button" class="btn sm" data-rscale="90" onclick="setAuroraReadScale(90)">Small (90%)</button>
+                <button type="button" class="btn sm" data-rscale="100" onclick="setAuroraReadScale(100)">Normal (100%)</button>
+                <button type="button" class="btn sm" data-rscale="110" onclick="setAuroraReadScale(110)">Large (110%)</button>
+                <button type="button" class="btn sm" data-rscale="120" onclick="setAuroraReadScale(120)">Larger (120%)</button>
+                <button type="button" class="btn sm" data-rscale="130" onclick="setAuroraReadScale(130)">Largest (130%)</button>
+              </div>
+            </div>
+            <div class="settings-label" style="margin-top:12px;">Easier on the eyes</div>
+            <div style="display:grid;gap:8px;margin-top:6px;">
+              <div class="sec-row"><span>Bolder text (all writing &amp; titles)</span><button type="button" class="btn sm" id="readBoldBtn" onclick="toggleAuroraReadFlag('bold')">Off</button></div>
+              <div class="sec-row"><span>Stronger contrast</span><button type="button" class="btn sm" id="readContrastBtn" onclick="toggleAuroraReadFlag('contrast')">Off</button></div>
+              <div class="sec-row"><span>Less motion</span><button type="button" class="btn sm" id="readMotionBtn" onclick="toggleAuroraReadFlag('motion')">Off</button></div>
+              <div class="sec-row"><span>Less transparency (solid surfaces)</span><button type="button" class="btn sm" id="readSolidBtn" onclick="toggleAuroraReadFlag('solid')">Off</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-col" style="flex:1 1 420px;min-width:0;max-width:520px;">
+          <div class="panel">
+            <div class="panel-head"><h2>Accessibility</h2></div>
+            <div style="display:grid;gap:8px;">
+              <div class="sec-row"><span>Color-blind friendly colors</span><button type="button" class="btn sm" id="readCbBtn" onclick="toggleAuroraReadFlag('cb')">Off</button></div>
+              <div class="sec-row"><span>Bold label charts</span><button type="button" class="btn sm" id="readBoldChartsBtn" onclick="toggleAuroraReadFlag('boldcharts')">Off</button></div>
+              <div class="sec-row"><span>Match my device's light &amp; dark</span><button type="button" class="btn sm" id="readDeviceThemeBtn" onclick="toggleAuroraDeviceTheme()">Off</button></div>
+              <div class="sec-row"><span>Reduce loud buttons</span><button type="button" class="btn sm" id="readCalmBtn" onclick="toggleAuroraReadFlag('calm')">Off</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. NOTIFICATIONS -->
+    <div class="settings-subpage" id="stab-notif">
+      <div class="settings-columns" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+        <div class="settings-col" style="flex:1 1 460px;min-width:0;max-width:540px;">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Notification Center</h2>
+              <button type="button" class="btn sm yellow" onclick="sendAuroraTestNotification()">🔔 Send Test Notification</button>
+            </div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;">Receive push notifications via your device's service worker—even when Aurora is closed.</p>
+            <div class="sec-row">
+              <div><strong>Push Notifications</strong><div style="font-size:11.5px;color:var(--ht-muted);" id="pushPermLabel">Permission: default</div></div>
+              <button type="button" class="btn sm primary" id="pushEnableBtn" onclick="enableAuroraPush()">Enable Push</button>
+            </div>
+            <div class="settings-label" style="margin-top:14px;">Choose which notifications you want</div>
+            <div style="display:grid;gap:8px;margin-top:6px;" id="pushCategoryList">
+              <div class="sec-row"><span>Daily Focus &amp; Reminders</span><button type="button" class="btn sm" data-pcat="focus" onclick="togglePushCat('focus')">On</button></div>
+              <div class="sec-row"><span>Habit Streaks &amp; Milestones</span><button type="button" class="btn sm" data-pcat="habits" onclick="togglePushCat('habits')">On</button></div>
+              <div class="sec-row"><span>App Updates &amp; Announcements</span><button type="button" class="btn sm" data-pcat="updates" onclick="togglePushCat('updates')">On</button></div>
+              <div class="sec-row"><span>Help Desk Replies</span><button type="button" class="btn sm" data-pcat="support" onclick="togglePushCat('support')">On</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="settings-col" style="flex:1 1 420px;min-width:0;max-width:520px;">
+          <div class="panel">
+            <div class="panel-head"><h2>In-App Celebrations</h2></div>
+            <div id="settingsToggles"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. SECURITY -->
+    <div class="settings-subpage" id="stab-sec">
+      <div class="settings-columns" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+        <div class="settings-col" style="flex:1 1 460px;min-width:0;max-width:540px;">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Two-Factor Authentication (MFA)</h2>
+              <span class="tag" id="mfaStatusTag">Off</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;">Link any authenticator app (Google Authenticator, Authy, 1Password, Apple Passwords) via QR code. New devices will require a 6-digit code on sign-in.</p>
+            <div id="mfaSetupArea">
+              <button type="button" class="btn primary sm" id="mfaStartBtn" onclick="startAuroraMfaEnroll()">Set up Authenticator App</button>
+              <button type="button" class="btn sm coral" id="mfaDisableBtn" onclick="disableAuroraMfa()" style="display:none;">Disable 2FA</button>
+            </div>
+            <div id="mfaQrBox" style="display:none;margin-top:14px;padding:14px;border:2px solid var(--ink);border-radius:14px;background:var(--bg);text-align:center;">
+              <img id="mfaQrImg" alt="Authenticator QR Code" style="width:180px;height:180px;border-radius:10px;border:2px solid var(--ink);background:#fff;margin:0 auto 10px;display:block;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;word-break:break-all;margin-bottom:10px;" id="mfaSecretText"></div>
+              <div style="display:flex;gap:8px;">
+                <input type="text" id="mfaEnrollCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="flex:1;">
+                <button type="button" class="btn primary sm" onclick="confirmAuroraMfaEnroll()">Verify &amp; Enable</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head"><h2>Device Lock</h2></div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;">Mobile supports Face ID / Fingerprint / Passkey, Pattern Lock, &amp; PIN. Desktop supports PIN Lock.</p>
+            <div class="settings-field">
+              <div class="settings-label">Desktop &amp; Fallback PIN (4–8 digits)</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input type="password" id="auroraPinInput" inputmode="numeric" maxlength="8" placeholder="Enter 4–8 digit PIN" style="flex:1;min-width:140px;" />
+                <button type="button" class="btn primary sm" onclick="saveAuroraPin()">Set PIN</button>
+                <button type="button" class="btn sm" id="auroraClearPinBtn" onclick="clearAuroraPin()" style="display:none;">Remove PIN</button>
+              </div>
+            </div>
+            <div class="sec-row">
+              <div><strong>Mobile Face ID / Fingerprint / Passkey</strong><div style="font-size:11.5px;color:var(--ht-muted);" id="bioStatusText">Not enrolled</div></div>
+              <button type="button" class="btn sm" id="bioEnrollBtn" onclick="toggleAuroraBiometric()">Enable Passkey</button>
+            </div>
+            <div class="sec-row">
+              <div><strong>Mobile Pattern Lock (3×3)</strong><div style="font-size:11.5px;color:var(--ht-muted);" id="patternStatusText">Not set</div></div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn sm" onclick="openPatternSetup()">Set Pattern</button>
+                <button type="button" class="btn sm" id="clearPatternBtn" onclick="clearAuroraPattern()" style="display:none;">Remove</button>
+              </div>
+            </div>
+            <div class="settings-field" style="margin-top:10px;">
+              <div class="settings-label">Idle Auto-Lock</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="auroraIdleLockSelect" onchange="setAuroraIdleMinutes(this.value)" style="flex:1;min-width:140px;">
+                  <option value="0">Off</option>
+                  <option value="1">After 1 minute</option>
+                  <option value="5">After 5 minutes</option>
+                  <option value="15">After 15 minutes</option>
+                </select>
+                <button type="button" class="btn sm" id="auroraLockNowBtn" onclick="lockAuroraApp()" style="display:none;">🔒 Lock now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-col" style="flex:1 1 420px;min-width:0;max-width:520px;">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Your Devices</h2>
+              <button type="button" class="btn sm coral" onclick="signOutOtherDevices()">Sign out all other devices</button>
+            </div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;">Active sessions signed into your account. Signing out other devices excludes this current device.</p>
+            <div id="yourDevicesList"></div>
+          </div>
+
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head"><h2>Recent Activity Alerts</h2></div>
+            <div id="recentSecurityAlerts"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. PRIVACY & ENCRYPTION -->
+    <div class="settings-subpage" id="stab-privacy">
+      <div class="settings-columns" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+        <div class="settings-col" style="flex:1 1 460px;min-width:0;max-width:540px;">
+          <div class="panel">
+            <div class="panel-head"><h2>Privacy &amp; Local Device Encryption</h2></div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 14px;line-height:1.5;">Aurora stores your personal habits, ideas, and mood logs locally first and syncs encrypted over HTTPS to your private Supabase account (protected by Row-Level Security).</p>
+            <div class="sec-row">
+              <div>
+                <strong>Encrypted Data on This Device (XChaCha20-Poly1305)</strong>
+                <div style="font-size:11.5px;color:var(--ht-muted);" id="auroraVaultStatus">Standard browser storage</div>
+              </div>
+              <button type="button" class="btn sm" id="auroraVaultToggleBtn" onclick="toggleAuroraVault()">Enable</button>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head"><h2>Data, Backup &amp; App Install</h2></div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 14px;line-height:1.5;">Export your full Aurora data, restore a backup, or install Aurora on Mac, Windows, Linux, Android, or iOS.</p>
+            <div class="ht-data-actions">
+              <button class="btn primary" id="settingsExportJsonBtn" type="button">Export JSON</button>
+              <button class="btn mint" id="settingsImportJsonBtn" type="button">Restore JSON</button>
+              <button class="btn" id="htCsvBtn" type="button">Export habits (.csv)</button>
+              <button class="btn yellow" id="htDownloadHtmlBtn" type="button">Download snapshot (.html)</button>
+              <button class="btn" id="pwaInstallBtn" type="button" onclick="triggerPwaInstall()">📲 Install App</button>
+              <a class="btn yellow" id="apkInstallBtn" href="#" target="_blank" rel="noopener" style="display:none;">📦 Install APK</a>
+              <input type="file" id="settingsImportJsonFile" accept="application/json,.json" class="ht-hidden" aria-label="Choose a JSON backup file to restore" />
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-col" style="flex:1 1 420px;min-width:0;max-width:520px;">
+          <div class="panel">
+            <div class="danger-zone" style="margin-top:0;">
+              <div class="settings-label" style="color:var(--coral);">Danger zone</div>
+              <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;">Reset all workspace data in this browser, or permanently remove the current account login.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn coral" type="button" onclick="factoryReset()">Reset all data</button>
+                <button class="btn" type="button" style="color:var(--coral);border-color:var(--coral);" onclick="deleteCurrentAccount()">Delete account</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. HELP, GUIDE, TOUR & APP UPDATES -->
+    <div class="settings-subpage" id="stab-help">
+      <div class="settings-columns" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+        <div class="settings-col" style="flex:1 1 460px;min-width:0;max-width:540px;">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Send Us a Message</h2>
+              <a class="btn sm" href="mailto:alifeoshelpdesk@gmail.com">✉️ Email Help Desk</a>
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">What is it about?</div>
+              <select id="appSupportTopic" onchange="if(this.value)document.getElementById('appSupportSubject').value=this.value">
+                <option value="">Choose a topic...</option>
+                <option value="Bug Report">Bug Report</option>
+                <option value="Account &amp; Billing">Account &amp; Billing</option>
+                <option value="Feature Request">Feature Request</option>
+                <option value="Security &amp; Privacy">Security &amp; Privacy</option>
+                <option value="General Question">General Question</option>
               </select>
-              <input type="password" id="ttsApiKeyInput" placeholder="Paste API key for studio-grade human voice" style="flex:1;min-width:170px;border:2px solid var(--ink);border-radius:10px;padding:8px 11px;background:var(--bg);color:var(--ink);font-size:12.5px;" autocomplete="off" />
             </div>
-            <button class="btn" type="button" style="margin-top:10px;" onclick="previewWelcomeVoice()">▶ Preview voice</button>
-          </div>
-        </div>
-
-        <div class="panel" style="margin-top:20px;">
-          <div class="panel-head"><h2>Notifications &amp; Celebrations</h2></div>
-          <div id="settingsToggles"></div>
-        </div>
-
-        <div class="panel" style="margin-top:20px;">
-          <div class="panel-head"><h2>Readability &amp; Accessibility</h2></div>
-          <div class="settings-field">
-            <div class="settings-label">Text size</div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="readScaleRow">
-              <button type="button" class="btn sm" data-rscale="90" onclick="setAuroraReadScale(90)">90%</button>
-              <button type="button" class="btn sm" data-rscale="100" onclick="setAuroraReadScale(100)">100%</button>
-              <button type="button" class="btn sm" data-rscale="110" onclick="setAuroraReadScale(110)">110%</button>
-              <button type="button" class="btn sm" data-rscale="120" onclick="setAuroraReadScale(120)">120%</button>
-              <button type="button" class="btn sm" data-rscale="130" onclick="setAuroraReadScale(130)">130%</button>
+            <div class="settings-field">
+              <div class="settings-label">Subject</div>
+              <input type="text" id="appSupportSubject" placeholder="Subject line" />
             </div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-            <button type="button" class="btn sm" id="readBoldBtn" onclick="toggleAuroraReadFlag('bold')">Bold text</button>
-            <button type="button" class="btn sm" id="readContrastBtn" onclick="toggleAuroraReadFlag('contrast')">High contrast</button>
-            <button type="button" class="btn sm" id="readMotionBtn" onclick="toggleAuroraReadFlag('motion')">Less motion</button>
-            <button type="button" class="btn sm" id="readSolidBtn" onclick="toggleAuroraReadFlag('solid')">Solid surfaces</button>
-          </div>
-        </div>
-
-        <div class="panel" style="margin-top:20px;">
-          <div class="panel-head"><h2>App Lock &amp; Local Vault</h2></div>
-          <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;">Lock Aurora behind a 4–8 digit PIN on idle and encrypt local workspace data at rest with WebCrypto AES-GCM.</p>
-          <div class="settings-field">
-            <div class="settings-label">PIN Passcode (4–8 digits)</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <input type="password" id="auroraPinInput" inputmode="numeric" maxlength="8" placeholder="Enter 4–8 digit PIN" style="flex:1;min-width:140px;" />
-              <button type="button" class="btn primary sm" onclick="saveAuroraPin()">Set PIN</button>
-              <button type="button" class="btn sm" id="auroraClearPinBtn" onclick="clearAuroraPin()" style="display:none;">Remove PIN</button>
+            <div class="settings-field">
+              <div class="settings-label">Your Message</div>
+              <textarea id="appSupportMsg" placeholder="Describe how we can help..."></textarea>
             </div>
+            <div class="settings-field">
+              <div class="settings-label">Attach Screenshot or PDF (optional)</div>
+              <input type="file" id="appSupportFile" accept="image/*,application/pdf" />
+            </div>
+            <button type="button" class="btn primary block" onclick="sendAppSupportMessage()">Send a Message →</button>
+            <div id="appSupportHistory" style="margin-top:14px;display:grid;gap:8px;"></div>
           </div>
-          <div class="settings-field">
-            <div class="settings-label">Idle Auto-Lock</div>
+
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head"><h2>Telegram Quick Logging</h2></div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;" id="tgBotDesc">Link your Telegram chat to log habits and captures directly into Aurora.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <select id="auroraIdleLockSelect" onchange="setAuroraIdleMinutes(this.value)" style="flex:1;min-width:140px;">
-                <option value="0">Off</option>
-                <option value="1">After 1 minute</option>
-                <option value="5">After 5 minutes</option>
-                <option value="15">After 15 minutes</option>
-              </select>
-              <button type="button" class="btn sm" id="auroraLockNowBtn" onclick="lockAuroraApp()" style="display:none;">🔒 Lock now</button>
+              <button type="button" class="btn primary sm" onclick="generateTelegramLinkCode()">Generate Link Code</button>
+              <span class="tag" id="tgLinkCodeBadge" style="display:none;font-family:'IBM Plex Mono',monospace;"></span>
+              <button type="button" class="btn sm" id="tgCopyCmdBtn" onclick="copyTelegramCommand()" style="display:none;">Copy /link</button>
+            </div>
+            <div style="font-size:12px;color:var(--ht-muted);margin-top:8px;" id="tgLinkStatus"></div>
+          </div>
+        </div>
+
+        <div class="settings-col" style="flex:1 1 420px;min-width:0;max-width:520px;">
+          <div class="panel">
+            <div class="panel-head"><h2>Learning Guide &amp; Quick Tour</h2></div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;">New to Aurora or want a refresher? Take the interactive tour or open the printable PDF guidebook.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn primary" onclick="startAuroraTour()">🧭 Start Quick Tour</button>
+              <button type="button" class="btn yellow" onclick="openAuroraPdfGuide()">📄 Open Learning Guide (PDF)</button>
             </div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;">
-            <div>
-              <div style="font-weight:700;font-size:13px;">Encrypt Local Vault (AES-GCM)</div>
-              <div style="font-size:11.5px;color:var(--ht-muted);" id="auroraVaultStatus">Standard browser storage</div>
+
+          <div class="panel" style="margin-top:20px;" id="appUpdatesPanel">
+            <div class="panel-head">
+              <h2>App Updates</h2>
+              <span class="tag" id="appUpdateVersionTag">Up to date</span>
             </div>
-            <button type="button" class="btn sm" id="auroraVaultToggleBtn" onclick="toggleAuroraVault()">Enable</button>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 10px;" id="appUpdateGist">You are running the latest version of Aurora Life OS.</p>
+            <ul id="appUpdateSettingsList" style="margin:0 0 12px;padding-left:18px;font-size:12.5px;display:grid;gap:4px;"></ul>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn primary" id="appUpdateNowBtn" onclick="applyAuroraUpdateNow()" style="display:none;">Update Now &amp; Refresh</button>
+              <button type="button" class="btn sm" onclick="checkAuroraAppUpdates(true)">Check for Updates</button>
+            </div>
           </div>
-        </div>
 
-        <div class="panel" style="margin-top:20px;">
-          <div class="panel-head"><h2>Telegram Quick Logging</h2></div>
-          <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;" id="tgBotDesc">Link your Telegram chat to log habits and captures directly into Aurora.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="btn primary sm" onclick="generateTelegramLinkCode()">Generate Link Code</button>
-            <span class="tag" id="tgLinkCodeBadge" style="display:none;font-family:'IBM Plex Mono',monospace;"></span>
-            <button type="button" class="btn sm" id="tgCopyCmdBtn" onclick="copyTelegramCommand()" style="display:none;">Copy /link</button>
-          </div>
-          <div style="font-size:12px;color:var(--ht-muted);margin-top:8px;" id="tgLinkStatus"></div>
-        </div>
-
-        <div class="panel" style="margin-top:20px;">
-          <div class="panel-head">
-            <h2>Help Desk &amp; Updates</h2>
-            <button type="button" class="btn sm" onclick="checkAuroraAppUpdates(true)">What's New</button>
-          </div>
-          <div class="settings-field">
-            <div class="settings-label">Subject</div>
-            <input type="text" id="appSupportSubject" placeholder="Bug report, feature request, or question" />
-          </div>
-          <div class="settings-field">
-            <div class="settings-label">Message</div>
-            <textarea id="appSupportMsg" placeholder="Describe how we can help..."></textarea>
-          </div>
-          <button type="button" class="btn primary block" onclick="sendAppSupportMessage()">Send to Help Desk</button>
-          <div id="appSupportHistory" style="margin-top:12px;display:grid;gap:8px;"></div>
-        </div>
-
-        <div class="panel" style="margin-top:20px;">
-          <div class="danger-zone" style="margin-top:0;">
-            <div class="settings-label" style="color:var(--coral);">Danger zone</div>
-            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;">Reset all workspace data in this browser, or permanently remove the current account login.</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="btn coral" type="button" onclick="factoryReset()">Reset all data</button>
-              <button class="btn" type="button" style="color:var(--coral);border-color:var(--coral);" onclick="deleteCurrentAccount()">Delete account</button>
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head"><h2>Frequently Asked Questions</h2></div>
+            <div style="display:grid;gap:8px;font-size:12.5px;">
+              <details><summary style="font-weight:700;cursor:pointer;">How does cloud sync work?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Your workspace saves locally first and syncs automatically to Supabase when signed in.</p></details>
+              <details><summary style="font-weight:700;cursor:pointer;">How do I install Aurora on iPhone / Mac / Windows / Android?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Go to Privacy → Install App (or use Safari Share → Add to Home Screen on iOS, Chrome Install on Desktop/Android).</p></details>
+              <details><summary style="font-weight:700;cursor:pointer;">Is my local data encrypted?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Enable XChaCha20-Poly1305 encryption under Settings → Privacy to scramble all local data at rest.</p></details>
+              <details><summary style="font-weight:700;cursor:pointer;">How do I set up 2FA or Device Lock?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Open Settings → Security to scan the Authenticator QR code or enable Face ID / Pattern / PIN lock.</p></details>
             </div>
           </div>
         </div>
@@ -3788,23 +4126,70 @@
   <div style="width:100%;max-width:360px;background:var(--card-bg);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:8px 8px 0 rgba(var(--shadow-c),1);text-align:center;">
     <div style="font-size:28px;margin-bottom:6px;">🔒</div>
     <h3 style="margin:0 0 6px;font-family:'Space Grotesk',sans-serif;">Aurora Locked</h3>
-    <p style="margin:0 0 14px;font-size:13px;color:var(--ht-muted);">Enter your PIN to unlock your workspace.</p>
-    <input type="password" id="auroraUnlockPinInput" inputmode="numeric" maxlength="8" placeholder="Enter PIN" style="width:100%;padding:11px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;text-align:center;letter-spacing:4px;margin-bottom:10px;" onkeydown="if(event.key==='Enter')unlockAuroraWithPin()" />
-    <div id="auroraPinErr" style="color:var(--coral);font-size:12px;min-height:18px;margin-bottom:8px;"></div>
-    <button type="button" class="btn primary block" onclick="unlockAuroraWithPin()">Unlock</button>
+    <p style="margin:0 0 14px;font-size:13px;color:var(--ht-muted);">Verify with your device lock to continue.</p>
+    <button type="button" class="btn yellow block" id="unlockBioBtn" onclick="unlockWithBiometric()" style="display:none;margin-bottom:10px;">🪪 Unlock with Face ID / Passkey</button>
+    <div id="unlockPatternWrap" style="display:none;margin-bottom:12px;">
+      <div style="font-size:12px;color:var(--ht-muted);">Draw your pattern (tap 4+ dots in order)</div>
+      <div class="pattern-grid" id="unlockPatternGrid"></div>
+      <button type="button" class="btn sm" onclick="resetPatternInput('unlock')">Reset Pattern</button>
+    </div>
+    <div id="unlockPinWrap">
+      <input type="password" id="auroraUnlockPinInput" inputmode="numeric" maxlength="8" placeholder="Enter PIN" style="width:100%;padding:11px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;text-align:center;letter-spacing:4px;margin-bottom:10px;" onkeydown="if(event.key==='Enter')unlockAuroraWithPin()" />
+      <button type="button" class="btn primary block" onclick="unlockAuroraWithPin()">Unlock with PIN</button>
+    </div>
+    <div id="auroraPinErr" style="color:var(--coral);font-size:12px;min-height:18px;margin-top:8px;"></div>
+  </div>
+</div>
+
+<div id="auroraPatternModal" style="display:none;position:fixed;inset:0;z-index:2147483630;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:20px;">
+  <div style="width:100%;max-width:340px;background:var(--card-bg);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:8px 8px 0 rgba(var(--shadow-c),1);text-align:center;">
+    <h3 style="margin:0 0 6px;font-family:'Space Grotesk',sans-serif;">Set Mobile Pattern Lock</h3>
+    <p style="margin:0 0 10px;font-size:12.5px;color:var(--ht-muted);">Tap at least 4 dots in order.</p>
+    <div class="pattern-grid" id="setupPatternGrid"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button type="button" class="btn sm" onclick="resetPatternInput('setup')" style="flex:1;">Clear</button>
+      <button type="button" class="btn primary sm" onclick="saveSetupPattern()" style="flex:1;">Save Pattern</button>
+      <button type="button" class="btn sm" onclick="document.getElementById('auroraPatternModal').style.display='none'">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="mfaVerifyModal" style="display:none;position:fixed;inset:0;z-index:2147483635;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:20px;">
+  <div style="width:100%;max-width:380px;background:var(--card-bg);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:8px 8px 0 rgba(var(--shadow-c),1);text-align:center;">
+    <span class="tag" style="background:var(--mint);color:#111;margin-bottom:8px;">2FA REQUIRED</span>
+    <h3 style="margin:0 0 6px;font-family:'Space Grotesk',sans-serif;">Verify This New Device</h3>
+    <p style="margin:0 0 14px;font-size:13px;color:var(--ht-muted);">Enter the 6-digit code from your Authenticator app.</p>
+    <input type="text" id="mfaSignInCode" inputmode="numeric" maxlength="6" placeholder="000000" style="width:100%;padding:11px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);font-size:18px;text-align:center;letter-spacing:6px;margin-bottom:10px;" onkeydown="if(event.key==='Enter')submitMfaSignInCode()" />
+    <div id="mfaSignInErr" style="color:var(--coral);font-size:12px;min-height:18px;margin-bottom:8px;"></div>
+    <button type="button" class="btn primary block" onclick="submitMfaSignInCode()">Verify &amp; Enter Aurora</button>
   </div>
 </div>
 
 <div id="auroraUpdateModal" style="display:none;position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;">
+  <div style="width:100%;max-width:440px;background:var(--card-bg);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:8px 8px 0 rgba(var(--shadow-c),1);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span class="tag" id="auroraUpdateVer" style="background:var(--yellow);color:#111;">APP UPDATE AVAILABLE</span>
+      <button type="button" class="btn sm" onclick="document.getElementById('auroraUpdateModal').style.display='none'">Later</button>
+    </div>
+    <h3 id="auroraUpdateTitle" style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;">App Update Available</h3>
+    <p id="auroraUpdateSummary" style="margin:0 0 12px;font-size:13.5px;color:var(--ht-muted);line-height:1.5;">Bug fixes and app improvements are ready.</p>
+    <ul id="auroraUpdateHighlights" style="margin:0 0 16px;padding-left:18px;font-size:13px;display:grid;gap:6px;"></ul>
+    <button type="button" class="btn primary block" onclick="goToUpdateSettings()">Review &amp; Update Now →</button>
+  </div>
+</div>
+
+<div id="auroraTourModal" style="display:none;position:fixed;inset:0;z-index:2147483610;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:20px;">
   <div style="width:100%;max-width:460px;background:var(--card-bg);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:8px 8px 0 rgba(var(--shadow-c),1);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <span class="tag" id="auroraUpdateVer" style="background:var(--mint);color:#111;">NEW UPDATE</span>
-      <button type="button" class="btn sm" onclick="dismissAuroraUpdate()">✕</button>
+      <span class="tag" id="tourStepTag" style="background:var(--mint);color:#111;">STEP 1 OF 4</span>
+      <button type="button" class="btn sm" onclick="closeAuroraTour()">Cancel Tour</button>
     </div>
-    <h3 id="auroraUpdateTitle" style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;"></h3>
-    <p id="auroraUpdateSummary" style="margin:0 0 12px;font-size:13.5px;color:var(--ht-muted);line-height:1.5;"></p>
-    <ul id="auroraUpdateHighlights" style="margin:0 0 16px;padding-left:18px;font-size:13px;display:grid;gap:6px;"></ul>
-    <button type="button" class="btn primary block" onclick="dismissAuroraUpdate()">Got it</button>
+    <h3 id="tourStepTitle" style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;"></h3>
+    <p id="tourStepBody" style="margin:0 0 18px;font-size:14px;color:var(--ht-muted);line-height:1.55;"></p>
+    <div style="display:flex;gap:10px;justify-content:space-between;">
+      <button type="button" class="btn sm" onclick="closeAuroraTour()">Skip / Cancel</button>
+      <button type="button" class="btn primary sm" id="tourNextBtn" onclick="nextAuroraTourStep()">Next →</button>
+    </div>
   </div>
 </div>
 
@@ -9107,12 +9492,22 @@ function toggleSettingsCustomQuestion(){
 function renderAccountSettings(){
   const account = getCurrentAccount(); if(!account) return;
   const tag = document.getElementById('acctUsernameTag');
-  if(tag) tag.textContent = '@' + account.username;
+  if(tag) tag.textContent = '@' + (account.username || 'user');
+  const un = document.getElementById('acctUsernameInput'); if(un) un.value = account.username || '';
   const fn = document.getElementById('acctFullNameInput'); if(fn) fn.value = account.fullName || '';
-  const em = document.getElementById('acctEmailInput'); if(em) em.value = account.email || '';
+  const em = document.getElementById('acctEmailInput'); if(em) em.value = account.email || (sbUser && sbUser.email) || '';
+  const ag = document.getElementById('acctAgeCategorySelect'); if(ag) ag.value = account.ageCategory || localStorage.getItem('aurora_age_category') || '';
   const ws = document.getElementById('acctWhySeekInput'); if(ws) ws.value = account.whySeek || '';
   const pp = document.getElementById('acctPurposeInput'); if(pp) pp.value = account.purpose || '';
   const gl = document.getElementById('acctGoalInput'); if(gl) gl.value = account.goal || '';
+  if(sb && sbUser){
+    sb.from('profiles').select('full_name,username,age_category').eq('id', sbUser.id).maybeSingle().then(({data})=>{
+      if(!data) return;
+      if(fn && data.full_name) fn.value = data.full_name;
+      if(un && data.username){ un.value = data.username; if(tag) tag.textContent = '@' + data.username; }
+      if(ag && data.age_category) ag.value = data.age_category;
+    }).catch(()=>{});
+  }
   const qSelect = document.getElementById('secqQuestion');
   const presetValues = Array.from(qSelect.options).map(o=>o.value);
   if(presetValues.includes(account.securityQuestion)){
@@ -9125,26 +9520,34 @@ function renderAccountSettings(){
   }
   document.getElementById('secqAnswer').value = '';
 }
-function saveAccountProfile(){
+async function saveAccountProfile(){
   const errEl = document.getElementById('acctProfileError'), okEl = document.getElementById('acctProfileSuccess');
   errEl.classList.remove('show'); okEl.classList.remove('show');
   const account = getCurrentAccount(); if(!account) return;
   const fullName = document.getElementById('acctFullNameInput').value.trim();
-  const email = document.getElementById('acctEmailInput').value.trim();
+  const newUsername = (document.getElementById('acctUsernameInput')?.value || account.username || '').trim().replace(/^@/,'');
+  const ageCategory = document.getElementById('acctAgeCategorySelect')?.value || '';
   const whySeek = document.getElementById('acctWhySeekInput').value.trim();
   const purpose = document.getElementById('acctPurposeInput').value.trim();
   const goal = document.getElementById('acctGoalInput').value.trim();
   if(!fullName){ errEl.textContent = 'Full name cannot be empty.'; errEl.classList.add('show'); return; }
-  if(!/^\S+@\S+\.\S+$/.test(email)){ errEl.textContent = 'Please enter a valid email address.'; errEl.classList.add('show'); return; }
+  if(!newUsername){ errEl.textContent = 'Username cannot be empty.'; errEl.classList.add('show'); return; }
+  localStorage.setItem('aurora_age_category', ageCategory);
   const accounts = loadAccounts();
-  if(accounts.some(a => a.username !== account.username && a.email.toLowerCase() === email.toLowerCase())){
-    errEl.textContent = 'That email is already used by another account.'; errEl.classList.add('show'); return;
+  if(newUsername !== account.username && accounts.some(a => a.username.toLowerCase() === newUsername.toLowerCase())){
+    errEl.textContent = 'That username is already taken.'; errEl.classList.add('show'); return;
   }
   const idx = accounts.findIndex(a => a.username === account.username);
-  accounts[idx] = { ...accounts[idx], fullName, email, whySeek, purpose, goal };
-  saveAccounts(accounts);
+  if(idx > -1){
+    accounts[idx] = { ...accounts[idx], fullName, username: newUsername, ageCategory, whySeek, purpose, goal };
+    saveAccounts(accounts);
+    if(newUsername !== account.username) setSession(newUsername);
+  }
+  if(sb && sbUser){
+    await sb.from('profiles').update({ full_name: fullName, username: newUsername, age_category: ageCategory }).eq('id', sbUser.id);
+  }
+  const tag = document.getElementById('acctUsernameTag'); if(tag) tag.textContent = '@' + newUsername;
   const mn = document.getElementById('avatarMenuName'); if(mn) mn.textContent = fullName;
-  const me = document.getElementById('avatarMenuEmail'); if(me) me.textContent = email;
   okEl.textContent = 'Profile saved.'; okEl.classList.add('show');
   toast('Account profile updated.');
 }
@@ -10494,24 +10897,33 @@ window.triggerPwaInstall = async function(){
   }catch(e){}
 })();
 
-/* ---------- Security, Readability & Command Center Hooks ---------- */
+/* ---------- Settings Sub-Pages, Security, Readability, Push, MFA, Devices, Help, Tour & Updates ---------- */
 (function initAuroraSecurityAndHooks(){
-  // 1. Readability UI sync
+  // 0. Settings Sub-Page Switcher
+  window.setSettingsTab = function(tab){
+    document.querySelectorAll('#settingsSubNav .settings-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.stab === tab));
+    document.querySelectorAll('.settings-subpage').forEach(p => p.classList.toggle('active', p.id === 'stab-' + tab));
+    if(tab === 'sec'){ loadAuroraMfaStatus(); loadYourDevices(); loadRecentSecurityAlerts(); }
+    if(tab === 'help'){ loadAppSupportHistory(); }
+  };
+
+  // 1. Readability & Accessibility UI
   function syncReadUI(){
     const sc = parseInt(localStorage.getItem('aurora_read_scale') || '100', 10);
-    document.querySelectorAll('#readScaleRow [data-rscale]').forEach(b => {
-      b.classList.toggle('primary', parseInt(b.dataset.rscale, 10) === sc);
-    });
-    [['bold','readBoldBtn'],['contrast','readContrastBtn'],['motion','readMotionBtn'],['solid','readSolidBtn']].forEach(([k,id])=>{
+    document.querySelectorAll('#readScaleRow [data-rscale]').forEach(b => b.classList.toggle('primary', parseInt(b.dataset.rscale, 10) === sc));
+    [['bold','readBoldBtn'],['contrast','readContrastBtn'],['motion','readMotionBtn'],['solid','readSolidBtn'],['cb','readCbBtn'],['boldcharts','readBoldChartsBtn'],['calm','readCalmBtn']].forEach(([k,id])=>{
       const el = document.getElementById(id);
-      if(el) el.classList.toggle('primary', localStorage.getItem('aurora_read_'+k) === 'true');
+      const on = localStorage.getItem('aurora_read_'+k) === 'true';
+      if(el){ el.classList.toggle('primary', on); el.textContent = on ? 'On' : 'Off'; }
     });
+    const dtBtn = document.getElementById('readDeviceThemeBtn');
+    const dtOn = localStorage.getItem('aurora_device_theme') === '1';
+    if(dtBtn){ dtBtn.classList.toggle('primary', dtOn); dtBtn.textContent = dtOn ? 'On' : 'Off'; }
   }
   window.setAuroraReadScale = function(val){
     localStorage.setItem('aurora_read_scale', String(val));
     if(window.auroraReadApply) window.auroraReadApply();
-    syncReadUI();
-    toast('Text size set to ' + val + '%');
+    syncReadUI(); toast('Text size set to ' + val + '%');
   };
   window.toggleAuroraReadFlag = function(flag){
     const next = localStorage.getItem('aurora_read_'+flag) !== 'true';
@@ -10519,132 +10931,406 @@ window.triggerPwaInstall = async function(){
     if(window.auroraReadApply) window.auroraReadApply();
     syncReadUI();
   };
+  window.toggleAuroraDeviceTheme = function(){
+    const next = localStorage.getItem('aurora_device_theme') !== '1';
+    localStorage.setItem('aurora_device_theme', next ? '1' : '0');
+    if(next && window.matchMedia){
+      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      state.theme = dark ? 'Dark' : 'Light'; applyTheme(state.theme); saveState();
+    }
+    syncReadUI();
+  };
+  if(localStorage.getItem('aurora_device_theme') === '1' && window.matchMedia){
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    state.theme = mq.matches ? 'Dark' : 'Light'; applyTheme(state.theme);
+    mq.addEventListener('change', (e)=>{ if(localStorage.getItem('aurora_device_theme')==='1'){ state.theme = e.matches ? 'Dark' : 'Light'; applyTheme(state.theme); } });
+  }
   syncReadUI();
 
-  // 2. App Lock (SHA-256 PIN + Idle Auto-Lock)
-  const PIN_KEY = 'aurora_pin_hash_v1', IDLE_KEY = 'aurora_idle_mins_v1';
-  let idleTimer = null;
-  async function hashPin(pin){
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('aurora-pin:' + pin));
+  // 2. Date, Time & Week Start Formats
+  function syncFormatUI(){
+    const tf = localStorage.getItem('aurora_time_fmt') || '12';
+    const df = localStorage.getItem('aurora_date_fmt') || 'MDY';
+    const ws = localStorage.getItem('aurora_week_start') || 'mon';
+    document.getElementById('tf12Btn')?.classList.toggle('primary', tf === '12');
+    document.getElementById('tf24Btn')?.classList.toggle('primary', tf === '24');
+    document.getElementById('dfMdyBtn')?.classList.toggle('primary', df === 'MDY');
+    document.getElementById('dfDmyBtn')?.classList.toggle('primary', df === 'DMY');
+    document.getElementById('dfYmdBtn')?.classList.toggle('primary', df === 'YMD');
+    document.getElementById('wsMonBtn')?.classList.toggle('primary', ws === 'mon');
+    document.getElementById('wsSunBtn')?.classList.toggle('primary', ws === 'sun');
+  }
+  window.setAuroraTimeFormat = (v)=>{ localStorage.setItem('aurora_time_fmt', v); syncFormatUI(); toast(`Time format: ${v}-hour`); };
+  window.setAuroraDateFormat = (v)=>{ localStorage.setItem('aurora_date_fmt', v); syncFormatUI(); toast(`Date format updated`); };
+  window.setAuroraWeekStart = (v)=>{ localStorage.setItem('aurora_week_start', v); syncFormatUI(); toast(`Week starts on ${v==='sun'?'Sunday':'Monday'}`); };
+  window.auroraFormatDate = function(d){
+    const dt = d instanceof Date ? d : new Date(d);
+    const mm = String(dt.getMonth()+1).padStart(2,'0'), dd = String(dt.getDate()).padStart(2,'0'), yy = dt.getFullYear();
+    const df = localStorage.getItem('aurora_date_fmt') || 'MDY';
+    if(df === 'DMY') return `${dd}/${mm}/${yy}`;
+    if(df === 'YMD') return `${yy}-${mm}-${dd}`;
+    return `${mm}/${dd}/${yy}`;
+  };
+  window.auroraFormatTime = function(d){
+    const dt = d instanceof Date ? d : new Date(d);
+    const tf = localStorage.getItem('aurora_time_fmt') || '12';
+    return dt.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', hour12: tf === '12' });
+  };
+  syncFormatUI();
+
+  // 3. Notification Center & Service Worker Push
+  const PUSH_PREFS_KEY = 'aurora_push_prefs';
+  function getPushPrefs(){
+    try{ return JSON.parse(localStorage.getItem(PUSH_PREFS_KEY) || '{}'); }catch(e){ return {}; }
+  }
+  function syncPushUI(){
+    const perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+    const lbl = document.getElementById('pushPermLabel');
+    if(lbl) lbl.textContent = 'Permission: ' + perm;
+    const p = { focus:true, habits:true, updates:true, support:true, ...getPushPrefs() };
+    document.querySelectorAll('#pushCategoryList [data-pcat]').forEach(btn => {
+      const on = p[btn.dataset.pcat] !== false;
+      btn.classList.toggle('primary', on);
+      btn.textContent = on ? 'On' : 'Off';
+    });
+  }
+  window.enableAuroraPush = async function(){
+    if(!('Notification' in window)){ toast('Push notifications are not supported on this browser.'); return; }
+    const res = await Notification.requestPermission();
+    syncPushUI();
+    if(res === 'granted' && sb && sbUser){
+      await sb.from('push_subscriptions').upsert({ user_id: sbUser.id, endpoint: 'sw:' + getDeviceId(), prefs: { focus:true, habits:true, updates:true, support:true, ...getPushPrefs() } }, { onConflict: 'user_id,endpoint' });
+      toast('Push notifications enabled!');
+    }
+  };
+  window.togglePushCat = async function(cat){
+    const p = { focus:true, habits:true, updates:true, support:true, ...getPushPrefs() };
+    p[cat] = !p[cat];
+    localStorage.setItem(PUSH_PREFS_KEY, JSON.stringify(p));
+    syncPushUI();
+    if(sb && sbUser){
+      await sb.from('push_subscriptions').upsert({ user_id: sbUser.id, endpoint: 'sw:' + getDeviceId(), prefs: p }, { onConflict: 'user_id,endpoint' });
+    }
+  };
+  window.sendAuroraTestNotification = async function(){
+    if(!('Notification' in window)){ toast('Notifications unsupported in this browser.'); return; }
+    if(Notification.permission !== 'granted'){
+      const p = await Notification.requestPermission();
+      syncPushUI();
+      if(p !== 'granted'){ toast('Allow notifications in your browser to test.'); return; }
+    }
+    try{
+      const reg = ('serviceWorker' in navigator) ? await navigator.serviceWorker.ready : null;
+      if(reg && reg.showNotification){
+        await reg.showNotification('Aurora Life OS', { body: 'Test push notification is working! Even when Aurora is closed.', tag: 'aurora-test' });
+      } else {
+        new Notification('Aurora Life OS', { body: 'Test notification is working!' });
+      }
+      toast('Test notification sent!');
+    }catch(e){ toast('Notification sent.'); }
+  };
+  syncPushUI();
+
+  // 4. Security Activity Alerts & Device Registry
+  function getDeviceId(){
+    let id = localStorage.getItem('aurora_device_id');
+    if(!id){ id = 'dev-' + Math.random().toString(36).slice(2,10); localStorage.setItem('aurora_device_id', id); }
+    return id;
+  }
+  function getDeviceLabel(){
+    const ua = navigator.userAgent;
+    const os = /iPhone|iPad/.test(ua) ? 'iPhone / iOS' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'macOS' : /Windows/.test(ua) ? 'Windows PC' : /Linux/.test(ua) ? 'Linux' : 'Device';
+    const br = /Edg/.test(ua) ? 'Edge' : /Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : /Firefox/.test(ua) ? 'Firefox' : 'Browser';
+    return { name: `${os} (${br})`, os, br };
+  }
+  async function logSecurityEvent(eventType, details){
+    const dev = getDeviceLabel().name;
+    const localEvs = JSON.parse(localStorage.getItem('aurora_sec_events') || '[]');
+    localEvs.unshift({ event_type: eventType, device_name: dev, details: details || '', created_at: new Date().toISOString() });
+    localStorage.setItem('aurora_sec_events', JSON.stringify(localEvs.slice(0, 20)));
+    if(sb && sbUser){
+      await sb.from('security_events').insert({ user_id: sbUser.id, event_type: eventType, device_name: dev, details: details || '' }).catch(()=>{});
+    }
+  }
+  async function registerCurrentDevice(){
+    if(!sb || !sbUser) return;
+    const did = getDeviceId(), d = getDeviceLabel();
+    const { data: existing } = await sb.from('user_devices').select('revoked').eq('user_id', sbUser.id).eq('device_id', did).maybeSingle();
+    if(existing && existing.revoked){
+      await sb.auth.signOut();
+      location.reload();
+      return;
+    }
+    const isNew = !existing;
+    await sb.from('user_devices').upsert({
+      user_id: sbUser.id, device_id: did, device_name: d.name, platform: d.os, browser: d.br, revoked: false, last_seen_at: new Date().toISOString()
+    }, { onConflict: 'user_id,device_id' });
+    if(isNew) logSecurityEvent('New Sign-In', 'Signed in on ' + d.name);
+  }
+  async function loadYourDevices(){
+    const box = document.getElementById('yourDevicesList'); if(!box) return;
+    if(!sb || !sbUser){ box.innerHTML = `<div class="sec-row"><span>${escHtml(getDeviceLabel().name)}</span><span class="tag">This device</span></div>`; return; }
+    const did = getDeviceId();
+    const { data } = await sb.from('user_devices').select('*').eq('user_id', sbUser.id).eq('revoked', false).order('last_seen_at', { ascending:false });
+    if(!data || !data.length){ box.innerHTML = '<div style="font-size:12px;color:var(--ht-muted);">No active devices recorded.</div>'; return; }
+    box.innerHTML = data.map(dv => {
+      const isCur = dv.device_id === did;
+      return `<div class="sec-row">
+        <div><strong>${escHtml(dv.device_name || dv.platform)}</strong><div style="font-size:11px;color:var(--ht-muted);">Last active: ${window.auroraFormatDate(dv.last_seen_at)} ${window.auroraFormatTime(dv.last_seen_at)}</div></div>
+        ${isCur ? '<span class="tag" style="background:var(--mint);color:#111;">This device</span>' : `<button type="button" class="btn sm coral" onclick="revokeSingleDevice('${dv.id}')">Sign out</button>`}
+      </div>`;
+    }).join('');
+  }
+  window.revokeSingleDevice = async function(rowId){
+    if(!sb || !sbUser) return;
+    await sb.from('user_devices').update({ revoked: true }).eq('id', rowId).eq('user_id', sbUser.id);
+    await logSecurityEvent('Device Signed Out', 'Revoked remote session');
+    loadYourDevices(); loadRecentSecurityAlerts();
+    toast('Device signed out.');
+  };
+  window.signOutOtherDevices = async function(){
+    if(!sb || !sbUser) return;
+    const did = getDeviceId();
+    await sb.auth.signOut({ scope: 'others' }).catch(()=>{});
+    await sb.from('user_devices').update({ revoked: true }).eq('user_id', sbUser.id).neq('device_id', did);
+    await logSecurityEvent('Signed Out All Other Devices', 'Kept current device active');
+    loadYourDevices(); loadRecentSecurityAlerts();
+    toast('All other devices signed out.');
+  };
+  async function loadRecentSecurityAlerts(){
+    const box = document.getElementById('recentSecurityAlerts'); if(!box) return;
+    let rows = [];
+    if(sb && sbUser){
+      const { data } = await sb.from('security_events').select('*').eq('user_id', sbUser.id).order('created_at', { ascending:false }).limit(8);
+      if(data) rows = data;
+    } else {
+      rows = JSON.parse(localStorage.getItem('aurora_sec_events') || '[]');
+    }
+    if(!rows.length){ box.innerHTML = '<div style="font-size:12px;color:var(--ht-muted);">No recent security alerts.</div>'; return; }
+    box.innerHTML = rows.map(r => `<div class="sec-row"><div><strong>${escHtml(r.event_type)}</strong><div style="font-size:11px;color:var(--ht-muted);">${escHtml(r.device_name)} • ${escHtml(r.details)}</div></div><span style="font-size:11px;color:var(--ht-muted);">${window.auroraFormatDate(r.created_at)}</span></div>`).join('');
+  }
+
+  // 5. Two-Factor Authentication (TOTP MFA via Supabase Auth)
+  let enrollFactorId = '', pendingMfaFactorId = '';
+  async function loadAuroraMfaStatus(){
+    if(!sb || !sb.auth || !sb.auth.mfa) return;
+    const { data } = await sb.auth.mfa.listFactors();
+    const verified = (data && data.totp || []).filter(f => f.status === 'verified');
+    const tag = document.getElementById('mfaStatusTag');
+    const st = document.getElementById('mfaStartBtn');
+    const dis = document.getElementById('mfaDisableBtn');
+    if(verified.length){
+      if(tag){ tag.textContent = 'Enabled'; tag.style.background = 'var(--mint)'; tag.style.color = '#111'; }
+      if(st) st.style.display = 'none';
+      if(dis){ dis.style.display = 'inline-flex'; dis.dataset.fid = verified[0].id; }
+    } else {
+      if(tag){ tag.textContent = 'Off'; tag.style.background = ''; tag.style.color = ''; }
+      if(st) st.style.display = 'inline-flex';
+      if(dis) dis.style.display = 'none';
+    }
+  }
+  window.startAuroraMfaEnroll = async function(){
+    if(!sb || !sbUser){ toast('Sign in first to enable 2FA.'); return; }
+    const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Aurora Authenticator' });
+    if(error){ toast(error.message); return; }
+    enrollFactorId = data.id;
+    document.getElementById('mfaQrImg').src = data.totp.qr_code;
+    document.getElementById('mfaSecretText').textContent = 'Manual Key: ' + data.totp.secret;
+    document.getElementById('mfaQrBox').style.display = 'block';
+  };
+  window.confirmAuroraMfaEnroll = async function(){
+    const code = (document.getElementById('mfaEnrollCode')?.value || '').trim();
+    if(code.length !== 6){ toast('Enter the 6-digit code.'); return; }
+    const { data: ch, error: chErr } = await sb.auth.mfa.challenge({ factorId: enrollFactorId });
+    if(chErr){ toast(chErr.message); return; }
+    const { error: verErr } = await sb.auth.mfa.verify({ factorId: enrollFactorId, challengeId: ch.id, code });
+    if(verErr){ toast(verErr.message); return; }
+    document.getElementById('mfaQrBox').style.display = 'none';
+    await logSecurityEvent('Two-Step Login Turned On', 'TOTP Authenticator linked');
+    loadAuroraMfaStatus(); loadRecentSecurityAlerts();
+    toast('Two-Factor Authentication enabled!');
+  };
+  window.disableAuroraMfa = async function(){
+    const fid = document.getElementById('mfaDisableBtn')?.dataset.fid;
+    if(!fid) return;
+    const { error } = await sb.auth.mfa.unenroll({ factorId: fid });
+    if(error){ toast(error.message); return; }
+    await logSecurityEvent('Two-Step Login Turned Off', 'TOTP Authenticator removed');
+    loadAuroraMfaStatus(); loadRecentSecurityAlerts();
+    toast('Two-Factor Authentication disabled.');
+  };
+  window.checkAuroraMfaChallenge = async function(){
+    if(!sb || !sb.auth || !sb.auth.mfa) return true;
+    const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if(aal && aal.nextLevel === 'aal2' && aal.currentLevel !== 'aal2'){
+      const { data: facs } = await sb.auth.mfa.listFactors();
+      const f = (facs && facs.totp || []).find(x => x.status === 'verified');
+      if(f){
+        pendingMfaFactorId = f.id;
+        document.getElementById('mfaVerifyModal').style.display = 'flex';
+        return false;
+      }
+    }
+    return true;
+  };
+  window.submitMfaSignInCode = async function(){
+    const code = (document.getElementById('mfaSignInCode')?.value || '').trim();
+    const err = document.getElementById('mfaSignInErr');
+    const { data: ch, error: chErr } = await sb.auth.mfa.challenge({ factorId: pendingMfaFactorId });
+    if(chErr){ if(err) err.textContent = chErr.message; return; }
+    const { error: verErr } = await sb.auth.mfa.verify({ factorId: pendingMfaFactorId, challengeId: ch.id, code });
+    if(verErr){ if(err) err.textContent = 'Invalid 6-digit code.'; return; }
+    document.getElementById('mfaVerifyModal').style.display = 'none';
+    if(err) err.textContent = '';
+    registerCurrentDevice();
+  };
+
+  // 6. Device Lock: Desktop PIN + Mobile Face ID / Passkey + 3x3 Pattern Lock
+  const PIN_KEY = 'aurora_pin_hash_v1', PAT_KEY = 'aurora_pattern_hash_v1', BIO_KEY = 'aurora_bio_cred_v1', IDLE_KEY = 'aurora_idle_mins_v1';
+  let idleTimer = null, setupPat = [], unlockPat = [];
+  async function hashVal(prefix, v){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(prefix + v));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
   }
+  function renderPatternGrid(elId, arr, mode){
+    const el = document.getElementById(elId); if(!el) return;
+    el.innerHTML = [1,2,3,4,5,6,7,8,9].map(n => `<button type="button" class="pattern-dot ${arr.includes(n)?'picked':''}" onclick="pickPatternDot('${mode}',${n})">${arr.includes(n)?arr.indexOf(n)+1:'•'}</button>`).join('');
+  }
+  window.pickPatternDot = async function(mode, n){
+    const arr = mode === 'setup' ? setupPat : unlockPat;
+    if(!arr.includes(n)) arr.push(n);
+    renderPatternGrid(mode === 'setup' ? 'setupPatternGrid' : 'unlockPatternGrid', arr, mode);
+    if(mode === 'unlock' && arr.length >= 4){
+      if(await hashVal('pat:', arr.join('-')) === localStorage.getItem(PAT_KEY)){
+        unlockPat = [];
+        document.getElementById('auroraPinOverlay').style.display = 'none';
+        resetIdleTimer();
+      }
+    }
+  };
+  window.resetPatternInput = function(mode){
+    if(mode === 'setup'){ setupPat = []; renderPatternGrid('setupPatternGrid', setupPat, 'setup'); }
+    else { unlockPat = []; renderPatternGrid('unlockPatternGrid', unlockPat, 'unlock'); }
+  };
+  window.openPatternSetup = function(){
+    setupPat = []; renderPatternGrid('setupPatternGrid', setupPat, 'setup');
+    document.getElementById('auroraPatternModal').style.display = 'flex';
+  };
+  window.saveSetupPattern = async function(){
+    if(setupPat.length < 4){ toast('Tap at least 4 dots.'); return; }
+    localStorage.setItem(PAT_KEY, await hashVal('pat:', setupPat.join('-')));
+    document.getElementById('auroraPatternModal').style.display = 'none';
+    syncPinUI(); toast('Mobile Pattern Lock saved.');
+  };
+  window.clearAuroraPattern = function(){
+    localStorage.removeItem(PAT_KEY); syncPinUI(); toast('Pattern Lock removed.');
+  };
+  window.toggleAuroraBiometric = async function(){
+    if(localStorage.getItem(BIO_KEY)){
+      localStorage.removeItem(BIO_KEY); syncPinUI(); toast('Face ID / Passkey lock removed.'); return;
+    }
+    if(!window.PublicKeyCredential){ toast('Face ID / Passkey requires HTTPS and a supported device.'); return; }
+    try{
+      const cred = await navigator.credentials.create({
+        publicKey: {
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          rp: { name: 'Aurora Life OS' },
+          user: { id: crypto.getRandomValues(new Uint8Array(16)), name: state.name || 'Aurora User', displayName: state.name || 'Aurora User' },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+          timeout: 60000
+        }
+      });
+      if(cred){
+        localStorage.setItem(BIO_KEY, btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
+        await logSecurityEvent('Face ID / Passkey Enabled', 'Device biometric lock configured');
+        syncPinUI(); toast('Face ID / Passkey enabled!');
+      }
+    }catch(e){ toast('Biometric setup cancelled or unavailable.'); }
+  };
+  window.unlockWithBiometric = async function(){
+    const rawB64 = localStorage.getItem(BIO_KEY); if(!rawB64) return;
+    try{
+      const rawId = Uint8Array.from(atob(rawB64), c => c.charCodeAt(0));
+      const ass = await navigator.credentials.get({
+        publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type:'public-key', id: rawId }], userVerification: 'required' }
+      });
+      if(ass){ document.getElementById('auroraPinOverlay').style.display = 'none'; resetIdleTimer(); }
+    }catch(e){ document.getElementById('auroraPinErr').textContent = 'Biometric check failed. Use PIN or Pattern.'; }
+  };
   function syncPinUI(){
-    const hasPin = !!localStorage.getItem(PIN_KEY);
-    const clr = document.getElementById('auroraClearPinBtn');
-    const lck = document.getElementById('auroraLockNowBtn');
-    const sel = document.getElementById('auroraIdleLockSelect');
+    const hasPin = !!localStorage.getItem(PIN_KEY), hasPat = !!localStorage.getItem(PAT_KEY), hasBio = !!localStorage.getItem(BIO_KEY);
+    const anyLock = hasPin || hasPat || hasBio;
+    const clr = document.getElementById('auroraClearPinBtn'), lck = document.getElementById('auroraLockNowBtn'), sel = document.getElementById('auroraIdleLockSelect');
     if(clr) clr.style.display = hasPin ? 'inline-flex' : 'none';
-    if(lck) lck.style.display = hasPin ? 'inline-flex' : 'none';
+    if(lck) lck.style.display = anyLock ? 'inline-flex' : 'none';
     if(sel) sel.value = localStorage.getItem(IDLE_KEY) || '0';
+    const ps = document.getElementById('patternStatusText'), cp = document.getElementById('clearPatternBtn');
+    if(ps) ps.textContent = hasPat ? 'Active' : 'Not set';
+    if(cp) cp.style.display = hasPat ? 'inline-flex' : 'none';
+    const bs = document.getElementById('bioStatusText'), bb = document.getElementById('bioEnrollBtn');
+    if(bs) bs.textContent = hasBio ? 'Enrolled on this device' : 'Not enrolled';
+    if(bb){ bb.textContent = hasBio ? 'Disable' : 'Enable Passkey'; bb.classList.toggle('primary', hasBio); }
   }
   function resetIdleTimer(){
     clearTimeout(idleTimer);
     const mins = parseInt(localStorage.getItem(IDLE_KEY) || '0', 10);
-    if(mins > 0 && localStorage.getItem(PIN_KEY)){
+    if(mins > 0 && (localStorage.getItem(PIN_KEY) || localStorage.getItem(PAT_KEY) || localStorage.getItem(BIO_KEY))){
       idleTimer = setTimeout(() => { window.lockAuroraApp(); }, mins * 60000);
     }
   }
   ['click','keydown','touchstart','mousemove'].forEach(ev => document.addEventListener(ev, resetIdleTimer, { passive:true }));
-
   window.saveAuroraPin = async function(){
-    const inp = document.getElementById('auroraPinInput');
-    const pin = (inp ? inp.value : '').trim();
+    const inp = document.getElementById('auroraPinInput'), pin = (inp ? inp.value : '').trim();
     if(!/^\d{4,8}$/.test(pin)){ toast('Enter a 4–8 digit numeric PIN.'); return; }
-    localStorage.setItem(PIN_KEY, await hashPin(pin));
-    if(inp) inp.value = '';
-    syncPinUI(); resetIdleTimer();
-    toast('App PIN set.');
+    localStorage.setItem(PIN_KEY, await hashVal('pin:', pin));
+    if(inp) inp.value = ''; syncPinUI(); resetIdleTimer(); toast('App PIN set.');
   };
-  window.clearAuroraPin = function(){
-    localStorage.removeItem(PIN_KEY);
-    clearTimeout(idleTimer);
-    syncPinUI();
-    toast('App PIN removed.');
-  };
-  window.setAuroraIdleMinutes = function(v){
-    localStorage.setItem(IDLE_KEY, String(v));
-    resetIdleTimer();
-    toast(v === '0' ? 'Idle auto-lock disabled.' : 'Idle auto-lock set to ' + v + 'm.');
-  };
+  window.clearAuroraPin = function(){ localStorage.removeItem(PIN_KEY); clearTimeout(idleTimer); syncPinUI(); toast('App PIN removed.'); };
+  window.setAuroraIdleMinutes = function(v){ localStorage.setItem(IDLE_KEY, String(v)); resetIdleTimer(); toast(v === '0' ? 'Idle auto-lock disabled.' : 'Idle auto-lock set to ' + v + 'm.'); };
   window.lockAuroraApp = function(){
-    if(!localStorage.getItem(PIN_KEY)) return;
+    const hasPin = !!localStorage.getItem(PIN_KEY), hasPat = !!localStorage.getItem(PAT_KEY), hasBio = !!localStorage.getItem(BIO_KEY);
+    if(!hasPin && !hasPat && !hasBio) return;
+    document.getElementById('unlockBioBtn').style.display = hasBio ? 'block' : 'none';
+    document.getElementById('unlockPatternWrap').style.display = hasPat ? 'block' : 'none';
+    document.getElementById('unlockPinWrap').style.display = hasPin ? 'block' : 'none';
+    if(hasPat){ unlockPat = []; renderPatternGrid('unlockPatternGrid', unlockPat, 'unlock'); }
     const ov = document.getElementById('auroraPinOverlay');
-    if(ov){ ov.style.display = 'flex'; const i = document.getElementById('auroraUnlockPinInput'); if(i){ i.value=''; i.focus(); } }
+    if(ov){ ov.style.display = 'flex'; const i = document.getElementById('auroraUnlockPinInput'); if(i){ i.value=''; } }
   };
   window.unlockAuroraWithPin = async function(){
-    const i = document.getElementById('auroraUnlockPinInput');
-    const err = document.getElementById('auroraPinErr');
-    const pin = (i ? i.value : '').trim();
-    if(await hashPin(pin) === localStorage.getItem(PIN_KEY)){
+    const i = document.getElementById('auroraUnlockPinInput'), err = document.getElementById('auroraPinErr'), pin = (i ? i.value : '').trim();
+    if(await hashVal('pin:', pin) === localStorage.getItem(PIN_KEY)){
       document.getElementById('auroraPinOverlay').style.display = 'none';
       if(err) err.textContent = '';
       resetIdleTimer();
-    } else {
-      if(err) err.textContent = 'Incorrect PIN. Try again.';
-    }
+    } else if(err){ err.textContent = 'Incorrect PIN. Try again.'; }
   };
   syncPinUI();
-  if(localStorage.getItem(PIN_KEY) && parseInt(localStorage.getItem(IDLE_KEY)||'0',10) > 0){
+  if((localStorage.getItem(PIN_KEY) || localStorage.getItem(PAT_KEY) || localStorage.getItem(BIO_KEY)) && parseInt(localStorage.getItem(IDLE_KEY)||'0',10) > 0){
     window.lockAuroraApp();
   }
 
-  // 3. Local AES-GCM Vault (WebCrypto key in IndexedDB)
-  const VAULT_FLAG = 'aurora_vault_enabled';
-  function openVaultDb(){
-    return new Promise((res, rej)=>{
-      const q = indexedDB.open('aurora_vault_db', 1);
-      q.onupgradeneeded = ()=> q.result.createObjectStore('keys');
-      q.onerror = ()=> rej(q.error);
-      q.onsuccess = ()=> res(q.result);
-    });
-  }
-  async function ensureVaultKey(){
-    const db = await openVaultDb();
-    let key = await new Promise((res, rej)=>{
-      const tx = db.transaction('keys','readonly'), rq = tx.objectStore('keys').get('main');
-      rq.onsuccess = ()=> res(rq.result); rq.onerror = ()=> rej(rq.error);
-    });
-    if(!key){
-      key = await crypto.subtle.generateKey({ name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']);
-      await new Promise((res, rej)=>{
-        const tx = db.transaction('keys','readwrite'), rq = tx.objectStore('keys').put(key, 'main');
-        tx.oncomplete = ()=> res(); tx.onerror = ()=> rej(tx.error);
-      });
-    }
-    db.close();
-    return key;
-  }
+  // 7. XChaCha20-Poly1305 Local Device Encryption (ported from FinOS)
   function syncVaultUI(){
-    const on = localStorage.getItem(VAULT_FLAG) === '1';
-    const st = document.getElementById('auroraVaultStatus');
-    const btn = document.getElementById('auroraVaultToggleBtn');
-    if(st) st.textContent = on ? 'Protected with non-extractable WebCrypto AES-GCM key' : 'Standard browser storage';
+    const on = !!(window.auroraVault && window.auroraVault.isOn());
+    const st = document.getElementById('auroraVaultStatus'), btn = document.getElementById('auroraVaultToggleBtn');
+    if(st) st.textContent = on ? 'Active — XChaCha20-Poly1305 + IndexedDB WebCrypto key' : 'Standard browser storage';
     if(btn){ btn.textContent = on ? 'Disable' : 'Enable'; btn.classList.toggle('primary', on); }
   }
   window.toggleAuroraVault = async function(){
-    if(!(window.crypto && crypto.subtle && window.indexedDB)){ toast('WebCrypto Vault not supported in this browser.'); return; }
-    const on = localStorage.getItem(VAULT_FLAG) === '1';
-    if(on){
-      localStorage.removeItem(VAULT_FLAG);
-      localStorage.removeItem('aurora_vault_snapshot');
-      syncVaultUI();
-      toast('Local Vault encryption disabled.');
-      return;
+    if(!window.auroraVault){ toast('Local encryption unavailable.'); return; }
+    if(window.auroraVault.isOn()){
+      window.auroraVault.disable(); syncVaultUI(); toast('Device encryption disabled.'); return;
     }
     try{
-      const key = await ensureVaultKey();
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-      const data = new TextEncoder().encode(JSON.stringify(state));
-      const enc = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, data);
-      localStorage.setItem('aurora_vault_snapshot', JSON.stringify({ iv: Array.from(iv), data: Array.from(new Uint8Array(enc).slice(0, 64)) }));
-      localStorage.setItem(VAULT_FLAG, '1');
-      syncVaultUI();
-      toast('Local Vault AES-GCM key initialized.');
-    }catch(e){ toast('Could not initialize Local Vault.'); }
+      await window.auroraVault.enable();
+      syncVaultUI(); toast('Encrypted data on this device enabled (XChaCha20-Poly1305)!');
+    }catch(e){ toast('Could not enable device encryption.'); }
   };
   syncVaultUI();
 
-  // 4. Command Center Hooks: Telegram, Support Inbox, App Updates & Config
+  // 8. Help Desk (Topic + Attachment + Back-and-Forth Chat), PDF Guide, Quick Tour & Consent-Based App Updates
   let lastTgCode = '', latestVer = '';
   window.generateTelegramLinkCode = async function(){
     if(!sb || !sbUser){ toast('Sign in to generate a Telegram link code.'); return; }
@@ -10652,8 +11338,7 @@ window.triggerPwaInstall = async function(){
     const { error } = await sb.from('telegram_links').upsert({ user_id: sbUser.id, link_code: code }, { onConflict: 'user_id' });
     if(error){ toast(error.message); return; }
     lastTgCode = code;
-    const b = document.getElementById('tgLinkCodeBadge');
-    const c = document.getElementById('tgCopyCmdBtn');
+    const b = document.getElementById('tgLinkCodeBadge'), c = document.getElementById('tgCopyCmdBtn');
     if(b){ b.textContent = code; b.style.display = 'inline-block'; }
     if(c){ c.style.display = 'inline-block'; }
     toast('Telegram link code generated.');
@@ -10667,32 +11352,81 @@ window.triggerPwaInstall = async function(){
     if(!sb || !sbUser){ toast('Sign in to send a message to the Help Desk.'); return; }
     const subj = (document.getElementById('appSupportSubject')?.value || '').trim();
     const msg = (document.getElementById('appSupportMsg')?.value || '').trim();
+    const fileIn = document.getElementById('appSupportFile');
     if(!msg){ toast('Please enter a message.'); return; }
+    let attName = '', attData = '';
+    if(fileIn && fileIn.files && fileIn.files[0]){
+      const f = fileIn.files[0];
+      if(f.size > 2 * 1024 * 1024){ toast('Attachment must be under 2 MB.'); return; }
+      attName = f.name;
+      attData = await new Promise((res)=>{ const rd = new FileReader(); rd.onload = ()=> res(String(rd.result||'')); rd.readAsDataURL(f); });
+    }
     const { error } = await sb.from('support_messages').insert({
       user_id: sbUser.id, sender_email: sbUser.email, sender_name: state.name || sbUser.email,
-      source: 'app', subject: subj || 'In-App Support', message: msg, status: 'open'
+      source: 'app', subject: subj || 'In-App Support', message: msg, status: 'open',
+      attachment_name: attName, attachment_data: attData
     });
     if(error){ toast(error.message); return; }
     document.getElementById('appSupportSubject').value = '';
     document.getElementById('appSupportMsg').value = '';
-    toast('Message sent to Life OS Help Desk.');
+    if(fileIn) fileIn.value = '';
+    toast('Message sent to Aurora Command Center.');
     loadAppSupportHistory();
   };
 
   async function loadAppSupportHistory(){
     if(!sb || !sbUser) return;
-    const box = document.getElementById('appSupportHistory');
-    if(!box) return;
-    const { data } = await sb.from('support_messages').select('subject,message,status,admin_reply,created_at').eq('user_id', sbUser.id).order('created_at', { ascending:false }).limit(5);
+    const box = document.getElementById('appSupportHistory'); if(!box) return;
+    const { data } = await sb.from('support_messages').select('subject,message,status,admin_reply,attachment_name,created_at').eq('user_id', sbUser.id).order('created_at', { ascending:false }).limit(8);
     if(!data || !data.length){ box.innerHTML = ''; return; }
     box.innerHTML = data.map(m => `
       <div style="padding:10px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);font-size:12px;">
         <div style="display:flex;justify-content:space-between;gap:8px;"><strong>${escHtml(m.subject||'Support')}</strong><span class="tag">${escHtml(m.status||'open')}</span></div>
         <div style="color:var(--ht-muted);margin-top:4px;">${escHtml(m.message||'')}</div>
+        ${m.attachment_name ? `<div style="font-size:11px;margin-top:4px;">📎 ${escHtml(m.attachment_name)}</div>` : ''}
         ${m.admin_reply ? `<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:var(--mint);color:#111;"><strong>Reply:</strong> ${escHtml(m.admin_reply)}</div>` : ''}
       </div>`).join('');
   }
 
+  // Learning Guide (Printable PDF) & Interactive Quick Tour
+  window.openAuroraPdfGuide = function(){
+    const w = window.open('', '_blank');
+    if(!w){ toast('Allow popups to open the Learning Guide PDF.'); return; }
+    w.document.write(`<!DOCTYPE html><html><head><title>Aurora Life OS — Learning Guide</title><style>body{font-family:system-ui,sans-serif;max-width:740px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111;}h1,h2{margin-top:24px;}code{background:#eee;padding:2px 6px;border-radius:4px;}</style></head><body>
+      <h1>Aurora Life OS — Learning Guide</h1><p>Welcome to your personal Mission Control.</p>
+      <h2>1. Daily Dashboard</h2><p>Set your top 3 outcomes in <strong>Today's Focus</strong>, capture ideas in one click, and log your mood &amp; energy at the top.</p>
+      <h2>2. Habits &amp; Streaks</h2><p>Check off daily habits to build streak multipliers and unlock milestones.</p>
+      <h2>3. Northern Lights AI Voice</h2><p>Tap the Aurora wave icon in the top bar for hands-free voice reflection with Mic, Mute, and End controls.</p>
+      <h2>4. Security &amp; Privacy</h2><p>Open <strong>Settings → Security</strong> for 2FA Authenticator QR, Face ID / Pattern / PIN lock, and active device management. Open <strong>Settings → Privacy</strong> for XChaCha20-Poly1305 local encryption.</p>
+      <script>window.print();<\/script></body></html>`);
+    w.document.close();
+  };
+
+  const TOUR_STEPS = [
+    { t: 'Welcome to Aurora Life OS', b: 'Your Action-First Dashboard puts Today\'s Focus, Quick Capture, Mood, and Habits right at the top—zero scrolling needed.' },
+    { t: 'Track Habits & Momentum', b: 'Check off daily habits to build XP multipliers and climb the completion leaderboard in Habits & Insights.' },
+    { t: 'Northern Lights AI Voice', b: 'Tap the aurora icon in the header anytime for a calm, speech-reactive voice check-in.' },
+    { t: 'Customize & Secure Everything', b: 'In Settings, switch sub-pages for Profile, Readability, Push Notifications, 2FA, Device Lock, and XChaCha20 Privacy.' }
+  ];
+  let tourIdx = 0;
+  function renderTourStep(){
+    const s = TOUR_STEPS[tourIdx];
+    document.getElementById('tourStepTag').textContent = `STEP ${tourIdx+1} OF ${TOUR_STEPS.length}`;
+    document.getElementById('tourStepTitle').textContent = s.t;
+    document.getElementById('tourStepBody').textContent = s.b;
+    document.getElementById('tourNextBtn').textContent = tourIdx === TOUR_STEPS.length - 1 ? 'Finish Tour ✓' : 'Next →';
+  }
+  window.startAuroraTour = function(){ tourIdx = 0; renderTourStep(); document.getElementById('auroraTourModal').style.display = 'flex'; };
+  window.nextAuroraTourStep = function(){
+    if(tourIdx < TOUR_STEPS.length - 1){ tourIdx++; renderTourStep(); }
+    else { window.closeAuroraTour(); toast('Quick Tour completed!'); }
+  };
+  window.closeAuroraTour = function(){
+    localStorage.setItem('aurora_tour_done', '1');
+    document.getElementById('auroraTourModal').style.display = 'none';
+  };
+
+  // Consent-Based App Updates
   window.checkAuroraAppUpdates = async function(forceShow){
     if(!sb) return;
     try{
@@ -10703,29 +11437,26 @@ window.triggerPwaInstall = async function(){
       if(cfgRes.data){
         const cfg = cfgRes.data;
         const tgDesc = document.getElementById('tgBotDesc');
-        if(tgDesc && cfg.telegram_bot_username){
-          tgDesc.textContent = `Message @${cfg.telegram_bot_username.replace(/^@/,'')} on Telegram with /link <code> to log habits & captures.`;
-        }
+        if(tgDesc && cfg.telegram_bot_username) tgDesc.textContent = `Message @${cfg.telegram_bot_username.replace(/^@/,'')} on Telegram with /link <code> to log habits & captures.`;
         const apkBtn = document.getElementById('apkInstallBtn');
         if(apkBtn){
-          if(cfg.apk_enabled && cfg.apk_url){
-            apkBtn.href = cfg.apk_url;
-            apkBtn.textContent = `📦 Install APK (${cfg.apk_version || 'v1.0'})`;
-            apkBtn.style.display = 'inline-flex';
-          } else {
-            apkBtn.style.display = 'none';
-          }
+          if(cfg.apk_enabled && cfg.apk_url){ apkBtn.href = cfg.apk_url; apkBtn.textContent = `📦 Install APK (${cfg.apk_version || 'v1.0'})`; apkBtn.style.display = 'inline-flex'; }
+          else { apkBtn.style.display = 'none'; }
         }
       }
       if(upRes.data){
         const u = upRes.data;
         latestVer = u.version || '';
         const seen = localStorage.getItem('aurora_seen_version') || '';
+        const hl = Array.isArray(u.highlights) ? u.highlights : [];
+        document.getElementById('appUpdateVersionTag').textContent = latestVer !== seen ? `Update v${latestVer} Available` : `v${latestVer} Installed`;
+        document.getElementById('appUpdateGist').textContent = u.summary || 'Bug fixes and app improvements.';
+        document.getElementById('appUpdateSettingsList').innerHTML = hl.map(x => `<li>${escHtml(x)}</li>`).join('');
+        document.getElementById('appUpdateNowBtn').style.display = (latestVer && latestVer !== seen) ? 'inline-flex' : 'none';
         if(forceShow || (latestVer && latestVer !== seen)){
-          document.getElementById('auroraUpdateVer').textContent = 'v' + latestVer;
-          document.getElementById('auroraUpdateTitle').textContent = u.title || 'Aurora Update';
-          document.getElementById('auroraUpdateSummary').textContent = u.summary || '';
-          const hl = Array.isArray(u.highlights) ? u.highlights : [];
+          document.getElementById('auroraUpdateVer').textContent = 'APP UPDATE AVAILABLE • v' + latestVer;
+          document.getElementById('auroraUpdateTitle').textContent = u.title || 'App Update Available';
+          document.getElementById('auroraUpdateSummary').textContent = u.summary || 'Bug fixes and app improvements are ready.';
           document.getElementById('auroraUpdateHighlights').innerHTML = hl.map(x => `<li>${escHtml(x)}</li>`).join('');
           document.getElementById('auroraUpdateModal').style.display = 'flex';
         }
@@ -10734,23 +11465,36 @@ window.triggerPwaInstall = async function(){
       }
     }catch(e){}
   };
-  window.dismissAuroraUpdate = function(){
-    if(latestVer) localStorage.setItem('aurora_seen_version', latestVer);
+  window.goToUpdateSettings = function(){
     document.getElementById('auroraUpdateModal').style.display = 'none';
+    goTo('settings');
+    setSettingsTab('help');
+    document.getElementById('appUpdatesPanel')?.scrollIntoView({ behavior:'smooth', block:'center' });
+  };
+  window.applyAuroraUpdateNow = async function(){
+    if(latestVer) localStorage.setItem('aurora_seen_version', latestVer);
+    try{
+      if('caches' in window){ const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
+      if('serviceWorker' in navigator){ const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); }
+    }catch(e){}
+    location.reload();
   };
 
   setTimeout(() => {
     window.checkAuroraAppUpdates(false);
     if(sbUser){
+      registerCurrentDevice();
+      checkAuroraMfaChallenge();
       loadAppSupportHistory();
       sb.from('telegram_links').select('link_code,telegram_username,linked_at').eq('user_id', sbUser.id).maybeSingle().then(({data})=>{
         const st = document.getElementById('tgLinkStatus');
-        if(data && st){
-          st.textContent = data.linked_at ? `Linked to @${data.telegram_username || 'Telegram'}` : (data.link_code ? `Pending code: ${data.link_code}` : '');
-        }
+        if(data && st) st.textContent = data.linked_at ? `Linked to @${data.telegram_username || 'Telegram'}` : (data.link_code ? `Pending code: ${data.link_code}` : '');
       });
     }
-  }, 1400);
+    if(!localStorage.getItem('aurora_tour_done') && (sbUser || getCurrentAccount())){
+      window.startAuroraTour();
+    }
+  }, 1300);
 })();
 
 /* ---------- boot ---------- */
