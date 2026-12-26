@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aurora-mission-control-v1';
+const CACHE_NAME = 'aurora-mission-control-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
@@ -27,5 +27,37 @@ self.addEventListener('fetch', (e) => {
         return res;
       })
       .catch(() => caches.match(e.request))
+  );
+});
+
+self.addEventListener('push', (e) => {
+  let payload = { title: 'Aurora Life OS', body: 'You have a new update in Aurora.', url: './' };
+  try {
+    if (e.data) {
+      const parsed = e.data.json();
+      payload = { ...payload, ...parsed };
+    }
+  } catch (_) {
+    try { if (e.data) payload.body = e.data.text(); } catch (__) {}
+  }
+  e.waitUntil(
+    self.registration.showNotification(payload.title || 'Aurora Life OS', {
+      body: payload.body || '',
+      tag: payload.tag || 'aurora-push',
+      data: { url: payload.url || './' }
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const targetUrl = (e.notification.data && e.notification.data.url) || './';
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const c of clients) {
+        if ('focus' in c) return c.focus();
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
+    })
   );
 });
