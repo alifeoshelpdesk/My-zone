@@ -69,7 +69,7 @@ window.auroraEsc = function(s){
   const footEl = document.getElementById('siteFooterSlot');
   if (footEl) {
     footEl.innerHTML = `<footer>
-      <span>© 2026 Aurora Life OS • Personal Mission Control</span>
+      <span>© 2026 MC Enterprise • Aurora Life OS</span>
       <div class="footer-links">
         ${navItems.map(n => `<a href="${n.href}">${n.label}</a>`).join('')}
         <a href="https://aurora-life-os-peach.vercel.app/">Open App</a>
