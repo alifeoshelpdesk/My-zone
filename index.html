@@ -4699,7 +4699,16 @@ const SUPABASE_URL = 'https://wwvukedeearqoulcilec.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0RzA3eApMTNx4OPbZBe5iw_W9Yg0Y2K';
 const sb = (window.supabase && typeof window.supabase.createClient === 'function')
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        storage: {
+          getItem: async (k) => { if(window.auroraVault) await window.auroraVault.ready(); return localStorage.getItem(k); },
+          setItem: async (k, v) => { if(window.auroraVault) await window.auroraVault.ready(); localStorage.setItem(k, v); },
+          removeItem: async (k) => { if(window.auroraVault) await window.auroraVault.ready(); localStorage.removeItem(k); }
+        }
+      }
     })
   : null;
 let sbUser = null;
@@ -11681,6 +11690,7 @@ _startGreetingClock();
     }, 240);
   }
   startSplash();
+  if(window.auroraVault){ try{ await window.auroraVault.ready(); }catch(e){} }
 
   if(sb){
     sb.auth.onAuthStateChange((event, session)=>{
@@ -11691,10 +11701,15 @@ _startGreetingClock();
       }
     });
     try{
-      const { data } = await sb.auth.getSession();
+      let { data } = await sb.auth.getSession();
+      if(!(data && data.session && data.session.user)){
+        const ref = await sb.auth.refreshSession().catch(()=>null);
+        if(ref && ref.data) data = ref.data;
+      }
       if(data && data.session && data.session.user){
         await enterSupabaseUser(data.session.user);
         finishSplash(false);
+        if(typeof window.lockAuroraApp === 'function') window.lockAuroraApp();
         return;
       }
     }catch(e){}
@@ -11717,6 +11732,7 @@ _startGreetingClock();
     };
     ['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev, fireOnce, { once:true }));
     finishSplash(false);
+    if(typeof window.lockAuroraApp === 'function') window.lockAuroraApp();
   } else {
     finishSplash(true);
   }
