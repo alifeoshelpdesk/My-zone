@@ -882,15 +882,17 @@
     body[data-pc-dock="pill"] .nav-center-widgets{display:flex;}
     .hdr-widget{
       display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 5px;border-radius:14px;
-      border:1.5px solid rgba(17,17,22,0.16);background:#12131c;color:#f8fafc;
+      border:2px solid #111116;background:#ffffff;color:#111116;
       font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;
-      box-shadow:0 4px 12px rgba(17,17,22,0.14);
-      transition:transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease;
+      box-shadow:3px 3px 0 #111116;
+      transition:transform .16s cubic-bezier(.22,1,.36,1), box-shadow .16s ease;
     }
     .hdr-widget svg{border-radius:9px;display:block;flex-shrink:0;}
-    .hdr-widget:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 20px rgba(17,17,22,0.22);}
-    body.theme-dark .hdr-widget{background:#ffffff;color:#111116;border-color:rgba(255,255,255,0.85);box-shadow:0 4px 14px rgba(0,0,0,0.35);}
-    body.theme-dark .hdr-widget:hover{box-shadow:0 8px 20px rgba(255,255,255,0.22);}
+    .hdr-widget:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111116;}
+    body.theme-minimal .hdr-widget{border:1px solid rgba(17,17,22,0.14);box-shadow:0 2px 6px rgba(17,17,22,0.06);}
+    body.theme-minimal .hdr-widget:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(17,17,22,0.10);}
+    body.theme-dark .hdr-widget{background:#ffffff;color:#111116;border:2px solid #cbd5e1;box-shadow:3px 3px 0 rgba(255,255,255,0.75);}
+    body.theme-dark .hdr-widget:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(255,255,255,0.9);}
     .hdr-widget-popover{
       display:none;position:fixed;z-index:450;width:270px;max-width:calc(100vw - 24px);
       background:var(--card-bg,#fff);color:var(--ink,#111);border:2.5px solid #111116;
@@ -2681,6 +2683,9 @@
   .settings-label{font-size:11.5px;font-weight:600;text-transform:uppercase;color:var(--ht-muted);margin-bottom:8px;}
   .settings-field input[type=text]{width:100%;border:2.5px solid var(--ink);border-radius:12px;padding:11px 14px;font-size:14px;outline:none;background:var(--bg);color:var(--ink);}
   .theme-row{display:flex;gap:8px;flex-wrap:wrap;}
+  body.theme-dark .avatar-theme-row button,
+  body.theme-dark .theme-row button:not(.sel){color:#f8fafc;border-color:rgba(255,255,255,0.32);}
+  body.theme-dark .avatar-theme-row button.sel{background:#ffffff;color:#111116;}
   .danger-zone{border:2.5px dashed var(--coral);border-radius:16px;padding:16px;margin-top:6px;}
 
   /* ---------- Momentum, Streak Multiplier & Milestones (Main Dashboard) ---------- */
@@ -12284,11 +12289,21 @@ window.triggerPwaInstall = async function(){
     document.getElementById('appUpdatesPanel')?.scrollIntoView({ behavior:'smooth', block:'center' });
   };
   window.applyAuroraUpdateNow = async function(){
+    const btn = document.getElementById('appUpdateNowBtn');
+    if(btn){
+      btn.disabled = true;
+      btn.innerHTML = '<span style="display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;margin-right:6px;"></span>Updating...';
+    }
     if(latestVer) localStorage.setItem('aurora_seen_version', latestVer);
     try{
-      if('caches' in window){ const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
-      if('serviceWorker' in navigator){ const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); }
-      await fetch('./index.html', { cache: 'no-store' }).catch(()=>{});
+      await Promise.race([
+        Promise.all([
+          ('caches' in window) ? caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))) : Promise.resolve(),
+          ('serviceWorker' in navigator) ? navigator.serviceWorker.getRegistrations().then(regs => Promise.all(regs.map(r => r.update()))) : Promise.resolve(),
+          fetch('./index.html', { cache: 'no-store' }).catch(()=>{})
+        ]),
+        new Promise(res => setTimeout(res, 1500))
+      ]);
     }catch(e){}
     location.reload();
   };
