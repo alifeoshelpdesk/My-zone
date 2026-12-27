@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aurora-mission-control-v3';
+const CACHE_NAME = 'aurora-mission-control-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
@@ -21,6 +21,21 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  const isShell = url.origin === self.location.origin && (e.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('/index.html'));
+  if (isShell) {
+    // Consent-locked: serve cached app shell until user clicks Update Now & Refresh
+    e.respondWith(
+      caches.match(e.request).then((cached) => cached || fetch(e.request).then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(e.request, clone)).catch(() => {});
+        }
+        return res;
+      }))
+    );
+    return;
+  }
   e.respondWith(
     fetch(e.request)
       .then((res) => {
