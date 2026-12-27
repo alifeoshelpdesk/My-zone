@@ -961,32 +961,34 @@
     body[data-mobile-dock="bar"] .mnav-liquid-blob{
       display:block;position:absolute;top:5px;bottom:5px;left:0;z-index:0;pointer-events:none;
       border-radius:999px;
-      background:linear-gradient(180deg,#1f1f28 0%,#0b0b10 100%);
-      box-shadow:0 6px 18px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.16);
-      transition:transform .38s cubic-bezier(.34,1.56,.64,1),width .32s cubic-bezier(.34,1.56,.64,1);
+      background:#0d0d12;
+      box-shadow:0 4px 12px rgba(0,0,0,0.22),inset 0 1px 0 rgba(255,255,255,0.24);
+      transition:transform .34s cubic-bezier(.34,1.56,.64,1),width .28s cubic-bezier(.34,1.56,.64,1);
       will-change:transform,width;
     }
-    body[data-mobile-dock="bar"] .mnav-liquid-blob{border-radius:18px;bottom:max(8px,env(safe-area-inset-bottom));}
+    body[data-mobile-dock="bar"] .mnav-liquid-blob{border-radius:16px;bottom:max(8px,env(safe-area-inset-bottom));}
     body.theme-dark[data-mobile-dock="pill"] .mnav-liquid-blob,
     body.theme-dark[data-mobile-dock="bar"] .mnav-liquid-blob{
-      background:linear-gradient(180deg,#ffffff 0%,#e5e7eb 100%);
-      box-shadow:0 6px 18px rgba(0,0,0,0.42);
+      background:#ffffff;
+      box-shadow:0 4px 14px rgba(0,0,0,0.38);
     }
 
     body[data-mobile-dock="pill"] .mobile-nav a.mnav-extra,
     body[data-mobile-dock="bar"] .mobile-nav a.mnav-extra{display:none;}
     body[data-mobile-dock="pill"] .mobile-nav a,
     body[data-mobile-dock="bar"] .mobile-nav a{
-      position:relative;z-index:1;flex:1 1 0;min-width:0;align-items:center;justify-content:center;flex-direction:column;gap:3px;
-      padding:9px 6px;font-size:10.5px;line-height:1.15;border:none;background:transparent;
-      border-radius:18px;text-align:center;box-sizing:border-box;transition:color .22s ease;
+      position:relative;z-index:2;flex:1 1 0;min-width:0;align-items:center;justify-content:center;
+      padding:11px 6px;border:none;background:transparent;
+      border-radius:999px;text-align:center;box-sizing:border-box;transition:color .18s ease;
     }
+    body[data-mobile-dock="pill"] .mobile-nav a svg,
+    body[data-mobile-dock="bar"] .mobile-nav a svg{width:20px;height:20px;}
     body[data-mobile-dock="pill"] .mobile-nav a span,
-    body[data-mobile-dock="bar"] .mobile-nav a span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    body[data-mobile-dock="bar"] .mobile-nav a span{display:none !important;}
     body[data-mobile-dock="pill"] .mobile-nav a.active,
-    body[data-mobile-dock="bar"] .mobile-nav a.active{background:transparent;color:#ffffff;font-weight:700;box-shadow:none;}
+    body[data-mobile-dock="bar"] .mobile-nav a.active{background:transparent;color:#ffffff;box-shadow:none;}
     body.theme-dark[data-mobile-dock="pill"] .mobile-nav a.active,
-    body.theme-dark[data-mobile-dock="bar"] .mobile-nav a.active{background:transparent;color:#08080A;font-weight:700;box-shadow:none;}
+    body.theme-dark[data-mobile-dock="bar"] .mobile-nav a.active{background:transparent;color:#08080A;box-shadow:none;}
     .mnav-more-btn{display:none !important;}
     body[data-mobile-dock="pill"] .mnav-more-btn,
     body[data-mobile-dock="bar"] .mnav-more-btn{display:inline-flex !important;}
@@ -5299,11 +5301,12 @@ function buildNav(){
     const ma = document.createElement('a');
     ma.href = '#' + n.id;
     ma.id = 'mnavlink-' + n.id;
-    if(!PRIMARY_NAV_IDS.includes(n.id)) ma.className = 'mnav-extra';
+    const isMobileExtra = !['dashboard','capture','library','focus'].includes(n.id);
+    if(isMobileExtra) ma.className = 'mnav-extra';
     ma.innerHTML = `${ic}<span>${esc(n.label)}</span>`;
     ma.onclick = (e)=>{ e.preventDefault(); document.getElementById('mobileMoreSheet')?.classList.remove('show'); goTo(n.id); };
     mobileNav.appendChild(ma);
-    if(mobileMore && !PRIMARY_NAV_IDS.includes(n.id)){
+    if(mobileMore && isMobileExtra){
       const sa = document.createElement('a');
       sa.href = '#' + n.id;
       sa.id = 'msheetlink-' + n.id;
@@ -5370,7 +5373,9 @@ function initMobileLiquidDrag(){
     const relX = Math.max(4, Math.min(navRect.width - w - 4, e.clientX - navRect.left - w / 2));
     blob.style.transition = 'none';
     blob.style.width = w + 'px';
-    blob.style.transform = `translateX(${relX}px) scaleX(1.16) scaleY(0.88)`;
+    blob.style.transform = `translate3d(${relX}px,0,0) scaleX(1.14) scaleY(0.88)`;
+    const hoverTab = tabAtX(e.clientX);
+    if(hoverTab) tabs.forEach(t => t.classList.toggle('active', t === hoverTab));
   });
   window.addEventListener('pointerup', (e)=>{
     if(!dragging) return;
@@ -5407,9 +5412,10 @@ function goTo(pageId){
   const moreBtn = document.getElementById('navMoreBtn');
   if(nl) nl.classList.add('active');
   if(nm) nm.classList.add('active');
-  if(ml) ml.classList.add('active');
+  const mTarget = (ml && !ml.classList.contains('mnav-extra')) ? ml : document.getElementById('mnavMoreBtn');
+  if(mTarget) mTarget.classList.add('active');
   if(dl) dl.classList.add('active');
-  if(typeof positionMobileLiquidBlob === 'function') positionMobileLiquidBlob(ml || document.getElementById('mnavMoreBtn'), true);
+  if(typeof positionMobileLiquidBlob === 'function') positionMobileLiquidBlob(mTarget, true);
   if(moreBtn) moreBtn.classList.toggle('active', !PRIMARY_NAV_IDS.includes(pageId));
   syncQuickThemeBtns();
   window.scrollTo({top:0, behavior:'auto'});
