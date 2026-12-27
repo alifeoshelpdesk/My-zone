@@ -809,9 +809,12 @@
   @media (min-width:861px){
     body[data-pc-dock="rail"] .nav-links,
     body[data-pc-dock="rail"] .nav-more-wrap,
+    body[data-pc-dock="rail-right"] .nav-links,
+    body[data-pc-dock="rail-right"] .nav-more-wrap,
     body[data-pc-dock="pill"] .nav-links,
     body[data-pc-dock="pill"] .nav-more-wrap{display:none !important;}
-    body[data-pc-dock="rail"] .aurora-pc-dock{
+    body[data-pc-dock="rail"] .aurora-pc-dock,
+    body[data-pc-dock="rail-right"] .aurora-pc-dock{
       display:flex;flex-direction:column;gap:4px;
       position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:430;
       width:54px;padding:8px;border-radius:18px;
@@ -820,27 +823,63 @@
       transition:width .24s cubic-bezier(.22,1,.36,1), box-shadow .24s ease;
       overflow:hidden;max-height:calc(100vh - 110px);
     }
-    body.theme-dark[data-pc-dock="rail"] .aurora-pc-dock{
+    body[data-pc-dock="rail-right"] .aurora-pc-dock{left:auto;right:14px;}
+    body.theme-dark[data-pc-dock="rail"] .aurora-pc-dock,
+    body.theme-dark[data-pc-dock="rail-right"] .aurora-pc-dock{
       background:rgba(20,20,26,0.88);border-color:rgba(255,255,255,0.18);box-shadow:0 16px 40px rgba(0,0,0,0.45);
     }
     body[data-pc-dock="rail"] .aurora-pc-dock:hover,
-    body[data-pc-dock="rail"] .aurora-pc-dock:focus-within{
+    body[data-pc-dock="rail"] .aurora-pc-dock:focus-within,
+    body[data-pc-dock="rail-right"] .aurora-pc-dock:hover,
+    body[data-pc-dock="rail-right"] .aurora-pc-dock:focus-within{
       width:214px;box-shadow:0 20px 48px rgba(17,17,22,0.18);overflow-y:auto;
     }
-    body[data-pc-dock="rail"] .aurora-pc-dock a{
+    body[data-pc-dock="rail"] .aurora-pc-dock a,
+    body[data-pc-dock="rail-right"] .aurora-pc-dock a{
       display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;
       text-decoration:none;color:var(--ht-muted);font-weight:600;font-size:13px;white-space:nowrap;
       transition:background .16s ease,color .16s ease;
     }
-    body[data-pc-dock="rail"] .aurora-pc-dock a svg{width:18px;height:18px;flex-shrink:0;}
-    body[data-pc-dock="rail"] .aurora-pc-dock a span{opacity:0;transition:opacity .18s ease;}
+    body[data-pc-dock="rail"] .aurora-pc-dock a svg,
+    body[data-pc-dock="rail-right"] .aurora-pc-dock a svg{width:18px;height:18px;flex-shrink:0;}
+    body[data-pc-dock="rail"] .aurora-pc-dock a span,
+    body[data-pc-dock="rail-right"] .aurora-pc-dock a span{opacity:0;transition:opacity .18s ease;}
     body[data-pc-dock="rail"] .aurora-pc-dock:hover a span,
-    body[data-pc-dock="rail"] .aurora-pc-dock:focus-within a span{opacity:1;}
-    body[data-pc-dock="rail"] .aurora-pc-dock a:hover{background:rgba(17,17,22,0.06);color:var(--ink);}
-    body.theme-dark[data-pc-dock="rail"] .aurora-pc-dock a:hover{background:rgba(255,255,255,0.09);color:#fff;}
-    body[data-pc-dock="rail"] .aurora-pc-dock a.active{background:var(--ink);color:var(--bg);}
-    body.theme-dark[data-pc-dock="rail"] .aurora-pc-dock a.active{background:#fff;color:#08080A;}
+    body[data-pc-dock="rail"] .aurora-pc-dock:focus-within a span,
+    body[data-pc-dock="rail-right"] .aurora-pc-dock:hover a span,
+    body[data-pc-dock="rail-right"] .aurora-pc-dock:focus-within a span{opacity:1;}
+    body[data-pc-dock="rail"] .aurora-pc-dock a:hover,
+    body[data-pc-dock="rail-right"] .aurora-pc-dock a:hover{background:rgba(17,17,22,0.06);color:var(--ink);}
+    body.theme-dark[data-pc-dock="rail"] .aurora-pc-dock a:hover,
+    body.theme-dark[data-pc-dock="rail-right"] .aurora-pc-dock a:hover{background:rgba(255,255,255,0.09);color:#fff;}
+    body[data-pc-dock="rail"] .aurora-pc-dock a.active,
+    body[data-pc-dock="rail-right"] .aurora-pc-dock a.active{background:var(--ink);color:var(--bg);}
+    body.theme-dark[data-pc-dock="rail"] .aurora-pc-dock a.active,
+    body.theme-dark[data-pc-dock="rail-right"] .aurora-pc-dock a.active{background:#fff;color:#08080A;}
     body[data-pc-dock="rail"] .wrap{padding-left:88px;}
+    body[data-pc-dock="rail-right"] .wrap{padding-right:88px;}
+
+    .nav-center-widgets{display:none;align-items:center;gap:8px;flex-wrap:nowrap;overflow:hidden;}
+    body[data-pc-dock="rail"] .nav-center-widgets,
+    body[data-pc-dock="rail-right"] .nav-center-widgets,
+    body[data-pc-dock="pill"] .nav-center-widgets{display:flex;}
+    .hdr-widget{
+      display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;
+      border:1px solid rgba(17,17,22,0.12);background:rgba(255,255,255,0.72);color:var(--ink);
+      font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+      transition:transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease, background .18s ease;
+    }
+    body.theme-dark .hdr-widget{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18);color:#fff;}
+    .hdr-widget:hover{transform:translateY(-1.5px) scale(1.02);box-shadow:0 6px 16px rgba(17,17,22,0.10);}
+    .hdr-w-dot{width:8px;height:8px;border-radius:50%;background:var(--mint,#5BE7A9);animation:hdrPulse 1.8s ease-in-out infinite;}
+    .hdr-w-flame{display:inline-block;animation:hdrFloat 2.2s ease-in-out infinite;}
+    .hdr-w-orb{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#59C3FF,#9F7AEA);animation:hdrSpinGlow 3.2s linear infinite;}
+    @keyframes hdrPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.35);opacity:.6;}}
+    @keyframes hdrFloat{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-2px) rotate(4deg);}}
+    @keyframes hdrSpinGlow{0%{transform:rotate(0deg) scale(1);}50%{transform:rotate(180deg) scale(1.15);}100%{transform:rotate(360deg) scale(1);}}
+  }
+  @media (max-width:860px){
+    .nav-center-widgets{display:none !important;}
 
     body[data-pc-dock="pill"] .aurora-pc-dock{
       display:flex;align-items:center;gap:4px;
@@ -3057,6 +3096,7 @@
         <div class="nav-more-menu" id="navMoreMenu" role="menu"></div>
       </div>
     </div>
+    <div class="nav-center-widgets" id="navCenterWidgets" aria-label="Header Widgets"></div>
   </div>
   <div class="nav-right">
     <button class="icon-btn music-icon-btn" id="musicIconBtn" onclick="openMusicModal()" title="Focus Music Player" aria-label="Focus Music Player">
@@ -3937,8 +3977,19 @@
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn sm" id="pcDockTopBtn" onclick="setAuroraPcDock('top')">Top Dock</button>
                 <button type="button" class="btn sm" id="pcDockRailBtn" onclick="setAuroraPcDock('rail')">Icon Rail (Left)</button>
+                <button type="button" class="btn sm" id="pcDockRailRightBtn" onclick="setAuroraPcDock('rail-right')">Icon Rail (Right)</button>
                 <button type="button" class="btn sm" id="pcDockPillBtn" onclick="setAuroraPcDock('pill')">Floating Pill Dock</button>
               </div>
+            </div>
+            <div class="settings-field" id="headerWidgetsConfigWrap" style="display:none;margin-top:12px;padding:12px;border:2px dashed rgba(17,17,22,0.18);border-radius:14px;">
+              <div class="settings-label" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span>Top Header Animated Widgets</span>
+                <span id="headerWidgetsCountTag" style="font-size:11px;font-weight:700;color:var(--ht-muted);">4 / 4 • 0 slots left</span>
+              </div>
+              <div style="height:6px;border-radius:999px;background:rgba(128,128,140,0.2);overflow:hidden;margin-bottom:10px;">
+                <div id="headerWidgetsSpaceFill" style="height:100%;width:100%;background:linear-gradient(90deg,#5BE7A9,#59C3FF,#9F7AEA);transition:width .25s ease;"></div>
+              </div>
+              <div id="headerWidgetsPicker" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
             </div>
             <div class="settings-field">
               <div class="settings-label">Mobile Dock</div>
@@ -9658,6 +9709,10 @@ async function enterSupabaseUser(user, isNew){
     await syncWorkspaceToCloud(false);
   }
   document.getElementById('authScreen').style.display = 'none';
+  if(meta.pc_dock || state.pcDock) localStorage.setItem('aurora_dock_pc', state.pcDock || meta.pc_dock);
+  if(meta.mobile_dock || state.mobileDock) localStorage.setItem('aurora_dock_mobile', state.mobileDock || meta.mobile_dock);
+  if(meta.header_widgets || state.headerWidgets) localStorage.setItem('aurora_header_widgets', JSON.stringify(state.headerWidgets || meta.header_widgets));
+  if(typeof window.syncDockUI === 'function') window.syncDockUI();
   applyTheme(state.theme);
   renderAvatar();
   document.getElementById('avatarName').textContent = state.name || '';
@@ -11234,19 +11289,105 @@ window.triggerPwaInstall = async function(){
   window.setAuroraTimeFormat = (v)=>{ localStorage.setItem('aurora_time_fmt', v); syncFormatUI(); toast(`Time format: ${v}-hour`); };
   window.setAuroraDateFormat = (v)=>{ localStorage.setItem('aurora_date_fmt', v); syncFormatUI(); toast(`Date format updated`); };
   window.setAuroraWeekStart = (v)=>{ localStorage.setItem('aurora_week_start', v); syncFormatUI(); toast(`Week starts on ${v==='sun'?'Sunday':'Monday'}`); };
+  const HEADER_WIDGET_CATALOG = [
+    { id:'clock', label:'Live Clock' },
+    { id:'streak', label:'Streak Flame' },
+    { id:'habits', label:"Today's Habits" },
+    { id:'focus', label:'Focus Pulse' },
+    { id:'capture', label:'Quick Capture' },
+    { id:'mood', label:'Mood Vibe' }
+  ];
+  function getHeaderWidgets(){
+    try{
+      const raw = JSON.parse(localStorage.getItem('aurora_header_widgets') || 'null');
+      if(Array.isArray(raw)) return raw.slice(0, 4);
+    }catch(e){}
+    return ['clock', 'streak', 'habits', 'focus'];
+  }
+  function renderNavCenterWidgets(){
+    const box = document.getElementById('navCenterWidgets');
+    if(!box) return;
+    const active = getHeaderWidgets();
+    const tFmt = localStorage.getItem('aurora_time_fmt') || '12';
+    const nowStr = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', hour12: tFmt !== '24' });
+    const habits = (state && Array.isArray(state.habits)) ? state.habits : [];
+    const todayKey = new Date().toISOString().slice(0,10);
+    const doneToday = habits.filter(h => h && h.completions && h.completions[todayKey]).length;
+    const streak = (typeof calcStreak === 'function') ? calcStreak() : 0;
+    const htmlMap = {
+      clock: `<button type="button" class="hdr-widget" onclick="goTo('calendar')" title="Live Clock"><span class="hdr-w-dot"></span><span>${nowStr}</span></button>`,
+      streak: `<button type="button" class="hdr-widget" onclick="goTo('habits')" title="Current Streak"><span class="hdr-w-flame">🔥</span><span>${streak}d Streak</span></button>`,
+      habits: `<button type="button" class="hdr-widget" onclick="goTo('habits')" title="Today's Habits"><span>✓ ${doneToday}/${habits.length} Habits</span></button>`,
+      focus: `<button type="button" class="hdr-widget" onclick="goTo('focus')" title="Open Focus"><span class="hdr-w-orb"></span><span>Focus Mode</span></button>`,
+      capture: `<button type="button" class="hdr-widget" onclick="goTo('capture')" title="Quick Capture"><span>✦ + Capture</span></button>`,
+      mood: `<button type="button" class="hdr-widget" onclick="goTo('mood')" title="Mood Check-In"><span>🌈 Mood</span></button>`
+    };
+    box.innerHTML = active.map(id => htmlMap[id] || '').join('');
+  }
+  function renderHeaderWidgetPicker(){
+    const picker = document.getElementById('headerWidgetsPicker');
+    const tag = document.getElementById('headerWidgetsCountTag');
+    const fill = document.getElementById('headerWidgetsSpaceFill');
+    const wrap = document.getElementById('headerWidgetsConfigWrap');
+    if(!picker) return;
+    const active = getHeaderWidgets();
+    const pc = localStorage.getItem('aurora_dock_pc') || 'top';
+    const show = pc === 'rail' || pc === 'rail-right' || pc === 'pill';
+    if(wrap) wrap.style.display = show ? 'block' : 'none';
+    const left = Math.max(0, 4 - active.length);
+    if(tag) tag.textContent = `${active.length} / 4 used • ${left} slot${left===1?'':'s'} left`;
+    if(fill) fill.style.width = `${(active.length / 4) * 100}%`;
+    picker.innerHTML = HEADER_WIDGET_CATALOG.map(w => {
+      const on = active.includes(w.id);
+      return `<button type="button" class="btn sm ${on ? 'primary' : ''}" onclick="toggleAuroraHeaderWidget('${w.id}')">${on ? '✓ ' : '+ '}${w.label}</button>`;
+    }).join('');
+  }
+  async function syncDockToCloud(){
+    const pc = localStorage.getItem('aurora_dock_pc') || 'top';
+    const mob = localStorage.getItem('aurora_dock_mobile') || 'top';
+    const hw = getHeaderWidgets();
+    if(typeof state === 'object' && state){
+      state.pcDock = pc;
+      state.mobileDock = mob;
+      state.headerWidgets = hw;
+      if(typeof saveState === 'function') saveState();
+    }
+    if(sb && sbUser){
+      try{ await sb.auth.updateUser({ data: { pc_dock: pc, mobile_dock: mob, header_widgets: hw } }); }catch(e){}
+    }
+  }
+  window.toggleAuroraHeaderWidget = function(id){
+    const cur = getHeaderWidgets();
+    const idx = cur.indexOf(id);
+    if(idx >= 0){
+      cur.splice(idx, 1);
+    } else {
+      if(cur.length >= 4){ toast('Max 4 widgets fit in the header banner'); return; }
+      cur.push(id);
+    }
+    localStorage.setItem('aurora_header_widgets', JSON.stringify(cur));
+    renderHeaderWidgetPicker();
+    renderNavCenterWidgets();
+    syncDockToCloud();
+    toast('Header widgets updated ✓');
+  };
   function syncDockUI(){
     const pc = localStorage.getItem('aurora_dock_pc') || 'top';
     const mob = localStorage.getItem('aurora_dock_mobile') || 'top';
     document.body.dataset.pcDock = pc;
     document.body.dataset.mobileDock = mob;
-    const pcMap = { top:'pcDockTopBtn', rail:'pcDockRailBtn', pill:'pcDockPillBtn' };
+    const pcMap = { top:'pcDockTopBtn', rail:'pcDockRailBtn', 'rail-right':'pcDockRailRightBtn', pill:'pcDockPillBtn' };
     const mobMap = { top:'mobDockTopBtn', pill:'mobDockPillBtn', bar:'mobDockBarBtn' };
     Object.entries(pcMap).forEach(([k,id])=> document.getElementById(id)?.classList.toggle('primary', pc === k));
     Object.entries(mobMap).forEach(([k,id])=> document.getElementById(id)?.classList.toggle('primary', mob === k));
+    renderHeaderWidgetPicker();
+    renderNavCenterWidgets();
   }
-  window.setAuroraPcDock = (v)=>{ localStorage.setItem('aurora_dock_pc', v); syncDockUI(); toast(`Desktop dock: ${v === 'rail' ? 'Icon Rail' : v === 'pill' ? 'Floating Pill' : 'Top Dock'} ✓`); };
-  window.setAuroraMobileDock = (v)=>{ localStorage.setItem('aurora_dock_mobile', v); syncDockUI(); toast(`Mobile dock: ${v === 'bar' ? 'Bottom Bar' : v === 'pill' ? 'Floating Pill' : 'Top Dock'} ✓`); };
+  window.syncDockUI = syncDockUI;
+  window.setAuroraPcDock = (v)=>{ localStorage.setItem('aurora_dock_pc', v); syncDockUI(); syncDockToCloud(); toast(`Desktop dock: ${v === 'rail' ? 'Icon Rail Left' : v === 'rail-right' ? 'Icon Rail Right' : v === 'pill' ? 'Floating Pill' : 'Top Dock'} ✓`); };
+  window.setAuroraMobileDock = (v)=>{ localStorage.setItem('aurora_dock_mobile', v); syncDockUI(); syncDockToCloud(); toast(`Mobile dock: ${v === 'bar' ? 'Bottom Bar' : v === 'pill' ? 'Floating Pill' : 'Top Dock'} ✓`); };
   syncDockUI();
+  setInterval(renderNavCenterWidgets, 15000);
   window.auroraFormatDate = function(d){
     const dt = d instanceof Date ? d : new Date(d);
     const mm = String(dt.getMonth()+1).padStart(2,'0'), dd = String(dt.getDate()).padStart(2,'0'), yy = dt.getFullYear();
