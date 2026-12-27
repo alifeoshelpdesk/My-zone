@@ -1,8 +1,12 @@
-const CACHE_NAME = 'aurora-mission-control-v2';
+const CACHE_NAME = 'aurora-mission-control-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((c) =>
+      Promise.all(ASSETS.map((u) => fetch(u, { cache: 'no-store' }).then((r) => r.ok ? c.put(u, r) : null).catch(() => null)))
+    ).catch(() => {})
+  );
   self.skipWaiting();
 });
 
