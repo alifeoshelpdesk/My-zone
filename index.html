@@ -4186,13 +4186,13 @@
 </div>
 
 <div id="mfaVerifyModal" style="display:none;position:fixed;inset:0;z-index:2147483635;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:20px;">
-  <div style="width:100%;max-width:380px;background:var(--card-bg);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:8px 8px 0 rgba(var(--shadow-c),1);text-align:center;">
-    <span class="tag" style="background:var(--mint);color:#111;margin-bottom:8px;">2FA REQUIRED</span>
-    <h3 style="margin:0 0 6px;font-family:'Space Grotesk',sans-serif;">Verify This New Device</h3>
-    <p style="margin:0 0 14px;font-size:13px;color:var(--ht-muted);">Enter the 6-digit code from your Authenticator app.</p>
-    <input type="text" id="mfaSignInCode" inputmode="numeric" maxlength="6" placeholder="000000" style="width:100%;padding:11px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);font-size:18px;text-align:center;letter-spacing:6px;margin-bottom:10px;" onkeydown="if(event.key==='Enter')submitMfaSignInCode()" />
-    <div id="mfaSignInErr" style="color:var(--coral);font-size:12px;min-height:18px;margin-bottom:8px;"></div>
-    <button type="button" class="btn primary block" onclick="submitMfaSignInCode()">Verify &amp; Enter Aurora</button>
+  <div style="width:100%;max-width:390px;background:var(--card-bg);color:var(--ink);border:3px solid var(--ink);border-radius:24px;padding:28px 24px;box-shadow:8px 8px 0 rgba(var(--shadow-c),1);text-align:center;">
+    <span class="tag" style="display:inline-block;background:var(--mint);color:#111;margin-bottom:14px;">2FA REQUIRED</span>
+    <h3 style="margin:0 0 10px;font-family:'Space Grotesk',sans-serif;font-size:21px;">Verify This New Device</h3>
+    <p style="margin:0 0 18px;font-size:13.5px;color:var(--ht-muted);line-height:1.5;">Enter the 6-digit code from your Authenticator app.</p>
+    <input type="text" id="mfaSignInCode" inputmode="numeric" maxlength="6" placeholder="000000" style="width:100%;padding:13px 14px;border:2.5px solid var(--ink);border-radius:14px;background:var(--bg);color:var(--ink);font-size:20px;text-align:center;letter-spacing:8px;margin-bottom:10px;" onkeydown="if(event.key==='Enter')submitMfaSignInCode()" />
+    <div id="mfaSignInErr" style="color:var(--coral);font-size:12.5px;min-height:18px;margin-bottom:10px;"></div>
+    <button type="button" class="btn primary block" style="padding:13px 16px;" onclick="submitMfaSignInCode()">Verify &amp; Enter Aurora</button>
   </div>
 </div>
 
@@ -11371,9 +11371,13 @@ window.triggerPwaInstall = async function(){
       if(ass){ document.getElementById('auroraPinOverlay').style.display = 'none'; resetIdleTimer(); }
     }catch(e){ document.getElementById('auroraPinErr').textContent = 'Biometric check failed. Use PIN or Pattern.'; }
   };
+  function isMobileDevice(){
+    return /iPhone|iPad|iPod|Android|Mobile|Tablet/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1024);
+  }
   function syncPinUI(){
+    const isMob = isMobileDevice();
     const hasPin = !!localStorage.getItem(PIN_KEY), hasPat = !!localStorage.getItem(PAT_KEY), hasBio = !!localStorage.getItem(BIO_KEY);
-    const anyLock = hasPin || hasPat || hasBio;
+    const anyLock = isMob ? (hasPat || hasBio) : hasPin;
     const clr = document.getElementById('auroraClearPinBtn'), lck = document.getElementById('auroraLockNowBtn'), sel = document.getElementById('auroraIdleLockSelect');
     if(clr) clr.style.display = hasPin ? 'inline-flex' : 'none';
     if(lck) lck.style.display = anyLock ? 'inline-flex' : 'none';
@@ -11387,8 +11391,10 @@ window.triggerPwaInstall = async function(){
   }
   function resetIdleTimer(){
     clearTimeout(idleTimer);
+    const isMob = isMobileDevice();
     const mins = parseInt(localStorage.getItem(IDLE_KEY) || '0', 10);
-    if(mins > 0 && (localStorage.getItem(PIN_KEY) || localStorage.getItem(PAT_KEY) || localStorage.getItem(BIO_KEY))){
+    const hasActive = isMob ? (localStorage.getItem(PAT_KEY) || localStorage.getItem(BIO_KEY)) : localStorage.getItem(PIN_KEY);
+    if(mins > 0 && hasActive){
       idleTimer = setTimeout(() => { window.lockAuroraApp(); }, mins * 60000);
     }
   }
@@ -11397,17 +11403,25 @@ window.triggerPwaInstall = async function(){
     const inp = document.getElementById('auroraPinInput'), pin = (inp ? inp.value : '').trim();
     if(!/^\d{4,8}$/.test(pin)){ toast('Enter a 4–8 digit numeric PIN.'); return; }
     localStorage.setItem(PIN_KEY, await hashVal('pin:', pin));
-    if(inp) inp.value = ''; syncPinUI(); resetIdleTimer(); toast('App PIN set.');
+    if(inp) inp.value = ''; syncPinUI(); resetIdleTimer(); toast('Desktop PIN set.');
   };
-  window.clearAuroraPin = function(){ localStorage.removeItem(PIN_KEY); clearTimeout(idleTimer); syncPinUI(); toast('App PIN removed.'); };
+  window.clearAuroraPin = function(){ localStorage.removeItem(PIN_KEY); clearTimeout(idleTimer); syncPinUI(); toast('Desktop PIN removed.'); };
   window.setAuroraIdleMinutes = function(v){ localStorage.setItem(IDLE_KEY, String(v)); resetIdleTimer(); toast(v === '0' ? 'Idle auto-lock disabled.' : 'Idle auto-lock set to ' + v + 'm.'); };
   window.lockAuroraApp = function(){
+    const isMob = isMobileDevice();
     const hasPin = !!localStorage.getItem(PIN_KEY), hasPat = !!localStorage.getItem(PAT_KEY), hasBio = !!localStorage.getItem(BIO_KEY);
-    if(!hasPin && !hasPat && !hasBio) return;
-    document.getElementById('unlockBioBtn').style.display = hasBio ? 'block' : 'none';
-    document.getElementById('unlockPatternWrap').style.display = hasPat ? 'block' : 'none';
-    document.getElementById('unlockPinWrap').style.display = hasPin ? 'block' : 'none';
-    if(hasPat){ unlockPat = []; renderPatternGrid('unlockPatternGrid', unlockPat, 'unlock'); }
+    if(isMob){
+      if(!hasPat && !hasBio) return;
+      document.getElementById('unlockBioBtn').style.display = hasBio ? 'block' : 'none';
+      document.getElementById('unlockPatternWrap').style.display = hasPat ? 'block' : 'none';
+      document.getElementById('unlockPinWrap').style.display = 'none';
+      if(hasPat){ unlockPat = []; renderPatternGrid('unlockPatternGrid', unlockPat, 'unlock'); }
+    } else {
+      if(!hasPin) return;
+      document.getElementById('unlockBioBtn').style.display = 'none';
+      document.getElementById('unlockPatternWrap').style.display = 'none';
+      document.getElementById('unlockPinWrap').style.display = 'block';
+    }
     const ov = document.getElementById('auroraPinOverlay');
     if(ov){ ov.style.display = 'flex'; const i = document.getElementById('auroraUnlockPinInput'); if(i){ i.value=''; } }
   };
