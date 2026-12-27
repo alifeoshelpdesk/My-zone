@@ -859,7 +859,8 @@
     body[data-pc-dock="rail"] .wrap{padding-left:88px;}
     body[data-pc-dock="rail-right"] .wrap{padding-right:88px;}
 
-    .nav-center-widgets{display:none;align-items:center;gap:8px;flex-wrap:nowrap;overflow:hidden;}
+    .nav-center-widgets{display:none;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:2px 4px;}
+    .nav-center-widgets::-webkit-scrollbar{display:none;}
     body[data-pc-dock="rail"] .nav-center-widgets,
     body[data-pc-dock="rail-right"] .nav-center-widgets,
     body[data-pc-dock="pill"] .nav-center-widgets{display:flex;}
@@ -11290,37 +11291,120 @@ window.triggerPwaInstall = async function(){
   window.setAuroraDateFormat = (v)=>{ localStorage.setItem('aurora_date_fmt', v); syncFormatUI(); toast(`Date format updated`); };
   window.setAuroraWeekStart = (v)=>{ localStorage.setItem('aurora_week_start', v); syncFormatUI(); toast(`Week starts on ${v==='sun'?'Sunday':'Monday'}`); };
   const HEADER_WIDGET_CATALOG = [
+    { id:'pixelpet', label:'Pixel Night' },
     { id:'clock', label:'Live Clock' },
-    { id:'streak', label:'Streak Flame' },
-    { id:'habits', label:"Today's Habits" },
-    { id:'focus', label:'Focus Pulse' },
-    { id:'capture', label:'Quick Capture' },
-    { id:'mood', label:'Mood Vibe' }
+    { id:'breath', label:'Box Breath' },
+    { id:'hydrate', label:'Water Tracker' },
+    { id:'pomodoro', label:'25m Sprint' },
+    { id:'quote', label:'Spark Quote' },
+    { id:'affirm', label:'Daily Mantra' },
+    { id:'energy', label:'Energy Check' },
+    { id:'win', label:'Micro-Win' },
+    { id:'weather', label:'Sky Vibe' },
+    { id:'sound', label:'Ambient Sound' },
+    { id:'countdown', label:'Day Left %' },
+    { id:'zen', label:'20-20-20 Eye Rest' }
   ];
+  const SPARK_QUOTES = [
+    'Small steps compound fast.',
+    'Protect your first hour.',
+    'Done beats perfect today.',
+    'One clear win changes momentum.',
+    'Breathe, focus, execute.'
+  ];
+  const DAILY_MANTRAS = [
+    'I move with calm clarity.',
+    'My attention is my superpower.',
+    'I finish what I start.',
+    'Progress over pressure.'
+  ];
+  let _wQuoteIdx = 0, _wMantraIdx = 0, _wPomoSec = 0, _wPomoTimer = null;
+  window.hdrWidgetAction = function(type){
+    const todayKey = new Date().toISOString().slice(0,10);
+    if(type === 'hydrate'){
+      const cur = parseInt(localStorage.getItem('aurora_w_water_'+todayKey) || '0', 10) + 1;
+      localStorage.setItem('aurora_w_water_'+todayKey, String(cur));
+      toast(`💧 Hydration logged: ${cur}/8 glasses today`);
+    } else if(type === 'win'){
+      const cur = parseInt(localStorage.getItem('aurora_w_wins_'+todayKey) || '0', 10) + 1;
+      localStorage.setItem('aurora_w_wins_'+todayKey, String(cur));
+      toast(`🏆 Micro-win #${cur} logged today!`);
+    } else if(type === 'energy'){
+      const levels = ['High ⚡','Steady 🔋','Low 🪫'];
+      const cur = localStorage.getItem('aurora_w_energy') || levels[0];
+      const next = levels[(levels.indexOf(cur) + 1) % levels.length];
+      localStorage.setItem('aurora_w_energy', next);
+      toast(`Energy level: ${next}`);
+    } else if(type === 'quote'){
+      _wQuoteIdx = (_wQuoteIdx + 1) % SPARK_QUOTES.length;
+      toast(`✨ ${SPARK_QUOTES[_wQuoteIdx]}`);
+    } else if(type === 'affirm'){
+      _wMantraIdx = (_wMantraIdx + 1) % DAILY_MANTRAS.length;
+      toast(`🌟 ${DAILY_MANTRAS[_wMantraIdx]}`);
+    } else if(type === 'breath'){
+      toast('🫁 Box Breath: Inhale 4s • Hold 4s • Exhale 4s • Hold 4s');
+    } else if(type === 'pomodoro'){
+      if(_wPomoTimer){
+        clearInterval(_wPomoTimer); _wPomoTimer = null; _wPomoSec = 0;
+        toast('⏱️ 25m Sprint reset');
+      } else {
+        _wPomoSec = 25 * 60;
+        _wPomoTimer = setInterval(()=>{
+          _wPomoSec--;
+          if(_wPomoSec <= 0){ clearInterval(_wPomoTimer); _wPomoTimer = null; toast('🎉 25m Sprint complete!'); }
+          renderNavCenterWidgets();
+        }, 1000);
+        toast('⏱️ 25m Focus Sprint started!');
+      }
+    } else if(type === 'zen'){
+      localStorage.setItem('aurora_w_eye_reset', String(Date.now()));
+      toast('👀 20-20-20 Eye Rest: Look 20ft away for 20 seconds');
+    } else if(type === 'sound'){
+      if(typeof toggleMusicPlay === 'function') toggleMusicPlay();
+      else if(typeof openMusicModal === 'function') openMusicModal();
+    } else if(type === 'weather'){
+      const hr = new Date().getHours();
+      toast(hr < 12 ? '☀️ Morning Peak — ideal for deep creative work' : hr < 17 ? '🌤️ Afternoon Flow — batch tasks & check-ins' : '🌙 Evening Wind-Down — reflect & recharge');
+    }
+    renderNavCenterWidgets();
+  };
   function getHeaderWidgets(){
     try{
       const raw = JSON.parse(localStorage.getItem('aurora_header_widgets') || 'null');
       if(Array.isArray(raw)) return raw.slice(0, 4);
     }catch(e){}
-    return ['clock', 'streak', 'habits', 'focus'];
+    return ['clock', 'hydrate', 'pomodoro', 'breath'];
   }
   function renderNavCenterWidgets(){
     const box = document.getElementById('navCenterWidgets');
     if(!box) return;
     const active = getHeaderWidgets();
     const tFmt = localStorage.getItem('aurora_time_fmt') || '12';
-    const nowStr = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', hour12: tFmt !== '24' });
-    const habits = (state && Array.isArray(state.habits)) ? state.habits : [];
-    const todayKey = new Date().toISOString().slice(0,10);
-    const doneToday = habits.filter(h => h && h.completions && h.completions[todayKey]).length;
-    const streak = (typeof calcStreak === 'function') ? calcStreak() : 0;
+    const now = new Date();
+    const nowStr = now.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', hour12: tFmt !== '24' });
+    const todayKey = now.toISOString().slice(0,10);
+    const water = parseInt(localStorage.getItem('aurora_w_water_'+todayKey) || '0', 10);
+    const wins = parseInt(localStorage.getItem('aurora_w_wins_'+todayKey) || '0', 10);
+    const energy = localStorage.getItem('aurora_w_energy') || 'High ⚡';
+    const hr = now.getHours();
+    const sky = hr < 12 ? '☀️ Morning' : hr < 17 ? '🌤️ Afternoon' : '🌙 Evening';
+    const minsLeft = (23 - hr) * 60 + (60 - now.getMinutes());
+    const pctLeft = Math.max(0, Math.min(100, Math.round((minsLeft / 1440) * 100)));
+    const pomoLbl = _wPomoSec > 0 ? `${Math.floor(_wPomoSec/60)}:${String(_wPomoSec%60).padStart(2,'0')}` : '25m Sprint';
     const htmlMap = {
+      pixelpet: `<button type="button" class="hdr-widget" style="background:#161224;color:#fff;border-color:#4b3f72;padding:4px 10px;" onclick="hdrWidgetAction('quote')" title="Animated Pixel Night"><svg width="42" height="18" viewBox="0 0 42 18" shape-rendering="crispEdges"><rect width="42" height="18" fill="#161224"/><rect x="4" y="3" width="2" height="2" fill="#fff" opacity=".8"/><rect x="15" y="2" width="1" height="1" fill="#59C3FF"/><rect x="34" y="2" width="5" height="5" fill="#FDE047"/><rect x="36" y="3" width="2" height="2" fill="#161224"/><rect x="18" y="9" width="6" height="6" fill="#FB923C"><animate attributeName="x" values="16;22;16" dur="2.6s" repeatCount="indefinite"/></rect><rect x="19" y="7" width="4" height="2" fill="#7C3AED"><animate attributeName="x" values="17;23;17" dur="2.6s" repeatCount="indefinite"/></rect><rect x="8" y="13" width="4" height="3" fill="#F97316"/><rect x="29" y="13" width="4" height="3" fill="#F97316"/></svg><span>Night</span></button>`,
       clock: `<button type="button" class="hdr-widget" onclick="goTo('calendar')" title="Live Clock"><span class="hdr-w-dot"></span><span>${nowStr}</span></button>`,
-      streak: `<button type="button" class="hdr-widget" onclick="goTo('habits')" title="Current Streak"><span class="hdr-w-flame">🔥</span><span>${streak}d Streak</span></button>`,
-      habits: `<button type="button" class="hdr-widget" onclick="goTo('habits')" title="Today's Habits"><span>✓ ${doneToday}/${habits.length} Habits</span></button>`,
-      focus: `<button type="button" class="hdr-widget" onclick="goTo('focus')" title="Open Focus"><span class="hdr-w-orb"></span><span>Focus Mode</span></button>`,
-      capture: `<button type="button" class="hdr-widget" onclick="goTo('capture')" title="Quick Capture"><span>✦ + Capture</span></button>`,
-      mood: `<button type="button" class="hdr-widget" onclick="goTo('mood')" title="Mood Check-In"><span>🌈 Mood</span></button>`
+      breath: `<button type="button" class="hdr-widget" onclick="hdrWidgetAction('breath')" title="60s Box Breath"><span class="hdr-w-orb"></span><span>Box Breath</span></button>`,
+      hydrate: `<button type="button" class="hdr-widget" onclick="hdrWidgetAction('hydrate')" title="Tap to log +1 glass of water"><span class="hdr-w-flame">💧</span><span>${water}/8 Water</span></button>`,
+      pomodoro: `<button type="button" class="hdr-widget" onclick="hdrWidgetAction('pomodoro')" title="Start/Stop 25m Sprint"><span class="hdr-w-dot"></span><span>⏱️ ${pomoLbl}</span></button>`,
+      quote: `<button type="button" class="hdr-widget" onclick="hdrWidgetAction('quote')" title="Tap for next Spark Quote"><span class="hdr-w-flame">✨</span><span>${SPARK_QUOTES[_wQuoteIdx]}</span></button>`,
+      affirm: `<button type="button" class="hdr-widget" onclick="hdrWidgetAction('affirm')" title="Tap for next Daily Mantra"><span>🌟 ${DAILY_MANTRAS[_wMantraIdx]}</span></button>`,
+      energy: `<button type="button" class="hdr-widget" onclick="hdrWidgetAction('energy')" title="Tap to cycle Energy Level"><span>${energy}</span></button>`,
+      win: `<button type="button" class="hdr-widget" onclick="hdrWidgetAction('win')" title="Tap to log a Micro-Win"><span class="hdr-w-flame">🏆</span><span>${wins} Wins</span></button>`,
+      weather: `<button type="button" class="hdr-widget" onclick="hdrWidgetAction('weather')" title="Time-of-day vibe"><span>${sky}</span></button>`,
+      sound: `<button type="button" class="hdr-widget" onclick="hdrWidgetAction('sound')" title="Toggle Ambient Sound"><span class="hdr-w-orb"></span><span>Ambient</span></button>`,
+      countdown: `<button type="button" class="hdr-widget" onclick="goTo('focus')" title="Remaining day percentage"><span>⏳ ${pctLeft}% Day Left</span></button>`,
+      zen: `<button type="button" class="hdr-widget" onclick="hdrWidgetAction('zen')" title="20-20-20 Eye Rest reminder"><span>👀 Eye Rest</span></button>`
     };
     box.innerHTML = active.map(id => htmlMap[id] || '').join('');
   }
