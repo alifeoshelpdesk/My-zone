@@ -11808,11 +11808,21 @@ window.triggerPwaInstall = async function(){
       if(btn) btn.disabled = false;
     }
   };
+  let _lastUpdateCheckAt = 0;
+  function checkUpdatesThrottled(){
+    const now = Date.now();
+    if(now - _lastUpdateCheckAt < 15000) return;
+    _lastUpdateCheckAt = now;
+    window.checkAuroraAppUpdates(false);
+  }
   document.addEventListener('visibilitychange', () => {
-    if(document.visibilityState === 'hidden' && 'Notification' in window && Notification.permission === 'granted'){
+    if(document.visibilityState === 'visible'){
+      checkUpdatesThrottled();
+    } else if(document.visibilityState === 'hidden' && 'Notification' in window && Notification.permission === 'granted'){
       window.checkAuroraAppUpdates(false);
     }
   });
+  window.addEventListener('pageshow', (e) => { if(e.persisted) checkUpdatesThrottled(); });
   window.goToUpdateSettings = function(){
     document.getElementById('auroraUpdateModal').style.display = 'none';
     goTo('settings');
@@ -11824,6 +11834,7 @@ window.triggerPwaInstall = async function(){
     try{
       if('caches' in window){ const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
       if('serviceWorker' in navigator){ const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); }
+      await fetch('./index.html', { cache: 'no-store' }).catch(()=>{});
     }catch(e){}
     location.reload();
   };
