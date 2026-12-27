@@ -3989,7 +3989,7 @@
             <div class="settings-field" id="headerWidgetsConfigWrap" style="display:none;margin-top:12px;padding:12px;border:2px dashed rgba(17,17,22,0.18);border-radius:14px;">
               <div class="settings-label" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                 <span>Top Header Animated Widgets</span>
-                <span id="headerWidgetsCountTag" style="font-size:11px;font-weight:700;color:var(--ht-muted);">4 / 4 • 0 slots left</span>
+                <span id="headerWidgetsCountTag" style="font-size:11px;font-weight:700;color:var(--ht-muted);">1 / 6 used • 5 slots left</span>
               </div>
               <div style="height:6px;border-radius:999px;background:rgba(128,128,140,0.2);overflow:hidden;margin-bottom:10px;">
                 <div id="headerWidgetsSpaceFill" style="height:100%;width:100%;background:linear-gradient(90deg,#5BE7A9,#59C3FF,#9F7AEA);transition:width .25s ease;"></div>
@@ -11376,7 +11376,7 @@ window.triggerPwaInstall = async function(){
     const valid = new Set(HEADER_WIDGET_CATALOG.map(w => w.id));
     try{
       const raw = JSON.parse(localStorage.getItem('aurora_header_widgets') || 'null');
-      if(Array.isArray(raw)) return raw.filter(id => valid.has(id)).slice(0, 4);
+      if(Array.isArray(raw)) return raw.filter(id => valid.has(id)).slice(0, 6);
     }catch(e){}
     return ['pixelpet'];
   }
@@ -11422,9 +11422,9 @@ window.triggerPwaInstall = async function(){
     const pc = localStorage.getItem('aurora_dock_pc') || 'top';
     const show = pc === 'rail' || pc === 'rail-right' || pc === 'pill';
     if(wrap) wrap.style.display = show ? 'block' : 'none';
-    const left = Math.max(0, 4 - active.length);
-    if(tag) tag.textContent = `${active.length} / 4 used • ${left} slot${left===1?'':'s'} left`;
-    if(fill) fill.style.width = `${(active.length / 4) * 100}%`;
+    const left = Math.max(0, 6 - active.length);
+    if(tag) tag.textContent = `${active.length} / 6 used • ${left} slot${left===1?'':'s'} left`;
+    if(fill) fill.style.width = `${(active.length / 6) * 100}%`;
     picker.innerHTML = HEADER_WIDGET_CATALOG.map(w => {
       const on = active.includes(w.id);
       return `<button type="button" class="btn sm ${on ? 'primary' : ''}" onclick="toggleAuroraHeaderWidget('${w.id}')">${on ? '✓ ' : '+ '}${w.label}</button>`;
@@ -11450,7 +11450,7 @@ window.triggerPwaInstall = async function(){
     if(idx >= 0){
       cur.splice(idx, 1);
     } else {
-      if(cur.length >= 4){ toast('Max 4 widgets fit in the header banner'); return; }
+      if(cur.length >= 6){ toast('Max 6 widgets fit in the header banner'); return; }
       cur.push(id);
     }
     localStorage.setItem('aurora_header_widgets', JSON.stringify(cur));
