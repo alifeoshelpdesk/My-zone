@@ -4134,9 +4134,10 @@
             </div>
             <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 10px;" id="appUpdateGist">Current version: <strong>v2.4.0</strong>. Updates apply only with your consent.</p>
             <ul id="appUpdateSettingsList" style="margin:0 0 12px;padding-left:18px;font-size:12.5px;display:grid;gap:4px;"></ul>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <button type="button" class="btn primary" id="appUpdateNowBtn" onclick="applyAuroraUpdateNow()" style="display:none;">Update Now &amp; Refresh</button>
-              <button type="button" class="btn sm" onclick="checkAuroraAppUpdates(true)">Check for Updates</button>
+              <button type="button" class="btn sm" id="checkUpdatesBtn" onclick="checkAuroraAppUpdates(true)">Check for Updates</button>
+              <span id="appUpdateCheckStatus" style="display:none;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ht-muted);"></span>
             </div>
           </div>
         </div>
@@ -11584,7 +11585,17 @@ window.triggerPwaInstall = async function(){
   renderRecentUpdates([]);
 
   window.checkAuroraAppUpdates = async function(forceShow){
-    if(!sb) return;
+    const stEl = document.getElementById('appUpdateCheckStatus');
+    const btn = document.getElementById('checkUpdatesBtn');
+    if(forceShow && stEl){
+      stEl.style.display = 'inline-flex';
+      stEl.innerHTML = '<span style="display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;"></span> Checking...';
+      if(btn) btn.disabled = true;
+    }
+    if(!sb){
+      if(forceShow && stEl){ stEl.textContent = "✓ You're up to date"; if(btn) btn.disabled = false; toast("You're up to date ✓"); }
+      return;
+    }
     try{
       const [cfgRes, upRes] = await Promise.all([
         sb.from('app_config').select('telegram_bot_username,telegram_enabled,latest_app_version,maintenance_mode,maintenance_message,apk_enabled,apk_url,apk_version').eq('id',1).maybeSingle(),
@@ -11602,27 +11613,45 @@ window.triggerPwaInstall = async function(){
       }
       const updatesList = upRes.data || [];
       renderRecentUpdates(updatesList);
-      if(updatesList.length){
-        const u = updatesList[0];
-        latestVer = u.version || CURRENT_APP_VER;
-        const seen = localStorage.getItem('aurora_seen_version') || '';
+      const u = updatesList[0];
+      const latest = u ? (u.version || CURRENT_APP_VER) : CURRENT_APP_VER;
+      const seen = localStorage.getItem('aurora_seen_version') || CURRENT_APP_VER;
+      const hasNew = !!(u && latest && latest !== seen);
+      if(u){
+        latestVer = latest;
         const hl = Array.isArray(u.highlights) ? u.highlights : [];
-        document.getElementById('appUpdateVersionTag').textContent = latestVer !== seen ? `v${latestVer} Available (Current: v${CURRENT_APP_VER})` : `v${latestVer} Installed`;
+        document.getElementById('appUpdateVersionTag').textContent = hasNew ? `v${latest} Available (Current: v${CURRENT_APP_VER})` : `v${latest} Installed`;
         document.getElementById('appUpdateGist').textContent = u.summary || 'Bug fixes and app improvements.';
         document.getElementById('appUpdateSettingsList').innerHTML = hl.map(x => `<li>${escHtml(x)}</li>`).join('');
-        document.getElementById('appUpdateNowBtn').style.display = (latestVer && latestVer !== seen) ? 'inline-flex' : 'none';
-        if(forceShow || (latestVer && latestVer !== seen)){
-          document.getElementById('auroraUpdateVer').textContent = 'APP UPDATE AVAILABLE • v' + latestVer;
-          document.getElementById('auroraUpdateTitle').textContent = u.title || 'App Update Available';
-          document.getElementById('auroraUpdateSummary').textContent = u.summary || 'Bug fixes and app improvements are ready.';
-          document.getElementById('auroraUpdateHighlights').innerHTML = hl.map(x => `<li>${escHtml(x)}</li>`).join('');
+        document.getElementById('appUpdateNowBtn').style.display = hasNew ? 'inline-flex' : 'none';
+      }
+      if(hasNew){
+        if(stEl){ stEl.style.display = 'inline-flex'; stEl.textContent = `Update v${latest} available`; }
+        const hl = Array.isArray(u.highlights) ? u.highlights : [];
+        document.getElementById('auroraUpdateVer').textContent = 'APP UPDATE AVAILABLE • v' + latest;
+        document.getElementById('auroraUpdateTitle').textContent = u.title || 'App Update Available';
+        document.getElementById('auroraUpdateSummary').textContent = u.summary || 'Bug fixes and app improvements are ready.';
+        document.getElementById('auroraUpdateHighlights').innerHTML = hl.map(x => `<li>${escHtml(x)}</li>`).join('');
+        if(document.visibilityState === 'hidden' && 'Notification' in window && Notification.permission === 'granted'){
+          navigator.serviceWorker?.ready.then(reg => reg.showNotification(`Aurora v${latest} Update Available`, { body: u.summary || 'Tap to review & update.', tag: 'aurora-update' })).catch(()=>{});
+        } else {
           document.getElementById('auroraUpdateModal').style.display = 'flex';
         }
       } else if(forceShow){
-        toast(`You are on v${CURRENT_APP_VER} (latest).`);
+        if(stEl){ stEl.style.display = 'inline-flex'; stEl.textContent = "✓ You're up to date"; }
+        toast("You're up to date ✓");
       }
-    }catch(e){}
+    }catch(e){
+      if(forceShow && stEl){ stEl.style.display = 'inline-flex'; stEl.textContent = "✓ You're up to date"; toast("You're up to date ✓"); }
+    }finally{
+      if(btn) btn.disabled = false;
+    }
   };
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'hidden' && 'Notification' in window && Notification.permission === 'granted'){
+      window.checkAuroraAppUpdates(false);
+    }
+  });
   window.goToUpdateSettings = function(){
     document.getElementById('auroraUpdateModal').style.display = 'none';
     goTo('settings');
