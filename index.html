@@ -876,6 +876,8 @@
     }
     .hdr-widget svg{border-radius:9px;display:block;flex-shrink:0;}
     .hdr-widget:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 20px rgba(17,17,22,0.22);}
+    body.theme-dark .hdr-widget{background:#ffffff;color:#111116;border-color:rgba(255,255,255,0.85);box-shadow:0 4px 14px rgba(0,0,0,0.35);}
+    body.theme-dark .hdr-widget:hover{box-shadow:0 8px 20px rgba(255,255,255,0.22);}
     .hdr-widget-popover{
       display:none;position:fixed;z-index:450;width:290px;max-width:calc(100vw - 24px);
       background:var(--card-bg,#fff);color:var(--ink,#111);border:2.5px solid var(--ink,#111);
@@ -918,7 +920,7 @@
   @media (max-width:860px){
     body[data-mobile-dock="pill"] .mobile-nav{
       position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:430;
-      padding:7px 9px;border-radius:999px;
+      padding:6px 8px;border-radius:999px;justify-content:space-around;gap:4px;overflow-x:visible;
       background:rgba(255,255,255,0.92);backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
       border:1px solid rgba(17,17,22,0.12);box-shadow:0 14px 36px rgba(17,17,22,0.18);
     }
@@ -930,7 +932,7 @@
 
     body[data-mobile-dock="bar"] .mobile-nav{
       position:fixed;left:0;right:0;bottom:0;z-index:430;
-      padding:8px 10px max(10px,env(safe-area-inset-bottom));border-radius:0;
+      padding:8px 8px max(10px,env(safe-area-inset-bottom));border-radius:0;justify-content:space-around;gap:4px;overflow-x:visible;
       background:rgba(255,255,255,0.96);backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
       border-top:1px solid rgba(17,17,22,0.12);box-shadow:0 -8px 24px rgba(17,17,22,0.08);
     }
@@ -938,6 +940,33 @@
       background:rgba(16,16,22,0.96);border-top-color:rgba(255,255,255,0.18);box-shadow:0 -10px 28px rgba(0,0,0,0.45);
     }
     body[data-mobile-dock="bar"] .wrap{padding-bottom:96px;}
+
+    body[data-mobile-dock="pill"] .mobile-nav a.mnav-extra,
+    body[data-mobile-dock="bar"] .mobile-nav a.mnav-extra{display:none;}
+    body[data-mobile-dock="pill"] .mobile-nav a,
+    body[data-mobile-dock="bar"] .mobile-nav a{
+      flex:1 1 0;justify-content:center;flex-direction:column;gap:3px;padding:7px 4px;font-size:10.5px;border:none;background:transparent;
+    }
+    body[data-mobile-dock="pill"] .mobile-nav a.active,
+    body[data-mobile-dock="bar"] .mobile-nav a.active{background:var(--ink);color:var(--bg);}
+    body.theme-dark[data-mobile-dock="pill"] .mobile-nav a.active,
+    body.theme-dark[data-mobile-dock="bar"] .mobile-nav a.active{background:#fff;color:#08080A;}
+    .mnav-more-btn{display:none !important;}
+    body[data-mobile-dock="pill"] .mnav-more-btn,
+    body[data-mobile-dock="bar"] .mnav-more-btn{display:inline-flex !important;}
+    .mobile-more-sheet{
+      display:none;position:fixed;left:12px;right:12px;bottom:84px;z-index:445;
+      background:var(--card-bg,#fff);color:var(--ink,#111);border:2.5px solid var(--ink,#111);
+      border-radius:20px;padding:12px;box-shadow:0 18px 44px rgba(0,0,0,0.28);
+      grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+    }
+    .mobile-more-sheet.show{display:grid;animation:fadein .16s ease;}
+    .mobile-more-sheet a{
+      display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px;border-radius:12px;
+      text-decoration:none;color:var(--ink);font-size:11.5px;font-weight:700;border:1px solid rgba(128,128,140,.22);
+    }
+    .mobile-more-sheet a.active{background:var(--ink);color:var(--bg);}
+    .mobile-more-sheet a svg{width:18px;height:18px;}
   }
 
   .wrap{max-width:1280px;margin:0 auto;padding:44px 36px 90px;overflow-x:hidden;}
@@ -3172,6 +3201,7 @@
 </nav>
 </div>
 <div class="mobile-nav" id="mobileNav"></div>
+<div class="mobile-more-sheet" id="mobileMoreSheet" aria-label="More Pages"></div>
 <nav class="aurora-pc-dock" id="auroraPcDock" aria-label="Aurora Navigation Dock"></nav>
 <div class="hdr-widget-popover" id="hdrWidgetPopover" role="dialog" aria-label="Widget Details"></div>
 
@@ -5202,9 +5232,11 @@ function buildNav(){
   const moreMenu = document.getElementById('navMoreMenu');
   const mobileNav = document.getElementById('mobileNav');
   const pcDock = document.getElementById('auroraPcDock');
+  const mobileMore = document.getElementById('mobileMoreSheet');
   navLinks.innerHTML = '';
   if(moreMenu) moreMenu.innerHTML = '';
   mobileNav.innerHTML = '';
+  if(mobileMore) mobileMore.innerHTML = '';
   if(pcDock) pcDock.innerHTML = '';
   NAV.forEach(n=>{
     const ic = NAV_ICONS[n.id] || '';
@@ -5232,9 +5264,18 @@ function buildNav(){
     const ma = document.createElement('a');
     ma.href = '#' + n.id;
     ma.id = 'mnavlink-' + n.id;
+    if(!PRIMARY_NAV_IDS.includes(n.id)) ma.className = 'mnav-extra';
     ma.innerHTML = `${ic}<span>${esc(n.label)}</span>`;
-    ma.onclick = (e)=>{ e.preventDefault(); goTo(n.id); };
+    ma.onclick = (e)=>{ e.preventDefault(); document.getElementById('mobileMoreSheet')?.classList.remove('show'); goTo(n.id); };
     mobileNav.appendChild(ma);
+    if(mobileMore && !PRIMARY_NAV_IDS.includes(n.id)){
+      const sa = document.createElement('a');
+      sa.href = '#' + n.id;
+      sa.id = 'msheetlink-' + n.id;
+      sa.innerHTML = `${ic}<span>${esc(n.label)}</span>`;
+      sa.onclick = (e)=>{ e.preventDefault(); mobileMore.classList.remove('show'); goTo(n.id); };
+      mobileMore.appendChild(sa);
+    }
     if(pcDock){
       const da = document.createElement('a');
       da.href = '#' + n.id;
@@ -5245,11 +5286,19 @@ function buildNav(){
       pcDock.appendChild(da);
     }
   });
+  const mMoreBtn = document.createElement('a');
+  mMoreBtn.href = '#more';
+  mMoreBtn.id = 'mnavMoreBtn';
+  mMoreBtn.className = 'mnav-more-btn';
+  mMoreBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg><span>More</span>`;
+  mMoreBtn.onclick = (e)=>{ e.preventDefault(); e.stopPropagation(); document.getElementById('mobileMoreSheet')?.classList.toggle('show'); };
+  mobileNav.appendChild(mMoreBtn);
   syncQuickThemeBtns();
 }
 function goTo(pageId){
   currentPage = pageId;
   toggleNavMore(false);
+  document.getElementById('mobileMoreSheet')?.classList.remove('show');
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const el = document.getElementById('page-' + pageId);
   if(el) el.classList.add('active');
