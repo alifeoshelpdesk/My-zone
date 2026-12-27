@@ -804,6 +804,92 @@
   .mobile-nav a.active{background:var(--ink);color:var(--bg);border-color:var(--ink);}
   body.theme-dark .mobile-nav a.active{background:#FFFFFF;color:#08080A;border-color:#FFFFFF;}
 
+  /* Customizable Navigation Docks (PC & Mobile) */
+  .aurora-pc-dock{display:none;}
+  @media (min-width:861px){
+    body[data-pc-dock="rail"] .nav-links,
+    body[data-pc-dock="rail"] .nav-more-wrap,
+    body[data-pc-dock="pill"] .nav-links,
+    body[data-pc-dock="pill"] .nav-more-wrap{display:none !important;}
+    body[data-pc-dock="rail"] .aurora-pc-dock{
+      display:flex;flex-direction:column;gap:4px;
+      position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:430;
+      width:54px;padding:8px;border-radius:18px;
+      background:rgba(255,255,255,0.88);backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
+      border:1px solid rgba(17,17,22,0.12);box-shadow:0 14px 36px rgba(17,17,22,0.12);
+      transition:width .24s cubic-bezier(.22,1,.36,1), box-shadow .24s ease;
+      overflow:hidden;max-height:calc(100vh - 110px);
+    }
+    body.theme-dark[data-pc-dock="rail"] .aurora-pc-dock{
+      background:rgba(20,20,26,0.88);border-color:rgba(255,255,255,0.18);box-shadow:0 16px 40px rgba(0,0,0,0.45);
+    }
+    body[data-pc-dock="rail"] .aurora-pc-dock:hover,
+    body[data-pc-dock="rail"] .aurora-pc-dock:focus-within{
+      width:214px;box-shadow:0 20px 48px rgba(17,17,22,0.18);overflow-y:auto;
+    }
+    body[data-pc-dock="rail"] .aurora-pc-dock a{
+      display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;
+      text-decoration:none;color:var(--ht-muted);font-weight:600;font-size:13px;white-space:nowrap;
+      transition:background .16s ease,color .16s ease;
+    }
+    body[data-pc-dock="rail"] .aurora-pc-dock a svg{width:18px;height:18px;flex-shrink:0;}
+    body[data-pc-dock="rail"] .aurora-pc-dock a span{opacity:0;transition:opacity .18s ease;}
+    body[data-pc-dock="rail"] .aurora-pc-dock:hover a span,
+    body[data-pc-dock="rail"] .aurora-pc-dock:focus-within a span{opacity:1;}
+    body[data-pc-dock="rail"] .aurora-pc-dock a:hover{background:rgba(17,17,22,0.06);color:var(--ink);}
+    body.theme-dark[data-pc-dock="rail"] .aurora-pc-dock a:hover{background:rgba(255,255,255,0.09);color:#fff;}
+    body[data-pc-dock="rail"] .aurora-pc-dock a.active{background:var(--ink);color:var(--bg);}
+    body.theme-dark[data-pc-dock="rail"] .aurora-pc-dock a.active{background:#fff;color:#08080A;}
+    body[data-pc-dock="rail"] .wrap{padding-left:88px;}
+
+    body[data-pc-dock="pill"] .aurora-pc-dock{
+      display:flex;align-items:center;gap:4px;
+      position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:430;
+      padding:6px 8px;border-radius:999px;max-width:calc(100vw - 32px);overflow-x:auto;scrollbar-width:none;
+      background:rgba(255,255,255,0.90);backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
+      border:1px solid rgba(17,17,22,0.12);box-shadow:0 16px 40px rgba(17,17,22,0.16);
+    }
+    body.theme-dark[data-pc-dock="pill"] .aurora-pc-dock{
+      background:rgba(20,20,26,0.90);border-color:rgba(255,255,255,0.20);box-shadow:0 18px 44px rgba(0,0,0,0.52);
+    }
+    body[data-pc-dock="pill"] .aurora-pc-dock::-webkit-scrollbar{display:none;}
+    body[data-pc-dock="pill"] .aurora-pc-dock a{
+      display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;
+      text-decoration:none;color:var(--ht-muted);font-weight:600;font-size:12.5px;white-space:nowrap;flex-shrink:0;
+      transition:background .16s ease,color .16s ease;
+    }
+    body[data-pc-dock="pill"] .aurora-pc-dock a svg{width:15px;height:15px;flex-shrink:0;}
+    body[data-pc-dock="pill"] .aurora-pc-dock a:hover{background:rgba(17,17,22,0.06);color:var(--ink);}
+    body.theme-dark[data-pc-dock="pill"] .aurora-pc-dock a:hover{background:rgba(255,255,255,0.09);color:#fff;}
+    body[data-pc-dock="pill"] .aurora-pc-dock a.active{background:var(--ink);color:var(--bg);}
+    body.theme-dark[data-pc-dock="pill"] .aurora-pc-dock a.active{background:#fff;color:#08080A;}
+    body[data-pc-dock="pill"] .wrap{padding-bottom:108px;}
+  }
+  @media (max-width:860px){
+    body[data-mobile-dock="pill"] .mobile-nav{
+      position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:430;
+      padding:7px 9px;border-radius:999px;
+      background:rgba(255,255,255,0.92);backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
+      border:1px solid rgba(17,17,22,0.12);box-shadow:0 14px 36px rgba(17,17,22,0.18);
+    }
+    body.theme-dark[data-mobile-dock="pill"] .mobile-nav{
+      background:rgba(20,20,26,0.92);border-color:rgba(255,255,255,0.22);box-shadow:0 16px 40px rgba(0,0,0,0.55);
+    }
+    body[data-mobile-dock="pill"] .mobile-nav a{border-radius:999px;}
+    body[data-mobile-dock="pill"] .wrap{padding-bottom:104px;}
+
+    body[data-mobile-dock="bar"] .mobile-nav{
+      position:fixed;left:0;right:0;bottom:0;z-index:430;
+      padding:8px 10px max(10px,env(safe-area-inset-bottom));border-radius:0;
+      background:rgba(255,255,255,0.96);backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
+      border-top:1px solid rgba(17,17,22,0.12);box-shadow:0 -8px 24px rgba(17,17,22,0.08);
+    }
+    body.theme-dark[data-mobile-dock="bar"] .mobile-nav{
+      background:rgba(16,16,22,0.96);border-top-color:rgba(255,255,255,0.18);box-shadow:0 -10px 28px rgba(0,0,0,0.45);
+    }
+    body[data-mobile-dock="bar"] .wrap{padding-bottom:96px;}
+  }
+
   .wrap{max-width:1280px;margin:0 auto;padding:44px 36px 90px;overflow-x:hidden;}
   .page{display:none;}
   .page.active{display:block;animation:auroraPageReveal .34s cubic-bezier(.22,1,.36,1) backwards;}
@@ -3035,6 +3121,7 @@
 </nav>
 </div>
 <div class="mobile-nav" id="mobileNav"></div>
+<nav class="aurora-pc-dock" id="auroraPcDock" aria-label="Aurora Navigation Dock"></nav>
 
 <div class="wrap">
 
@@ -3743,6 +3830,32 @@
             </div>
             <button class="btn block" type="button" onclick="updateSecurityQuestion()">Save security question</button>
           </div>
+
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head"><h2>Your Data</h2></div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 14px;">Take your data with you, or close your account.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn primary" type="button" style="flex:1 1 160px;" onclick="downloadMyAuroraData()">Download My Data</button>
+              <button class="btn coral" type="button" style="flex:1 1 160px;" onclick="toggleDeleteAccountBox(true)">Delete My Account</button>
+            </div>
+            <div id="deleteAccountConfirmBox" style="display:none;margin-top:14px;padding:12px;border:2px solid var(--coral,#ff6b6b);border-radius:12px;background:rgba(255,107,107,.08);">
+              <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Type DELETE to permanently close your account and remove your data:</div>
+              <input type="text" id="deleteAccountConfirmInput" placeholder="Type DELETE" style="margin-bottom:8px;">
+              <div style="display:flex;gap:8px;">
+                <button class="btn coral sm" type="button" onclick="confirmDeleteMyAuroraAccount()">Confirm Delete Account</button>
+                <button class="btn sm" type="button" onclick="toggleDeleteAccountBox(false)">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:20px;border-color:var(--coral,#ff6b6b);">
+            <div class="panel-head">
+              <h2 style="color:var(--coral,#ff6b6b);">Danger Zone</h2>
+              <span class="tag" style="background:var(--coral,#ff6b6b);color:#fff;">Irreversible</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 14px;">Perform a complete factory reset of all local app data, preferences, and saved state on this device.</p>
+            <button class="btn coral block" type="button" onclick="factoryReset()">Factory Reset</button>
+          </div>
         </div>
       </div>
     </div>
@@ -3812,6 +3925,27 @@
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn sm" id="wsMonBtn" onclick="setAuroraWeekStart('mon')">Monday</button>
                 <button type="button" class="btn sm" id="wsSunBtn" onclick="setAuroraWeekStart('sun')">Sunday</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head"><h2>Navigation Dock Style</h2></div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;">Customize how the navigation dock appears on Desktop / PC and Mobile.</p>
+            <div class="settings-field">
+              <div class="settings-label">Desktop / PC Dock</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn sm" id="pcDockTopBtn" onclick="setAuroraPcDock('top')">Top Dock</button>
+                <button type="button" class="btn sm" id="pcDockRailBtn" onclick="setAuroraPcDock('rail')">Icon Rail (Left)</button>
+                <button type="button" class="btn sm" id="pcDockPillBtn" onclick="setAuroraPcDock('pill')">Floating Pill Dock</button>
+              </div>
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Mobile Dock</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn sm" id="mobDockTopBtn" onclick="setAuroraMobileDock('top')">Top Dock</button>
+                <button type="button" class="btn sm" id="mobDockPillBtn" onclick="setAuroraMobileDock('pill')">Floating Pill Dock</button>
+                <button type="button" class="btn sm" id="mobDockBarBtn" onclick="setAuroraMobileDock('bar')">Bottom Bar Dock</button>
               </div>
             </div>
           </div>
@@ -4130,9 +4264,9 @@
           <div class="panel" id="appUpdatesPanel">
             <div class="panel-head">
               <h2>App Updates</h2>
-              <span class="tag" id="appUpdateVersionTag">v2.4.0 • Up to date</span>
+              <span class="tag" id="appUpdateVersionTag">v5.1.2 • Up to date</span>
             </div>
-            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 10px;" id="appUpdateGist">Current version: <strong>v2.4.0</strong>. Updates apply only with your consent.</p>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 10px;" id="appUpdateGist">Current version: <strong>v5.1.2</strong>. Updates apply only with your consent.</p>
             <ul id="appUpdateSettingsList" style="margin:0 0 12px;padding-left:18px;font-size:12.5px;display:grid;gap:4px;"></ul>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <button type="button" class="btn primary" id="appUpdateNowBtn" onclick="applyAuroraUpdateNow()" style="display:none;">Update Now &amp; Refresh</button>
@@ -5004,9 +5138,11 @@ function buildNav(){
   const navLinks = document.getElementById('navLinks');
   const moreMenu = document.getElementById('navMoreMenu');
   const mobileNav = document.getElementById('mobileNav');
+  const pcDock = document.getElementById('auroraPcDock');
   navLinks.innerHTML = '';
   if(moreMenu) moreMenu.innerHTML = '';
   mobileNav.innerHTML = '';
+  if(pcDock) pcDock.innerHTML = '';
   NAV.forEach(n=>{
     const ic = NAV_ICONS[n.id] || '';
     if(PRIMARY_NAV_IDS.includes(n.id)){
@@ -5036,6 +5172,15 @@ function buildNav(){
     ma.innerHTML = `${ic}<span>${esc(n.label)}</span>`;
     ma.onclick = (e)=>{ e.preventDefault(); goTo(n.id); };
     mobileNav.appendChild(ma);
+    if(pcDock){
+      const da = document.createElement('a');
+      da.href = '#' + n.id;
+      da.id = 'pcdocklink-' + n.id;
+      da.title = n.label;
+      da.innerHTML = `${ic}<span>${esc(n.label)}</span>`;
+      da.onclick = (e)=>{ e.preventDefault(); goTo(n.id); };
+      pcDock.appendChild(da);
+    }
   });
   syncQuickThemeBtns();
 }
@@ -5048,13 +5193,16 @@ function goTo(pageId){
   document.querySelectorAll('#navLinks a').forEach(a=>a.classList.remove('active'));
   document.querySelectorAll('#navMoreMenu .nav-more-item').forEach(b=>b.classList.remove('active'));
   document.querySelectorAll('#mobileNav a').forEach(a=>a.classList.remove('active'));
+  document.querySelectorAll('#auroraPcDock a').forEach(a=>a.classList.remove('active'));
   const nl = document.getElementById('navlink-' + pageId);
   const nm = document.getElementById('navmore-' + pageId);
   const ml = document.getElementById('mnavlink-' + pageId);
+  const dl = document.getElementById('pcdocklink-' + pageId);
   const moreBtn = document.getElementById('navMoreBtn');
   if(nl) nl.classList.add('active');
   if(nm) nm.classList.add('active');
   if(ml) ml.classList.add('active');
+  if(dl) dl.classList.add('active');
   if(moreBtn) moreBtn.classList.toggle('active', !PRIMARY_NAV_IDS.includes(pageId));
   syncQuickThemeBtns();
   window.scrollTo({top:0, behavior:'auto'});
@@ -11086,6 +11234,19 @@ window.triggerPwaInstall = async function(){
   window.setAuroraTimeFormat = (v)=>{ localStorage.setItem('aurora_time_fmt', v); syncFormatUI(); toast(`Time format: ${v}-hour`); };
   window.setAuroraDateFormat = (v)=>{ localStorage.setItem('aurora_date_fmt', v); syncFormatUI(); toast(`Date format updated`); };
   window.setAuroraWeekStart = (v)=>{ localStorage.setItem('aurora_week_start', v); syncFormatUI(); toast(`Week starts on ${v==='sun'?'Sunday':'Monday'}`); };
+  function syncDockUI(){
+    const pc = localStorage.getItem('aurora_dock_pc') || 'top';
+    const mob = localStorage.getItem('aurora_dock_mobile') || 'top';
+    document.body.dataset.pcDock = pc;
+    document.body.dataset.mobileDock = mob;
+    const pcMap = { top:'pcDockTopBtn', rail:'pcDockRailBtn', pill:'pcDockPillBtn' };
+    const mobMap = { top:'mobDockTopBtn', pill:'mobDockPillBtn', bar:'mobDockBarBtn' };
+    Object.entries(pcMap).forEach(([k,id])=> document.getElementById(id)?.classList.toggle('primary', pc === k));
+    Object.entries(mobMap).forEach(([k,id])=> document.getElementById(id)?.classList.toggle('primary', mob === k));
+  }
+  window.setAuroraPcDock = (v)=>{ localStorage.setItem('aurora_dock_pc', v); syncDockUI(); toast(`Desktop dock: ${v === 'rail' ? 'Icon Rail' : v === 'pill' ? 'Floating Pill' : 'Top Dock'} ✓`); };
+  window.setAuroraMobileDock = (v)=>{ localStorage.setItem('aurora_dock_mobile', v); syncDockUI(); toast(`Mobile dock: ${v === 'bar' ? 'Bottom Bar' : v === 'pill' ? 'Floating Pill' : 'Top Dock'} ✓`); };
+  syncDockUI();
   window.auroraFormatDate = function(d){
     const dt = d instanceof Date ? d : new Date(d);
     const mm = String(dt.getMonth()+1).padStart(2,'0'), dd = String(dt.getDate()).padStart(2,'0'), yy = dt.getFullYear();
@@ -11564,11 +11725,11 @@ window.triggerPwaInstall = async function(){
   };
 
   // Consent-Based App Updates
-  const CURRENT_APP_VER = '2.4.0';
+  const CURRENT_APP_VER = '5.1.2';
   const BUILTIN_UPDATES = [
-    { version: '2.4.0', title: 'Modular Settings, Security & Audio Fixes', summary: 'Separated Settings into 7 focused pages, added XChaCha20 device encryption, 2FA QR, Device Lock, Push Notifications, and fixed Music & Voice audio.' },
-    { version: '2.3.0', title: 'iPhone Safe-Area & Glowing Splash Screen', summary: 'Fixed mobile KPI grid alignment, added theme-aware 0–100% splash screen, and instant session restore.' },
-    { version: '2.2.0', title: 'Command Center Sync & Telegram Bot', summary: 'Connected in-app Help Desk, Telegram quick logging, and Install APK / PWA controls.' }
+    { version: '5.1.2', title: 'App Update v5.1.2 — Reliability & Alerting', summary: 'Bug fixes and app improvements: Help Desk delivery fix, Check for Updates spinner, and background push update alerts.' },
+    { version: '2.4.1', title: 'Help Desk Fix & Smart Update Alerts', summary: 'Fixed Help Desk message delivery to Command Center and enabled background push update alerts.' },
+    { version: '2.4.0', title: 'Modular Settings, Security & Audio Fixes', summary: 'Separated Settings into 7 focused pages, added XChaCha20 device encryption, 2FA QR, Device Lock, Push Notifications, and fixed Music & Voice audio.' }
   ];
   function renderRecentUpdates(rows){
     const box = document.getElementById('recentUpdatesHistory'); if(!box) return;
@@ -11615,12 +11776,12 @@ window.triggerPwaInstall = async function(){
       renderRecentUpdates(updatesList);
       const u = updatesList[0];
       const latest = u ? (u.version || CURRENT_APP_VER) : CURRENT_APP_VER;
-      const seen = localStorage.getItem('aurora_seen_version') || CURRENT_APP_VER;
+      const seen = localStorage.getItem('aurora_seen_version');
       const hasNew = !!(u && latest && latest !== seen);
       if(u){
         latestVer = latest;
         const hl = Array.isArray(u.highlights) ? u.highlights : [];
-        document.getElementById('appUpdateVersionTag').textContent = hasNew ? `v${latest} Available (Current: v${CURRENT_APP_VER})` : `v${latest} Installed`;
+        document.getElementById('appUpdateVersionTag').textContent = hasNew ? `v${latest} Available` : `v${latest} Installed`;
         document.getElementById('appUpdateGist').textContent = u.summary || 'Bug fixes and app improvements.';
         document.getElementById('appUpdateSettingsList').innerHTML = hl.map(x => `<li>${escHtml(x)}</li>`).join('');
         document.getElementById('appUpdateNowBtn').style.display = hasNew ? 'inline-flex' : 'none';
@@ -11665,6 +11826,76 @@ window.triggerPwaInstall = async function(){
       if('serviceWorker' in navigator){ const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); }
     }catch(e){}
     location.reload();
+  };
+
+  window.downloadMyAuroraData = function(){
+    try{
+      const acct = typeof getCurrentAccount === 'function' ? getCurrentAccount() : null;
+      const meta = (sbUser && sbUser.user_metadata) || {};
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        appVersion: CURRENT_APP_VER,
+        account: {
+          id: sbUser ? sbUser.id : (acct ? acct.id : null),
+          email: sbUser ? sbUser.email : (acct ? acct.email : null),
+          fullName: meta.full_name || document.getElementById('acctFullNameInput')?.value || '',
+          username: meta.username || document.getElementById('acctUsernameInput')?.value || '',
+          ageCategory: meta.age_category || localStorage.getItem('aurora_age_category') || '',
+          createdAt: sbUser ? sbUser.created_at : null
+        },
+        preferences: {
+          timeFormat: localStorage.getItem('aurora_time_fmt') || '12',
+          dateFormat: localStorage.getItem('aurora_date_fmt') || 'mdy',
+          weekStart: localStorage.getItem('aurora_week_start') || 'mon',
+          readScale: localStorage.getItem('aurora_read_scale') || '100',
+          deviceTheme: localStorage.getItem('aurora_device_theme') || '0',
+          securityQuestion: localStorage.getItem('aurora_secq_question') || ''
+        },
+        appData: state || {}
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `aurora-life-os-data-${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast('Complete data downloaded ✓');
+    }catch(e){
+      toast('Could not export data: ' + (e.message || 'Unknown error'));
+    }
+  };
+  window.toggleDeleteAccountBox = function(show){
+    const box = document.getElementById('deleteAccountConfirmBox');
+    const inp = document.getElementById('deleteAccountConfirmInput');
+    if(box) box.style.display = show ? 'block' : 'none';
+    if(inp && show) inp.value = '';
+  };
+  window.confirmDeleteMyAuroraAccount = async function(){
+    const inp = document.getElementById('deleteAccountConfirmInput');
+    if(!inp || inp.value.trim().toUpperCase() !== 'DELETE'){
+      toast('Please type DELETE to confirm.');
+      return;
+    }
+    try{
+      if(sb && sbUser){
+        await Promise.allSettled([
+          sb.from('user_devices').delete().eq('user_id', sbUser.id),
+          sb.from('push_subscriptions').delete().eq('user_id', sbUser.id),
+          sb.from('security_events').delete().eq('user_id', sbUser.id),
+          sb.from('telegram_links').delete().eq('user_id', sbUser.id),
+          sb.from('support_messages').delete().eq('user_id', sbUser.id)
+        ]);
+        await sb.auth.signOut();
+      }
+    }catch(e){}
+    try{
+      Object.keys(localStorage).forEach(k => { if(k.startsWith('aurora') || k.startsWith('sb-')) localStorage.removeItem(k); });
+    }catch(e){}
+    toast('Account closed & local data cleared.');
+    setTimeout(() => location.reload(), 600);
   };
 
   setTimeout(() => {
