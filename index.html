@@ -10976,6 +10976,7 @@ window.triggerPwaInstall = async function(){
 
 /* ---------- Settings Sub-Pages, Security, Readability, Push, MFA, Devices, Help, Tour & Updates ---------- */
 (function initAuroraSecurityAndHooks(){
+  const escHtml = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // 0. Settings Sub-Page Switcher
   window.setSettingsTab = function(tab){
     document.querySelectorAll('#settingsSubNav .settings-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.stab === tab));
