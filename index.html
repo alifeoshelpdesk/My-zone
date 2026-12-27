@@ -12249,8 +12249,12 @@ window.triggerPwaInstall = async function(){
         document.getElementById('auroraUpdateTitle').textContent = u.title || 'App Update Available';
         document.getElementById('auroraUpdateSummary').textContent = u.summary || 'Bug fixes and app improvements are ready.';
         document.getElementById('auroraUpdateHighlights').innerHTML = hl.map(x => `<li>${escHtml(x)}</li>`).join('');
-        if(document.visibilityState === 'hidden' && 'Notification' in window && Notification.permission === 'granted'){
-          navigator.serviceWorker?.ready.then(reg => reg.showNotification(`Aurora v${latest} Update Available`, { body: u.summary || 'Tap to review & update.', tag: 'aurora-update' })).catch(()=>{});
+        const pushPrefs = getPushPrefs();
+        if(document.visibilityState === 'hidden' && 'Notification' in window && Notification.permission === 'granted' && pushPrefs.updates !== false){
+          if(localStorage.getItem('aurora_notified_ver') !== latest){
+            localStorage.setItem('aurora_notified_ver', latest);
+            navigator.serviceWorker?.ready.then(reg => reg.showNotification(`Aurora v${latest} Update Available`, { body: u.summary || 'Tap to review & update.', tag: 'aurora-update' })).catch(()=>{});
+          }
         } else {
           document.getElementById('auroraUpdateModal').style.display = 'flex';
         }
@@ -12279,6 +12283,7 @@ window.triggerPwaInstall = async function(){
     }
   });
   window.addEventListener('pageshow', (e) => { if(e.persisted) checkUpdatesThrottled(); });
+  window.addEventListener('focus', () => { checkUpdatesThrottled(); });
   if(sb && typeof sb.channel === 'function'){
     try{
       sb.channel('aurora-app-updates-live')
