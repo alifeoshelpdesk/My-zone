@@ -12052,6 +12052,14 @@ window.triggerPwaInstall = async function(){
     }
   });
   window.addEventListener('pageshow', (e) => { if(e.persisted) checkUpdatesThrottled(); });
+  if(sb && typeof sb.channel === 'function'){
+    try{
+      sb.channel('aurora-app-updates-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'app_updates' }, () => { window.checkAuroraAppUpdates(false); })
+        .subscribe();
+    }catch(e){}
+  }
+  setInterval(() => { if(document.visibilityState === 'visible') window.checkAuroraAppUpdates(false); }, 45000);
   window.goToUpdateSettings = function(){
     document.getElementById('auroraUpdateModal').style.display = 'none';
     goTo('settings');
