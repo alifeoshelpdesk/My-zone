@@ -878,9 +878,6 @@
     @keyframes hdrPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.35);opacity:.6;}}
     @keyframes hdrFloat{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-2px) rotate(4deg);}}
     @keyframes hdrSpinGlow{0%{transform:rotate(0deg) scale(1);}50%{transform:rotate(180deg) scale(1.15);}100%{transform:rotate(360deg) scale(1);}}
-  }
-  @media (max-width:860px){
-    .nav-center-widgets{display:none !important;}
 
     body[data-pc-dock="pill"] .aurora-pc-dock{
       display:flex;align-items:center;gap:4px;
@@ -904,6 +901,9 @@
     body[data-pc-dock="pill"] .aurora-pc-dock a.active{background:var(--ink);color:var(--bg);}
     body.theme-dark[data-pc-dock="pill"] .aurora-pc-dock a.active{background:#fff;color:#08080A;}
     body[data-pc-dock="pill"] .wrap{padding-bottom:108px;}
+  }
+  @media (max-width:860px){
+    .nav-center-widgets{display:none !important;}
   }
   @media (max-width:860px){
     body[data-mobile-dock="pill"] .mobile-nav{
