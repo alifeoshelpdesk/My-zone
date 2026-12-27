@@ -3642,7 +3642,8 @@
       <button type="button" class="settings-nav-btn" data-stab="notif" onclick="setSettingsTab('notif')">🔔 Notifications</button>
       <button type="button" class="settings-nav-btn" data-stab="sec" onclick="setSettingsTab('sec')">🔐 Security</button>
       <button type="button" class="settings-nav-btn" data-stab="privacy" onclick="setSettingsTab('privacy')">🛡️ Privacy &amp; Sync</button>
-      <button type="button" class="settings-nav-btn" data-stab="help" onclick="setSettingsTab('help')">💬 Help &amp; Updates</button>
+      <button type="button" class="settings-nav-btn" data-stab="help" onclick="setSettingsTab('help')">💬 Help</button>
+      <button type="button" class="settings-nav-btn" data-stab="updates" onclick="setSettingsTab('updates')">🚀 App Updates</button>
     </div>
 
     <!-- 1. PROFILE -->
@@ -4105,27 +4106,45 @@
             </div>
           </div>
 
-          <div class="panel" style="margin-top:20px;" id="appUpdatesPanel">
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head"><h2>Frequently Asked Questions</h2></div>
+            <div style="display:grid;gap:10px;font-size:12.5px;line-height:1.5;">
+              <details><summary style="font-weight:700;cursor:pointer;">1. How does cloud sync &amp; manual sync work?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Every change saves locally first for instant speed, then syncs automatically to your private Supabase account. You can check your live sync status or force a sync anytime under <strong>Settings → Privacy &amp; Sync → Manual Sync Now</strong>.</p></details>
+              <details><summary style="font-weight:700;cursor:pointer;">2. How do I install Aurora on iPhone, Mac, Windows, Linux, or Android?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">On <strong>iPhone/iPad (Safari)</strong>: tap Share → <i>Add to Home Screen</i>. On <strong>Mac (Safari)</strong>: <i>File → Add to Dock</i>. On <strong>Chrome/Edge (Windows, Mac, Linux, Android)</strong>: click the Install icon in the address bar or use <strong>Settings → Privacy &amp; Sync → Install App / Install APK</strong>.</p></details>
+              <details><summary style="font-weight:700;cursor:pointer;">3. How do I encrypt my data on this device?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Open <strong>Settings → Privacy &amp; Sync</strong> and turn on <strong>Encrypted Data on This Device (XChaCha20-Poly1305)</strong>. It scrambles your local workspace using a non-extractable WebCrypto key stored in IndexedDB.</p></details>
+              <details><summary style="font-weight:700;cursor:pointer;">4. How do Two-Factor Authentication (2FA) and Device Lock work?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Under <strong>Settings → Security</strong>, scan the QR code with Google Authenticator, Authy, or Apple Passwords to require a 6-digit code on new devices. You can also set a <strong>Mobile Face ID / Passkey</strong>, <strong>3×3 Pattern Lock</strong>, or <strong>PIN Lock</strong> with Idle Auto-Lock.</p></details>
+              <details><summary style="font-weight:700;cursor:pointer;">5. How do I sign out other devices?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Go to <strong>Settings → Security → Your Devices</strong> to see every active session, sign out any individual device, or click <strong>Sign out all other devices</strong> (which keeps your current device signed in).</p></details>
+              <details><summary style="font-weight:700;cursor:pointer;">6. How do Push Notifications work when the app is closed?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Open <strong>Settings → Notifications</strong>, click <strong>Enable Push</strong>, choose which categories you want, and click <strong>Send Test Notification</strong> to verify delivery via Aurora's service worker.</p></details>
+              <details><summary style="font-weight:700;cursor:pointer;">7. How do I adjust text size, colors, or date/time formats?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Use <strong>Settings → Readability &amp; Accessibility</strong> for text scaling (90%–130%), Easier on the Eyes, and Color-Blind friendly colors. Use <strong>Settings → Preferences &amp; Formats</strong> for 12h/24h time, date formats, and Monday/Sunday week start.</p></details>
+              <details><summary style="font-weight:700;cursor:pointer;">8. How do App Updates work?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Updates never interrupt your work unexpectedly. When a new version is published, you'll see an <strong>App Update Available</strong> popup—review the summary under <strong>Settings → App Updates</strong> and click <strong>Update Now &amp; Refresh</strong> when ready.</p></details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. APP UPDATES (SEPARATE SECTION) -->
+    <div class="settings-subpage" id="stab-updates">
+      <div class="settings-columns" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+        <div class="settings-col" style="flex:1 1 460px;min-width:0;max-width:540px;">
+          <div class="panel" id="appUpdatesPanel">
             <div class="panel-head">
               <h2>App Updates</h2>
-              <span class="tag" id="appUpdateVersionTag">Up to date</span>
+              <span class="tag" id="appUpdateVersionTag">v2.4.0 • Up to date</span>
             </div>
-            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 10px;" id="appUpdateGist">You are running the latest version of Aurora Life OS.</p>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 10px;" id="appUpdateGist">Current version: <strong>v2.4.0</strong>. Updates apply only with your consent.</p>
             <ul id="appUpdateSettingsList" style="margin:0 0 12px;padding-left:18px;font-size:12.5px;display:grid;gap:4px;"></ul>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn primary" id="appUpdateNowBtn" onclick="applyAuroraUpdateNow()" style="display:none;">Update Now &amp; Refresh</button>
               <button type="button" class="btn sm" onclick="checkAuroraAppUpdates(true)">Check for Updates</button>
             </div>
           </div>
+        </div>
 
-          <div class="panel" style="margin-top:20px;">
-            <div class="panel-head"><h2>Frequently Asked Questions</h2></div>
-            <div style="display:grid;gap:8px;font-size:12.5px;">
-              <details><summary style="font-weight:700;cursor:pointer;">How does cloud sync work?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Your workspace saves locally first and syncs automatically to Supabase when signed in.</p></details>
-              <details><summary style="font-weight:700;cursor:pointer;">How do I install Aurora on iPhone / Mac / Windows / Android?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Go to Privacy → Install App (or use Safari Share → Add to Home Screen on iOS, Chrome Install on Desktop/Android).</p></details>
-              <details><summary style="font-weight:700;cursor:pointer;">Is my local data encrypted?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Enable XChaCha20-Poly1305 encryption under Settings → Privacy to scramble all local data at rest.</p></details>
-              <details><summary style="font-weight:700;cursor:pointer;">How do I set up 2FA or Device Lock?</summary><p style="margin:6px 0 0;color:var(--ht-muted);">Open Settings → Security to scan the Authenticator QR code or enable Face ID / Pattern / PIN lock.</p></details>
-            </div>
+        <div class="settings-col" style="flex:1 1 420px;min-width:0;max-width:520px;">
+          <div class="panel">
+            <div class="panel-head"><h2>Last 3 Recent Updates</h2></div>
+            <div id="recentUpdatesHistory" style="display:grid;gap:10px;"></div>
           </div>
         </div>
       </div>
@@ -6295,7 +6314,14 @@ function ensureMusicCtx(){
     const dFilter = musicCtx.createBiquadFilter(); dFilter.type = 'lowpass'; dFilter.frequency.value = 2100;
     musicDelay.connect(dFilter); dFilter.connect(fb); fb.connect(musicDelay); dFilter.connect(musicMaster);
   }
-  if(musicCtx.state === 'suspended') musicCtx.resume().catch(()=>{});
+  if(musicCtx.state === 'suspended'){
+    musicCtx.resume().catch(()=>{});
+  }
+  try{
+    const b = musicCtx.createBuffer(1, 1, 22050);
+    const s = musicCtx.createBufferSource();
+    s.buffer = b; s.connect(musicCtx.destination); s.start(0);
+  }catch(e){}
 }
 function stopCustomAudio(){
   const a = document.getElementById('musicCustomAudio');
@@ -6434,8 +6460,9 @@ function playMusicNote(freq, track, dur, gainMul){
     over.start(now); over.stop(now + dur * 0.7);
   }
 }
-function startTrack(idx){
+async function startTrack(idx){
   ensureMusicCtx();
+  if(musicCtx && musicCtx.state === 'suspended'){ try{ await musicCtx.resume(); }catch(e){} }
   stopCustomAudio();
   stopMusicNodes();
   const track = MUSIC_TRACKS[idx];
@@ -7908,7 +7935,7 @@ function speakAurora(text, onDone){
   const orb=document.getElementById('auroraOrb');
   if(!window.speechSynthesis && !(state.ttsApiKey && state.ttsProvider !== 'browser')){ if(onDone) onDone(); return; }
   if(auroraTtsAudio){ try{ auroraTtsAudio.pause(); }catch(e){} auroraTtsAudio=null; }
-  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  if(window.speechSynthesis){ try{ window.speechSynthesis.cancel(); window.speechSynthesis.resume(); }catch(e){} }
   if(auroraSpeakPulse){ clearInterval(auroraSpeakPulse); auroraSpeakPulse=null; }
   auroraSpeaking=true;
   if(orb) orb.classList.add('speaking');
@@ -7922,34 +7949,39 @@ function speakAurora(text, onDone){
     syncAuroraControlsUI();
     if(onDone) onDone();
   };
-  _playCloudTTS(text, finish).then(usedCloud=>{
-    if(usedCloud || !auroraSpeaking) return;
-    _voicesReady().then(()=>{
-      const gender = state.voiceGender || 'female';
-      const style = state.voiceStyle || 'sweet';
-      const voice = pickVoice(gender, style);
-      const prosody = VOICE_STYLE_PROSODY[style] || VOICE_STYLE_PROSODY.sweet;
-      const clean = String(text||'').replace(/\s+—\s+/g, ', ').replace(/;/g, '. ').trim();
-      const chunks = (clean.match(/[^.!?]+[.!?]*/g) || [clean]).map(s=>s.trim()).filter(Boolean);
-      let idx = 0;
-      const speakNext = ()=>{
-        if(!auroraSpeaking || idx >= chunks.length){ finish(); return; }
-        const utter = new SpeechSynthesisUtterance(chunks[idx++]);
-        if(voice) utter.voice = voice;
-        utter.rate = prosody.rate;
-        utter.pitch = 1.0;
-        utter.volume = prosody.volume;
-        utter.onend = ()=>{
-          if(!auroraSpeaking) return;
-          if(idx >= chunks.length) finish();
-          else setTimeout(speakNext, 90);
-        };
-        utter.onerror = finish;
-        window.speechSynthesis.speak(utter);
+  const speakBrowserSync = ()=>{
+    const gender = state.voiceGender || 'female';
+    const style = state.voiceStyle || 'sweet';
+    const voice = pickVoice(gender, style);
+    const prosody = VOICE_STYLE_PROSODY[style] || VOICE_STYLE_PROSODY.sweet;
+    const clean = String(text||'').replace(/\s+—\s+/g, ', ').replace(/;/g, '. ').trim();
+    const chunks = (clean.match(/[^.!?]+[.!?]*/g) || [clean]).map(s=>s.trim()).filter(Boolean);
+    if(!chunks.length){ finish(); return; }
+    let idx = 0;
+    const speakNext = ()=>{
+      if(!auroraSpeaking || idx >= chunks.length){ finish(); return; }
+      const utter = new SpeechSynthesisUtterance(chunks[idx++]);
+      if(voice) utter.voice = voice;
+      utter.rate = prosody.rate;
+      utter.pitch = 1.0;
+      utter.volume = prosody.volume;
+      utter.onend = ()=>{
+        if(!auroraSpeaking) return;
+        if(idx >= chunks.length) finish();
+        else setTimeout(speakNext, 80);
       };
-      speakNext();
+      utter.onerror = finish;
+      try{ window.speechSynthesis.resume(); window.speechSynthesis.speak(utter); }catch(e){ finish(); }
+    };
+    speakNext();
+  };
+  if(state.ttsApiKey && state.ttsProvider && state.ttsProvider !== 'browser'){
+    _playCloudTTS(text, finish).then(usedCloud=>{
+      if(!usedCloud && auroraSpeaking) speakBrowserSync();
     });
-  });
+  } else {
+    speakBrowserSync();
+  }
 }
 
 /* ---------- Smart Focus engine ---------- */
@@ -11507,12 +11539,32 @@ window.triggerPwaInstall = async function(){
   };
 
   // Consent-Based App Updates
+  const CURRENT_APP_VER = '2.4.0';
+  const BUILTIN_UPDATES = [
+    { version: '2.4.0', title: 'Modular Settings, Security & Audio Fixes', summary: 'Separated Settings into 7 focused pages, added XChaCha20 device encryption, 2FA QR, Device Lock, Push Notifications, and fixed Music & Voice audio.' },
+    { version: '2.3.0', title: 'iPhone Safe-Area & Glowing Splash Screen', summary: 'Fixed mobile KPI grid alignment, added theme-aware 0–100% splash screen, and instant session restore.' },
+    { version: '2.2.0', title: 'Command Center Sync & Telegram Bot', summary: 'Connected in-app Help Desk, Telegram quick logging, and Install APK / PWA controls.' }
+  ];
+  function renderRecentUpdates(rows){
+    const box = document.getElementById('recentUpdatesHistory'); if(!box) return;
+    const list = (rows && rows.length ? rows : BUILTIN_UPDATES).slice(0, 3);
+    box.innerHTML = list.map(u => `
+      <div style="padding:12px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);font-size:12.5px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+          <strong>${escHtml(u.title || 'App Update')}</strong>
+          <span class="tag" style="background:var(--mint);color:#111;">v${escHtml(u.version || CURRENT_APP_VER)}</span>
+        </div>
+        <div style="color:var(--ht-muted);">${escHtml(u.summary || 'Bug fixes and app improvements.')}</div>
+      </div>`).join('');
+  }
+  renderRecentUpdates([]);
+
   window.checkAuroraAppUpdates = async function(forceShow){
     if(!sb) return;
     try{
       const [cfgRes, upRes] = await Promise.all([
         sb.from('app_config').select('telegram_bot_username,telegram_enabled,latest_app_version,maintenance_mode,maintenance_message,apk_enabled,apk_url,apk_version').eq('id',1).maybeSingle(),
-        sb.from('app_updates').select('version,title,summary,highlights').eq('is_published',true).order('created_at',{ascending:false}).limit(1).maybeSingle()
+        sb.from('app_updates').select('version,title,summary,highlights').eq('is_published',true).order('created_at',{ascending:false}).limit(3)
       ]);
       if(cfgRes.data){
         const cfg = cfgRes.data;
@@ -11524,12 +11576,14 @@ window.triggerPwaInstall = async function(){
           else { apkBtn.style.display = 'none'; }
         }
       }
-      if(upRes.data){
-        const u = upRes.data;
-        latestVer = u.version || '';
+      const updatesList = upRes.data || [];
+      renderRecentUpdates(updatesList);
+      if(updatesList.length){
+        const u = updatesList[0];
+        latestVer = u.version || CURRENT_APP_VER;
         const seen = localStorage.getItem('aurora_seen_version') || '';
         const hl = Array.isArray(u.highlights) ? u.highlights : [];
-        document.getElementById('appUpdateVersionTag').textContent = latestVer !== seen ? `Update v${latestVer} Available` : `v${latestVer} Installed`;
+        document.getElementById('appUpdateVersionTag').textContent = latestVer !== seen ? `v${latestVer} Available (Current: v${CURRENT_APP_VER})` : `v${latestVer} Installed`;
         document.getElementById('appUpdateGist').textContent = u.summary || 'Bug fixes and app improvements.';
         document.getElementById('appUpdateSettingsList').innerHTML = hl.map(x => `<li>${escHtml(x)}</li>`).join('');
         document.getElementById('appUpdateNowBtn').style.display = (latestVer && latestVer !== seen) ? 'inline-flex' : 'none';
@@ -11541,14 +11595,14 @@ window.triggerPwaInstall = async function(){
           document.getElementById('auroraUpdateModal').style.display = 'flex';
         }
       } else if(forceShow){
-        toast('You are on the latest version of Aurora.');
+        toast(`You are on v${CURRENT_APP_VER} (latest).`);
       }
     }catch(e){}
   };
   window.goToUpdateSettings = function(){
     document.getElementById('auroraUpdateModal').style.display = 'none';
     goTo('settings');
-    setSettingsTab('help');
+    setSettingsTab('updates');
     document.getElementById('appUpdatesPanel')?.scrollIntoView({ behavior:'smooth', block:'center' });
   };
   window.applyAuroraUpdateNow = async function(){
