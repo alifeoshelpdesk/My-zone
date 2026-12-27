@@ -4203,7 +4203,7 @@
   </div>
 </div>
 
-<div id="toastBox" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font-weight:600;font-size:13.5px;padding:13px 22px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:200;opacity:0;pointer-events:none;transition:all .25s ease;"></div>
+<div id="toastBox" style="position:fixed;bottom:max(24px,calc(16px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);border:2px solid var(--bg);font-weight:700;font-size:13.5px;padding:12px 22px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.32);z-index:2147483647;opacity:0;pointer-events:none;transition:all .25s ease;max-width:calc(100vw - 32px);text-align:center;"></div>
 
 <!-- ============ HABIT ADD / EDIT DIALOG ============ -->
 <dialog id="htHabitDialog" aria-labelledby="htDialogTitle">
@@ -9500,87 +9500,116 @@ function toggleSettingsCustomQuestion(){
   document.getElementById('secqCustomField').style.display = document.getElementById('secqQuestion').value === '__custom__' ? 'block' : 'none';
 }
 function renderAccountSettings(){
-  const account = getCurrentAccount(); if(!account) return;
+  const account = getCurrentAccount();
   const tag = document.getElementById('acctUsernameTag');
-  if(tag) tag.textContent = '@' + (account.username || 'user');
-  const un = document.getElementById('acctUsernameInput'); if(un) un.value = account.username || '';
-  const fn = document.getElementById('acctFullNameInput'); if(fn) fn.value = account.fullName || '';
-  const em = document.getElementById('acctEmailInput'); if(em) em.value = account.email || (sbUser && sbUser.email) || '';
-  const ag = document.getElementById('acctAgeCategorySelect'); if(ag) ag.value = account.ageCategory || localStorage.getItem('aurora_age_category') || '';
-  const ws = document.getElementById('acctWhySeekInput'); if(ws) ws.value = account.whySeek || '';
-  const pp = document.getElementById('acctPurposeInput'); if(pp) pp.value = account.purpose || '';
-  const gl = document.getElementById('acctGoalInput'); if(gl) gl.value = account.goal || '';
+  const un = document.getElementById('acctUsernameInput');
+  const fn = document.getElementById('acctFullNameInput');
+  const em = document.getElementById('acctEmailInput');
+  const ag = document.getElementById('acctAgeCategorySelect');
+  const ws = document.getElementById('acctWhySeekInput');
+  const pp = document.getElementById('acctPurposeInput');
+  const gl = document.getElementById('acctGoalInput');
+  if(account){
+    if(tag) tag.textContent = '@' + (account.username || 'user');
+    if(un) un.value = account.username || '';
+    if(fn) fn.value = account.fullName || '';
+    if(em) em.value = account.email || (sbUser && sbUser.email) || '';
+    if(ag) ag.value = account.ageCategory || localStorage.getItem('aurora_age_category') || '';
+    if(ws) ws.value = account.whySeek || '';
+    if(pp) pp.value = account.purpose || '';
+    if(gl) gl.value = account.goal || '';
+  } else if(sbUser){
+    if(em) em.value = sbUser.email || '';
+    if(ag) ag.value = localStorage.getItem('aurora_age_category') || '';
+  }
   if(sb && sbUser){
-    sb.from('profiles').select('full_name,username,age_category').eq('id', sbUser.id).maybeSingle().then(({data})=>{
+    sb.from('profiles').select('full_name,username,age_category,why_seek,purpose,goal').eq('id', sbUser.id).maybeSingle().then(({data})=>{
       if(!data) return;
       if(fn && data.full_name) fn.value = data.full_name;
       if(un && data.username){ un.value = data.username; if(tag) tag.textContent = '@' + data.username; }
       if(ag && data.age_category) ag.value = data.age_category;
+      if(ws && data.why_seek) ws.value = data.why_seek;
+      if(pp && data.purpose) pp.value = data.purpose;
+      if(gl && data.goal) gl.value = data.goal;
     }).catch(()=>{});
   }
   const qSelect = document.getElementById('secqQuestion');
-  const presetValues = Array.from(qSelect.options).map(o=>o.value);
-  if(presetValues.includes(account.securityQuestion)){
-    qSelect.value = account.securityQuestion;
-    document.getElementById('secqCustomField').style.display = 'none';
-  } else {
-    qSelect.value = '__custom__';
-    document.getElementById('secqCustomField').style.display = 'block';
-    document.getElementById('secqCustomQuestion').value = account.securityQuestion || '';
+  if(qSelect){
+    const sq = (account && account.securityQuestion) || localStorage.getItem('aurora_secq_question') || '';
+    const presetValues = Array.from(qSelect.options).map(o=>o.value);
+    if(!sq || presetValues.includes(sq)){
+      if(sq) qSelect.value = sq;
+      document.getElementById('secqCustomField').style.display = 'none';
+    } else {
+      qSelect.value = '__custom__';
+      document.getElementById('secqCustomField').style.display = 'block';
+      document.getElementById('secqCustomQuestion').value = sq;
+    }
   }
-  document.getElementById('secqAnswer').value = '';
+  const ans = document.getElementById('secqAnswer'); if(ans) ans.value = '';
 }
 async function saveAccountProfile(){
   const errEl = document.getElementById('acctProfileError'), okEl = document.getElementById('acctProfileSuccess');
   errEl.classList.remove('show'); okEl.classList.remove('show');
-  const account = getCurrentAccount(); if(!account) return;
+  const account = getCurrentAccount();
   const fullName = document.getElementById('acctFullNameInput').value.trim();
-  const newUsername = (document.getElementById('acctUsernameInput')?.value || account.username || '').trim().replace(/^@/,'');
+  const newUsername = (document.getElementById('acctUsernameInput')?.value || (account && account.username) || (sbUser && sbUser.email ? sbUser.email.split('@')[0] : '') || 'user').trim().replace(/^@/,'');
   const ageCategory = document.getElementById('acctAgeCategorySelect')?.value || '';
   const whySeek = document.getElementById('acctWhySeekInput').value.trim();
   const purpose = document.getElementById('acctPurposeInput').value.trim();
   const goal = document.getElementById('acctGoalInput').value.trim();
-  if(!fullName){ errEl.textContent = 'Full name cannot be empty.'; errEl.classList.add('show'); return; }
-  if(!newUsername){ errEl.textContent = 'Username cannot be empty.'; errEl.classList.add('show'); return; }
+  if(!fullName){ errEl.textContent = 'Full name cannot be empty.'; errEl.classList.add('show'); toast('Full name cannot be empty.'); return; }
+  if(!newUsername){ errEl.textContent = 'Username cannot be empty.'; errEl.classList.add('show'); toast('Username cannot be empty.'); return; }
   localStorage.setItem('aurora_age_category', ageCategory);
-  const accounts = loadAccounts();
-  if(newUsername !== account.username && accounts.some(a => a.username.toLowerCase() === newUsername.toLowerCase())){
-    errEl.textContent = 'That username is already taken.'; errEl.classList.add('show'); return;
-  }
-  const idx = accounts.findIndex(a => a.username === account.username);
-  if(idx > -1){
-    accounts[idx] = { ...accounts[idx], fullName, username: newUsername, ageCategory, whySeek, purpose, goal };
-    saveAccounts(accounts);
-    if(newUsername !== account.username) setSession(newUsername);
+  if(account){
+    const accounts = loadAccounts();
+    if(newUsername !== account.username && accounts.some(a => a.username.toLowerCase() === newUsername.toLowerCase())){
+      errEl.textContent = 'That username is already taken.'; errEl.classList.add('show'); toast('Username already taken.'); return;
+    }
+    const idx = accounts.findIndex(a => a.username === account.username);
+    if(idx > -1){
+      accounts[idx] = { ...accounts[idx], fullName, username: newUsername, ageCategory, whySeek, purpose, goal };
+      saveAccounts(accounts);
+      if(newUsername !== account.username) setSession(newUsername);
+    }
   }
   if(sb && sbUser){
-    await sb.from('profiles').update({ full_name: fullName, username: newUsername, age_category: ageCategory }).eq('id', sbUser.id);
+    const { error } = await sb.from('profiles').update({
+      full_name: fullName, username: newUsername, age_category: ageCategory,
+      why_seek: whySeek, purpose, goal
+    }).eq('id', sbUser.id);
+    if(error){ errEl.textContent = error.message; errEl.classList.add('show'); toast(error.message); return; }
   }
   const tag = document.getElementById('acctUsernameTag'); if(tag) tag.textContent = '@' + newUsername;
   const mn = document.getElementById('avatarMenuName'); if(mn) mn.textContent = fullName;
-  okEl.textContent = 'Profile saved.'; okEl.classList.add('show');
-  toast('Account profile updated.');
+  okEl.textContent = 'Profile saved ✓'; okEl.classList.add('show');
+  toast('Profile saved ✓');
 }
-function changeAccountPassword(){
+async function changeAccountPassword(){
   const errEl = document.getElementById('pwChangeError'), okEl = document.getElementById('pwChangeSuccess');
   errEl.classList.remove('show'); okEl.classList.remove('show');
   const cur = document.getElementById('pwCurrent').value;
   const nw = document.getElementById('pwNew').value;
   const cf = document.getElementById('pwConfirm').value;
-  const account = getCurrentAccount(); if(!account) return;
-  if(!cur || !nw || !cf){ errEl.textContent = 'Please fill in all three password fields.'; errEl.classList.add('show'); return; }
-  if(account.password !== cur){ errEl.textContent = 'Current password is incorrect.'; errEl.classList.add('show'); return; }
-  if(nw.length < 6){ errEl.textContent = 'New password must be at least 6 characters.'; errEl.classList.add('show'); return; }
-  if(nw !== cf){ errEl.textContent = 'New passwords do not match.'; errEl.classList.add('show'); return; }
-  const accounts = loadAccounts();
-  const idx = accounts.findIndex(a => a.username === account.username);
-  accounts[idx].password = nw;
-  saveAccounts(accounts);
+  if(!nw || !cf){ errEl.textContent = 'Please enter and confirm your new password.'; errEl.classList.add('show'); toast('Fill in new password fields.'); return; }
+  if(nw.length < 6){ errEl.textContent = 'New password must be at least 6 characters.'; errEl.classList.add('show'); toast('Minimum 6 characters.'); return; }
+  if(nw !== cf){ errEl.textContent = 'New passwords do not match.'; errEl.classList.add('show'); toast('Passwords do not match.'); return; }
+  if(sb && sbUser){
+    const { error } = await sb.auth.updateUser({ password: nw });
+    if(error){ errEl.textContent = error.message; errEl.classList.add('show'); toast(error.message); return; }
+  } else {
+    const account = getCurrentAccount(); if(!account) return;
+    if(!cur || account.password !== cur){ errEl.textContent = 'Current password is incorrect.'; errEl.classList.add('show'); toast('Current password incorrect.'); return; }
+    const accounts = loadAccounts();
+    const idx = accounts.findIndex(a => a.username === account.username);
+    accounts[idx].password = nw;
+    saveAccounts(accounts);
+  }
   document.getElementById('pwCurrent').value = '';
   document.getElementById('pwNew').value = '';
   document.getElementById('pwConfirm').value = '';
-  okEl.textContent = 'Password updated successfully.'; okEl.classList.add('show');
-  toast('Password changed.');
+  okEl.textContent = 'Password updated successfully ✓'; okEl.classList.add('show');
+  toast('Password updated ✓');
 }
 function deleteCurrentAccount(){
   const account = getCurrentAccount(); if(!account) return;
@@ -9605,13 +9634,17 @@ function updateSecurityQuestion(){
   const answer = document.getElementById('secqAnswer').value.trim();
   const question = qSelect === '__custom__' ? customQ : qSelect;
   if(qSelect === '__custom__' && !customQ){ errEl.textContent = 'Please write your custom security question.'; errEl.classList.add('show'); return; }
-  if(!answer){ errEl.textContent = 'Please enter an answer to save.'; errEl.classList.add('show'); return; }
+  if(!answer){ errEl.textContent = 'Please enter an answer to save.'; errEl.classList.add('show'); toast('Please enter a security answer.'); return; }
+  localStorage.setItem('aurora_secq_question', question);
+  localStorage.setItem('aurora_secq_answer', answer.toLowerCase());
   const account = getCurrentAccount(), accounts = loadAccounts();
-  const idx = accounts.findIndex(a=>a.username === account.username);
-  accounts[idx].securityQuestion = question; accounts[idx].securityAnswer = answer.toLowerCase();
-  saveAccounts(accounts);
-  okEl.textContent = 'Security question updated.'; okEl.classList.add('show');
+  if(account){
+    const idx = accounts.findIndex(a=>a.username === account.username);
+    if(idx > -1){ accounts[idx].securityQuestion = question; accounts[idx].securityAnswer = answer.toLowerCase(); saveAccounts(accounts); }
+  }
+  okEl.textContent = 'Security question saved ✓'; okEl.classList.add('show');
   document.getElementById('secqAnswer').value = '';
+  toast('Security question saved ✓');
 }
 
 /* ---------- Notifications ---------- */
@@ -10973,6 +11006,7 @@ window.triggerPwaInstall = async function(){
     localStorage.setItem('aurora_read_'+flag, next ? 'true' : 'false');
     if(window.auroraReadApply) window.auroraReadApply();
     syncReadUI();
+    toast('Saved ✓');
   };
   window.toggleAuroraDeviceTheme = function(){
     const next = localStorage.getItem('aurora_device_theme') !== '1';
