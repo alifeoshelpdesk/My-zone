@@ -969,9 +969,9 @@
     body[data-mobile-dock="pill"] .mobile-nav a span,
     body[data-mobile-dock="bar"] .mobile-nav a span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
     body[data-mobile-dock="pill"] .mobile-nav a.active,
-    body[data-mobile-dock="bar"] .mobile-nav a.active{background:var(--ink);color:var(--bg);box-shadow:0 4px 12px rgba(17,17,22,0.16);}
+    body[data-mobile-dock="bar"] .mobile-nav a.active{background:rgba(17,17,22,0.09);color:var(--ink);font-weight:800;box-shadow:inset 0 0 0 1.5px rgba(17,17,22,0.16);}
     body.theme-dark[data-mobile-dock="pill"] .mobile-nav a.active,
-    body.theme-dark[data-mobile-dock="bar"] .mobile-nav a.active{background:#fff;color:#08080A;box-shadow:0 4px 12px rgba(0,0,0,0.32);}
+    body.theme-dark[data-mobile-dock="bar"] .mobile-nav a.active{background:rgba(255,255,255,0.16);color:#ffffff;font-weight:800;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.28);}
     .mnav-more-btn{display:none !important;}
     body[data-mobile-dock="pill"] .mnav-more-btn,
     body[data-mobile-dock="bar"] .mnav-more-btn{display:inline-flex !important;}
@@ -12114,7 +12114,7 @@ window.triggerPwaInstall = async function(){
     }
     const { error } = await sb.from('support_messages').insert({
       user_id: sbUser.id, sender_email: sbUser.email, sender_name: state.name || sbUser.email,
-      source: 'app', subject: subj || 'In-App Support', message: msg, status: 'open',
+      source: 'app', subject: subj || 'In-App Support', message: msg, status: 'waiting',
       attachment_name: attName, attachment_data: attData
     });
     if(error){ toast(error.message); return; }
