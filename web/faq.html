@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F5F2">
 <title>FAQ — Aurora Life OS</title>
-<meta name="description" content="Frequently asked questions about Aurora Life OS, cloud sync, offline PWA usage, Telegram logging, and plans.">
+<meta name="description" content="Frequently asked questions about Aurora Life OS: 13 header widgets, liquid mobile dock, AI voice, 8 music tracks, Telegram bot, privacy, and consent-based updates.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,32 +18,92 @@
     <div id="siteNavSlot"></div>
 
     <div class="page-hero">
-      <div class="pill"><span class="pill-dot"></span><span>Quick Answers</span></div>
+      <div class="pill"><span class="pill-dot"></span><span>Quick Answers • Updated for v5.2.2</span></div>
       <h1>Frequently Asked Questions</h1>
-      <p>Everything you need to know about getting started with Aurora Life OS.</p>
+      <p>Search or filter below to learn how Aurora's widgets, docks, AI voice, security locks, and Telegram sync work.</p>
     </div>
 
-    <section class="card">
-      <details class="faq-item" open>
-        <summary>Is my data private and backed up?</summary>
-        <p>Yes. Your workspace runs locally for instant speed and syncs securely to your private Supabase account protected by Row Level Security.</p>
+    <div style="display:grid;gap:12px;margin-bottom:18px;">
+      <input id="faqSearch" type="search" placeholder="Search questions (e.g. widgets, music, PIN, Telegram, updates)..." style="margin-bottom:0;">
+      <div class="filter-bar" id="faqFilters" style="margin-bottom:0;">
+        <button class="filter-btn active" type="button" data-fcat="all">All</button>
+        <button class="filter-btn" type="button" data-fcat="widgets">Widgets &amp; Docks</button>
+        <button class="filter-btn" type="button" data-fcat="audio">AI Voice &amp; Music</button>
+        <button class="filter-btn" type="button" data-fcat="security">Privacy &amp; Locks</button>
+        <button class="filter-btn" type="button" data-fcat="sync">Updates &amp; Telegram</button>
+      </div>
+    </div>
+
+    <section class="card" id="faqList">
+      <details class="faq-item" data-fcat="widgets" open>
+        <summary>How do the 13 Desktop Header Widgets work?</summary>
+        <p>In Settings → Preferences &amp; Formats, choose up to 6 of the 13 animated 3D widgets (including Pixel Night, Eye Rest, Box Breath, Daily Mantra, 25m Sprint, and Live Clock). Hovering any widget shows a Neo-Brutalist insight card that disappears automatically when your cursor leaves; clicking activates its live function.</p>
       </details>
-      <details class="faq-item">
-        <summary>Can I use Aurora offline?</summary>
-        <p>Yes. Aurora Life OS is an installable PWA with service-worker caching, and syncs automatically when you reconnect.</p>
+      <details class="faq-item" data-fcat="widgets">
+        <summary>Why are header widgets desktop-only while mobile uses the 5-icon Liquid Dock?</summary>
+        <p>Desktop headers have wide horizontal space for 6 animated 3D widgets alongside your title. On mobile, Aurora switches to a clean 5-icon dock with a glossy black liquid drag highlight so navigation stays spacious and thumb-friendly.</p>
       </details>
-      <details class="faq-item">
-        <summary>How does Telegram logging work?</summary>
-        <p>Link your Telegram account from Settings using your one-time code, then send <code>/habit</code>, <code>/capture</code>, or <code>/win</code> anytime.</p>
+      <details class="faq-item" data-fcat="audio">
+        <summary>Can I customize the Northern Lights AI Voice welcome message?</summary>
+        <p>Yes! Under Settings, you can select natural-sounding voice profiles and type your own custom AI welcome greeting that Aurora speaks when you start your session.</p>
       </details>
-      <details class="faq-item">
-        <summary>Can I switch between Light and Dark themes?</summary>
-        <p>Yes! Both the marketing site and Aurora Life OS support instant Light and Dark theme switching, plus Minimal mode inside the app.</p>
+      <details class="faq-item" data-fcat="audio">
+        <summary>What kind of music is in Focus Music Studio?</summary>
+        <p>Focus Music Studio includes 8 uplifting harmonic instrumental tracks designed for calm deep work, plus support for playing your own custom MP3s.</p>
       </details>
+      <details class="faq-item" data-fcat="security">
+        <summary>Is my data private, encrypted, and backed up?</summary>
+        <p>Yes. Aurora supports XChaCha20-Poly1305 local encryption, 2FA Authenticator QR, Desktop PIN Lock, Mobile Passkey/Pattern Lock, and syncs to your private Supabase account protected by Row Level Security (<code>auth.uid()</code>).</p>
+      </details>
+      <details class="faq-item" data-fcat="security">
+        <summary>How does Desktop PIN Lock behave once I set a PIN?</summary>
+        <p>Once your Desktop PIN is set, the PIN input field hides automatically and is replaced by a clean <strong>Remove PIN</strong> button—only showing the setup field again if you remove your PIN. Desktop PIN Lock is exclusive to laptop/desktop views.</p>
+      </details>
+      <details class="faq-item" data-fcat="sync">
+        <summary>Will Aurora auto-update and interrupt me while I'm working?</summary>
+        <p>Never. Aurora uses consent-based updates: the Service Worker serves your current version cache-first until a new build is detected, then shows a popup where you choose <strong>Update Now &amp; Refresh</strong> or <strong>Later</strong>.</p>
+      </details>
+      <details class="faq-item" data-fcat="sync">
+        <summary>How does Telegram Quick Logging work?</summary>
+        <p>Open Settings → Telegram Quick Logging inside the app, generate a one-time link code, and send <code>/link &lt;code&gt;</code> to the Aurora bot. Then log anytime with <code>/habit</code>, <code>/idea</code>, <code>/capture</code>, or <code>/win</code>.</p>
+      </details>
+      <details class="faq-item" data-fcat="sync">
+        <summary>Where do I see replies to my Help Desk messages?</summary>
+        <p>Open Settings → Help Desk inside Aurora. Tap any message in your sent trail to open a chat thread popup showing both your outgoing message and the incoming reply from the team.</p>
+      </details>
+      <details class="faq-item" data-fcat="widgets">
+        <summary>Can I export all my data or use Aurora offline?</summary>
+        <p>Yes to both. Aurora is an installable offline PWA and lets you export your entire workspace as JSON, restore backups, or reset anytime from Settings.</p>
+      </details>
+    </section>
+
+    <section class="cta-box">
+      <div><h2 style="font-size:26px;margin-bottom:4px;">Still have a question?</h2><p style="margin:0;">Reach our Help Desk directly from the Contact Hub.</p></div>
+      <a class="btn" style="background:#111;color:#fff;" href="./contact.html">Contact Help Desk →</a>
     </section>
 
     <div id="siteFooterSlot"></div>
   </div>
 <script src="./assets/site.js"></script>
+<script>
+let activeCat = 'all';
+function filterFaqs(){
+  const q = (document.getElementById('faqSearch').value || '').toLowerCase().trim();
+  document.querySelectorAll('#faqList .faq-item').forEach(item => {
+    const catOk = activeCat === 'all' || item.dataset.fcat === activeCat;
+    const textOk = !q || item.textContent.toLowerCase().includes(q);
+    item.style.display = (catOk && textOk) ? '' : 'none';
+  });
+}
+document.getElementById('faqSearch').addEventListener('input', filterFaqs);
+document.querySelectorAll('#faqFilters .filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#faqFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.fcat;
+    filterFaqs();
+  });
+});
+</script>
 </body>
 </html>
