@@ -2538,7 +2538,9 @@
   /* Table */
   .ins-table-controls{display:flex;gap:10px;align-items:center;}
   .ins-table-controls input{border:2.5px solid var(--ink);border-radius:10px;padding:7px 12px;font-size:12.5px;outline:none;min-width:220px;background:var(--card-bg);color:var(--ink);}
-  .ins-table-wrap{max-height:420px;overflow-y:auto;border:2px solid var(--ink);border-radius:12px;}
+  .ins-table-wrap{max-height:none;overflow-x:auto;overflow-y:visible;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:2px solid var(--ink);border-radius:12px;}
+  .ins-scroll-hint{display:none;font-size:11px;font-weight:700;color:var(--ht-muted);margin-bottom:6px;text-align:right;}
+  @media (max-width:780px){.ins-scroll-hint{display:block;}.ins-table{min-width:560px;}}
   .ins-table{width:100%;border-collapse:collapse;font-size:12.5px;}
   .ins-table thead th{position:sticky;top:0;background:var(--card-bg);text-align:left;padding:10px 12px;font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;color:#888;cursor:pointer;user-select:none;border-bottom:2px solid var(--ink);z-index:1;}
   .ins-table thead th:hover{color:var(--ink);}
@@ -3685,6 +3687,7 @@
             <button class="btn" id="insClearFilter" style="display:none;">✕ Clear filter</button>
           </div>
         </div>
+        <div class="ins-scroll-hint">Swipe → to view all columns</div>
         <div class="ins-table-wrap">
           <table class="ins-table" id="insTable">
             <thead>
@@ -6657,35 +6660,43 @@ const MUSIC_TRACK_ICONS = {
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
 };
 const MUSIC_TRACKS = [
-  { id:'nature', title:'Sunrise Horizon', artist:'Warm uplifting maj9 pad · Breeze', color:'#5BE7A9', icon:'leaf',
+  { id:'nature', title:'Sunrise Horizon', artist:'Uplifting instrumental · Bright', color:'#5BE7A9', icon:'leaf',
+    url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
     tempo: 78, wave:'triangle', cutoff: 2100, noiseLevel: 0.025, noiseFreq: 620, arp: true,
     chords: [[261.63,329.63,392.00,493.88,587.33],[220.00,261.63,329.63,392.00,493.88],[174.61,220.00,261.63,329.63,392.00],[196.00,246.94,293.66,392.00,440.00]],
     melody: [523.25,659.25,783.99,987.77,783.99,659.25,587.33,783.99] },
-  { id:'pulse', title:'Golden Hour Flow', artist:'Feel-good synth arpeggio · Bright', color:'#FFD93D', icon:'pulse',
+  { id:'pulse', title:'Golden Hour Flow', artist:'Feel-good electronic · Groove', color:'#FFD93D', icon:'pulse',
+    url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
     tempo: 96, wave:'triangle', cutoff: 2400, noiseLevel: 0.01, noiseFreq: 900, arp: true,
     chords: [[261.63,329.63,392.00,493.88],[196.00,246.94,293.66,392.00],[220.00,261.63,329.63,440.00],[174.61,220.00,261.63,349.23]],
     melody: [523.25,659.25,783.99,1046.50,880.00,783.99,659.25,587.33] },
-  { id:'earth', title:'Euphoric Breeze', artist:'Lush cinematic major-7th swell', color:'#9F7AEA', icon:'globe',
+  { id:'earth', title:'Euphoric Breeze', artist:'Melodic uplifting momentum', color:'#9F7AEA', icon:'globe',
+    url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
     tempo: 64, wave:'sine', cutoff: 1850, noiseLevel: 0.018, noiseFreq: 480,
     chords: [[174.61,220.00,261.63,329.63],[196.00,246.94,293.66,392.00],[220.00,261.63,329.63,493.88],[261.63,329.63,392.00,493.88]],
     melody: [659.25,783.99,880.00,783.99,659.25,523.25,587.33,659.25] },
-  { id:'focus', title:'Velvet Lo-Fi', artist:'Warm Rhodes electric piano groove', color:'#FF7B72', icon:'headphones',
+  { id:'focus', title:'Velvet Lo-Fi', artist:'Warm rhythmic focus flow', color:'#FF7B72', icon:'headphones',
+    url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
     tempo: 78, wave:'sine', cutoff: 1650, noiseLevel: 0.015, noiseFreq: 1600, rhodes: true,
     chords: [[174.61,220.00,261.63,329.63,392.00],[196.00,246.94,293.66,349.23,440.00],[164.81,196.00,246.94,293.66,392.00],[220.00,261.63,329.63,392.00,493.88]],
     melody: [523.25,587.33,659.25,783.99,659.25,587.33,523.25,440.00] },
-  { id:'peace', title:'Crystal Clarity', artist:'Harmonic chimes · Elevated calm', color:'#2DD4BF', icon:'spark',
+  { id:'peace', title:'Crystal Clarity', artist:'Elevated harmonic calm', color:'#2DD4BF', icon:'spark',
+    url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
     tempo: 56, wave:'sine', cutoff: 2000, noiseLevel: 0.012, noiseFreq: 520, bowl: true,
     chords: [[261.63,329.63,392.00,493.88],[196.00,293.66,392.00,493.88],[174.61,261.63,349.23,440.00],[220.00,329.63,392.00,493.88]],
     melody: [523.25,659.25,783.99,880.00,783.99,659.25] },
-  { id:'jazz', title:'Sunny Cafe Jazz', artist:'Feel-good ii–V–I Rhodes bounce', color:'#F472B6', icon:'disc',
+  { id:'jazz', title:'Sunny Cafe Jazz', artist:'Feel-good upbeat groove', color:'#F472B6', icon:'disc',
+    url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
     tempo: 84, wave:'triangle', cutoff: 1750, noiseLevel: 0.012, noiseFreq: 1400, rhodes: true,
     chords: [[146.83,174.61,220.00,261.63,329.63],[196.00,246.94,293.66,349.23,440.00],[130.81,164.81,196.00,246.94,293.66],[220.00,261.63,329.63,392.00,493.88]],
     melody: [523.25,659.25,587.33,523.25,440.00,523.25,659.25,783.99] },
-  { id:'rain', title:'Morning Dew', artist:'Gentle mist · Bright fifths', color:'#59C3FF', icon:'rain',
+  { id:'rain', title:'Morning Dew', artist:'Bright atmospheric drift', color:'#59C3FF', icon:'rain',
+    url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
     tempo: 62, wave:'sine', cutoff: 1500, noiseLevel: 0.04, noiseFreq: 720,
     chords: [[196.00,293.66,392.00,493.88],[174.61,261.63,349.23,440.00],[130.81,196.00,261.63,329.63],[196.00,246.94,293.66,392.00]],
     melody: [587.33,659.25,523.25,587.33,440.00,523.25] },
-  { id:'midnight', title:'Starlight Drift', artist:'Warm night synth · Deep focus', color:'#818CF8', icon:'moon',
+  { id:'midnight', title:'Starlight Drift', artist:'Deep evening focus', color:'#818CF8', icon:'moon',
+    url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
     tempo: 58, wave:'sine', cutoff: 1200, noiseLevel: 0.03, noiseFreq: 420,
     chords: [[146.83,220.00,261.63,329.63],[174.61,220.00,261.63,329.63],[130.81,196.00,246.94,329.63],[196.00,246.94,293.66,392.00]],
     melody: [440.00,523.25,587.33,523.25,440.00,392.00] },
@@ -6723,6 +6734,7 @@ function ensureMusicCtx(){
   }catch(e){}
 }
 function stopCustomAudio(){
+  if(musicAudioStream) musicAudioStream.volume = musicVolume;
   const a = document.getElementById('musicCustomAudio');
   if(a){ a.pause(); a.currentTime = 0; }
   musicCustomPlaying = false;
@@ -6735,6 +6747,7 @@ function loadCustomMusicFile(input){
   if(musicCustomUrl){ try{ URL.revokeObjectURL(musicCustomUrl); }catch(e){} }
   musicCustomUrl = URL.createObjectURL(file);
   musicCustomName = file.name.replace(/\.[^/.]+$/, '');
+  if(musicAudioStream) musicAudioStream.volume = musicVolume;
   const a = document.getElementById('musicCustomAudio');
   if(a){
     a.src = musicCustomUrl;
@@ -6859,15 +6872,27 @@ function playMusicNote(freq, track, dur, gainMul){
     over.start(now); over.stop(now + dur * 0.7);
   }
 }
+let musicAudioStream = null;
 async function startTrack(idx){
-  ensureMusicCtx();
-  if(musicCtx && musicCtx.state === 'suspended'){ try{ await musicCtx.resume(); }catch(e){} }
   stopCustomAudio();
   stopMusicNodes();
+  if(musicAudioStream){ try{ musicAudioStream.pause(); musicAudioStream.src = ''; }catch(e){} musicAudioStream = null; }
   const track = MUSIC_TRACKS[idx];
   if(!track) return;
   musicPlayingIdx = idx;
   musicStep = 0;
+  if(track.url){
+    try{
+      musicAudioStream = new Audio(track.url);
+      musicAudioStream.loop = true;
+      musicAudioStream.volume = musicVolume;
+      musicAudioStream.play().catch(()=>{});
+      updateMusicUI();
+      return;
+    }catch(e){}
+  }
+  ensureMusicCtx();
+  if(musicCtx && musicCtx.state === 'suspended'){ try{ await musicCtx.resume(); }catch(e){} }
   if(track.noiseLevel) createNoiseLoop(track);
   const beatMs = Math.round(60000 / (track.tempo || 72));
   const beatSec = beatMs / 1000;
@@ -6906,6 +6931,7 @@ async function startTrack(idx){
   updateMusicUI();
 }
 function stopMusic(){
+  if(musicAudioStream){ try{ musicAudioStream.pause(); musicAudioStream.src = ''; }catch(e){} musicAudioStream = null; }
   stopMusicNodes();
   stopCustomAudio();
   musicPlayingIdx = null;
@@ -6933,6 +6959,7 @@ function setMusicVolume(v){
   const lbl = document.getElementById('musicVolPct');
   if(lbl) lbl.textContent = Math.round(musicVolume * 100) + '%';
   if(musicMaster && musicCtx) musicMaster.gain.setTargetAtTime(musicVolume * 1.65, musicCtx.currentTime, 0.05);
+  if(musicAudioStream) musicAudioStream.volume = musicVolume;
   const a = document.getElementById('musicCustomAudio');
   if(a) a.volume = musicVolume;
 }
