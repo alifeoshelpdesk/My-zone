@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F5F2">
 <title>Pricing &amp; Packs — Aurora Life OS</title>
-<meta name="description" content="Compare Aurora Life OS packs and pricing. Start free or upgrade to Aurora Pro or Lifetime Founder.">
+<meta name="description" content="Compare Aurora Life OS packs and pricing. Start free or upgrade to Aurora Pro or Lifetime Founder with 18 full modules.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,13 +18,55 @@
     <div id="siteNavSlot"></div>
 
     <div class="page-hero">
-      <div class="pill"><span class="pill-dot"></span><span>Simple, Transparent Packs</span></div>
-      <h1>Plans &amp; Pricing</h1>
-      <p>Start free with full local control, or upgrade to unlock Northern Lights AI Voice and Telegram Bot logging.</p>
+      <div class="pill"><span class="pill-dot"></span><span>Simple, Transparent Packs • Zero Hidden Renewals</span></div>
+      <h1>Choose Your Mission Control Pack</h1>
+      <p>Start free with full local encryption and core daily tracking, or unlock Northern Lights AI Voice, 13 Header Widgets, 8 Focus Tracks, and Telegram Bot logging.</p>
     </div>
 
     <section class="grid-3" id="plansGrid">
-      <div class="card"><p style="color:var(--muted);">Loading plans...</p></div>
+      <div class="card"><p style="color:var(--muted);">Loading live packs from Aurora...</p></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Full Capability Breakdown</span>
+          <h2>Compare Every Module Side-by-Side</h2>
+          <p>Every plan includes local-first speed, Light/Dark/Neo-Brutalist themes, and full JSON export.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Module / Capability</th>
+              <th>Starter (Free)</th>
+              <th>Aurora Pro</th>
+              <th>Lifetime Founder</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Action-First Dashboard &amp; Top 3 Focus</strong></td><td>✓ Included</td><td>✓ Included</td><td>✓ Included</td></tr>
+            <tr><td><strong>13 Animated 3D Header Widgets (Pin up to 6)</strong></td><td>3 Slots</td><td>✓ All 6 Slots</td><td>✓ All 6 Slots</td></tr>
+            <tr><td><strong>4 PC Docks + Mobile Glossy Liquid Dock</strong></td><td>✓ Included</td><td>✓ Included</td><td>✓ Included</td></tr>
+            <tr><td><strong>Northern Lights AI Voice + Custom Welcome</strong></td><td>Preview</td><td>✓ Full Access</td><td>✓ Full Access</td></tr>
+            <tr><td><strong>Focus Music Studio (8 Harmonic Tracks)</strong></td><td>2 Tracks</td><td>✓ All 8 + MP3</td><td>✓ All 8 + MP3</td></tr>
+            <tr><td><strong>Knowledge Heatmap &amp; 14-Day Charts</strong></td><td>✓ Included</td><td>✓ Included</td><td>✓ Included</td></tr>
+            <tr><td><strong>Telegram Quick Logging (/habit, /idea)</strong></td><td>—</td><td>✓ Unlimited</td><td>✓ Unlimited</td></tr>
+            <tr><td><strong>XChaCha20-Poly1305 + 2FA + PIN/Passkey Locks</strong></td><td>✓ Included</td><td>✓ Included</td><td>✓ Included</td></tr>
+            <tr><td><strong>7-Section Printable Learning Guide PDF</strong></td><td>✓ Included</td><td>✓ Included</td><td>✓ Included</td></tr>
+            <tr><td><strong>Help Desk Two-Way Chat Thread</strong></td><td>Standard Queue</td><td>✓ Priority</td><td>✓ VIP Direct</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="grid-3">
+        <div class="card"><span class="tag" style="background:var(--mint);">Instant Setup</span><h3>Start Free Anytime</h3><p>No credit card required to create an account and test the 30-day sample dataset.</p></div>
+        <div class="card"><span class="tag" style="background:var(--yellow);">Google Pay / UTR</span><h3>Fast Pack Activation</h3><p>Submit your UTR in Account → Billing and track live verification status right inside your dashboard.</p></div>
+        <div class="card"><span class="tag" style="background:var(--blue);">Zero Lock-In</span><h3>Own Your Data Forever</h3><p>Export your complete workspace as JSON anytime—even on the free tier.</p></div>
+      </div>
     </section>
 
     <div id="siteFooterSlot"></div>
@@ -35,7 +77,15 @@
   if (!window.auroraSb) return;
   const { data: plans } = await window.auroraSb.from('plans').select('*').eq('is_active', true).order('sort_order', { ascending: true });
   if (!plans || !plans.length) return;
-  const labels = { voice_ai:'Northern Lights AI Voice', focus_music:'Focus Music Studio', insights:'Insights & Heatmaps', experiments:'Experiments Lab', habits:'Habit Tracker & Streaks', cloud_sync:'Supabase Cloud Sync', telegram_bot:'Telegram Bot Logging' };
+  const labels = {
+    voice_ai:'Northern Lights AI Voice & Custom Welcome',
+    focus_music:'Focus Music Studio (8 Harmonic Tracks)',
+    insights:'Insights Heatmap & 14-Day Charts',
+    experiments:'Experiments Lab & Timeline',
+    habits:'Habit Tracker & Streak Multipliers',
+    cloud_sync:'Supabase Cloud Sync & Backups',
+    telegram_bot:'Telegram Bot Quick Logging'
+  };
   document.getElementById('plansGrid').innerHTML = plans.map(p => {
     const af = p.allowed_features || {};
     const feats = Object.keys(labels).map(k => `<li>${af[k] ? '✓' : '—'} ${labels[k]}</li>`).join('');
