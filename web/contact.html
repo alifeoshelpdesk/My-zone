@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F5F2">
 <title>Contact &amp; Support Hub — Aurora Life OS</title>
-<meta name="description" content="Get fast answers, explore self-help shortcuts, or message the Aurora Life OS Help Desk directly.">
+<meta name="description" content="Get fast answers, explore self-help shortcuts, or message the Aurora Life OS Help Desk directly with full two-way thread tracking.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,9 +27,9 @@
     <div id="siteNavSlot"></div>
 
     <div class="page-hero">
-      <div class="pill"><span class="pill-dot"></span><span>Life OS Help Desk • Direct Routing</span></div>
+      <div class="pill"><span class="pill-dot"></span><span>Life OS Help Desk • Direct Two-Way Routing</span></div>
       <h1>Need a Hand? We've Got You.</h1>
-      <p>Pick a topic below for an instant tip, jump straight back into Aurora, or send a message directly to our Help Desk team.</p>
+      <p>Pick a topic below for an instant tip, preview how in-app Help Desk chat threads work, or send a message directly to our team.</p>
     </div>
 
     <section class="grid-2" style="align-items:start;">
@@ -37,8 +37,8 @@
         <span class="tag" style="background:var(--mint);">Send a Message</span>
         <h2 style="margin-bottom:10px;">Talk to Life OS Help Desk</h2>
         <div class="topic-chips" id="topicChips">
-          <button type="button" class="topic-chip" data-topic="Getting Started" data-tip="New to Aurora? Open Settings → Data & Backup → Restore JSON and load the 30-day sample workspace to explore everything in seconds.">🚀 Getting Started</button>
-          <button type="button" class="topic-chip" data-topic="Google Pay / Billing" data-tip="Submitted a UTR? Check your live order status anytime in Account → Overview & Plan. Most payments are verified within 24 hours.">💳 Billing &amp; UTR</button>
+          <button type="button" class="topic-chip" data-topic="Getting Started" data-tip="New to Aurora? Open Settings → Data &amp; Backup → Restore JSON and load the 30-day sample workspace to explore everything in seconds.">🚀 Getting Started</button>
+          <button type="button" class="topic-chip" data-topic="Google Pay / Billing" data-tip="Submitted a UTR? Check your live order status anytime in Account → Overview &amp; Plan. Most payments are verified within 24 hours.">💳 Billing &amp; UTR</button>
           <button type="button" class="topic-chip" data-topic="Telegram Bot Setup" data-tip="In Aurora App → Settings → Telegram Quick Logging, click Generate Link Code and send /link &lt;code&gt; to the bot.">🤖 Telegram Bot</button>
           <button type="button" class="topic-chip" data-topic="Bug or Feature Idea" data-tip="Tell us what device/browser you're on and what you expected—our team reads every note.">💡 Feature / Bug</button>
         </div>
@@ -58,6 +58,16 @@
 
       <div style="display:grid;gap:18px;">
         <div class="card">
+          <span class="tag" style="background:var(--purple);color:#fff;">In-App Threading</span>
+          <h3 style="margin-bottom:8px;">Outgoing &amp; Incoming Chat Trail</h3>
+          <p style="margin-bottom:10px;">Already signed into Aurora? Message us from <strong>Settings → Help Desk</strong> and tap any ticket in your trail to view a live chat popup with both sides of the conversation:</p>
+          <div class="mock-tg">
+            <div class="mock-bubble me">Outgoing: Can I pin 6 widgets on desktop?</div>
+            <div class="mock-bubble bot">Incoming Reply: Yes! Go to Settings → Preferences and pick up to 6 of the 13 animated 3D widgets.</div>
+          </div>
+        </div>
+
+        <div class="card">
           <span class="tag" style="background:var(--yellow);">Jump Back In</span>
           <h3 style="margin-bottom:10px;">Quick Shortcuts</h3>
           <div style="display:grid;gap:10px;">
@@ -66,12 +76,6 @@
             <a class="quick-link" href="./get-the-app.html"><span>📲 Install on Mac, Windows, iOS &amp; Android</span><span>→</span></a>
             <a class="quick-link" href="./faq.html"><span>❓ Read Frequently Asked Questions</span><span>→</span></a>
           </div>
-        </div>
-
-        <div class="card">
-          <span class="tag" style="background:var(--blue);">Support SLA</span>
-          <h3 style="margin-bottom:6px;">Fast, Human Replies</h3>
-          <p style="margin:0;color:var(--muted);font-size:14px;">Every message submitted here goes straight into the Life OS Help Desk queue. If you're already signed in, you can also message us from <strong>Settings → Help Desk &amp; Updates</strong> inside the app and see replies right there.</p>
         </div>
       </div>
     </section>
@@ -118,8 +122,8 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
   });
   if (error) { st.style.color = '#B91C1C'; st.textContent = error.message; return; }
   st.style.color = '#0D8A57';
-  st.textContent = 'Message sent! Our Life OS Help Desk will reply shortly.';
-  document.getElementById('contactForm').reset();
+  st.textContent = '✓ Sent to Life OS Help Desk! Our team will reply soon.';
+  e.target.reset();
 });
 </script>
 </body>
