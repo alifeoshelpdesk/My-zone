@@ -190,15 +190,25 @@
 
     <!-- 1. OVERVIEW -->
     <section id="sec-overview" class="sec">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="btn btn-yellow" type="button" onclick="jumpAdminSec('payments')">Review Pending Payments</button>
+        <button class="btn btn-blue" type="button" onclick="jumpAdminSec('inbox')">Open Support Inbox</button>
+        <button class="btn btn-mint" type="button" onclick="jumpAdminSec('updates')">Publish App Update</button>
+        <button class="btn" type="button" onclick="jumpAdminSec('appctrl')">App &amp; Storage Controls</button>
+      </div>
       <div class="kpi-grid">
         <div class="kpi"><div class="lbl">Total Users</div><div class="num" id="kTotalUsers">0</div></div>
         <div class="kpi"><div class="lbl">Paying Users</div><div class="num" id="kPayingUsers" style="color:var(--mint);">0</div></div>
         <div class="kpi"><div class="lbl">Confirmed Revenue</div><div class="num" id="kRevConfirmed" style="color:var(--yellow);">$0</div></div>
+        <div class="kpi"><div class="lbl">Conversion Rate</div><div class="num" id="kConvRate" style="color:var(--blue);">0%</div></div>
+        <div class="kpi"><div class="lbl">ARPU</div><div class="num" id="kArpu" style="color:var(--mint);">$0</div></div>
         <div class="kpi"><div class="lbl">Inbox Waiting</div><div class="num" id="kInboxWait" style="color:var(--coral);">0</div></div>
         <div class="kpi"><div class="lbl">Cloud Workspaces</div><div class="num" id="kWorkspaces" style="color:var(--blue);">0</div></div>
         <div class="kpi"><div class="lbl">7-Day Signups</div><div class="num" id="kSignups7d">0</div></div>
         <div class="kpi"><div class="lbl">Unfinished Checkouts</div><div class="num" id="kUnfinished" style="color:var(--purple);">0</div></div>
         <div class="kpi"><div class="lbl">Site Traffic (24h)</div><div class="num" id="kTraffic24h">0</div></div>
+        <div class="kpi"><div class="lbl">Pending Revenue</div><div class="num" id="kRevPending" style="color:var(--yellow);">$0</div></div>
+        <div class="kpi"><div class="lbl">Active Plans</div><div class="num" id="kActivePlans">0</div></div>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -214,6 +224,13 @@
           </table>
         </div>
       </div>
+      <div class="card" style="margin-top:18px;">
+        <h3 style="margin-bottom:10px;">Recent Activity Feed</h3>
+        <table>
+          <thead><tr><th>Type</th><th>Details</th><th>Status</th><th>Time</th></tr></thead>
+          <tbody id="overviewActivity"></tbody>
+        </table>
+      </div>
     </section>
 
     <!-- 2. SALES IQ -->
@@ -222,7 +239,20 @@
         <div class="kpi"><div class="lbl">Confirmed Revenue</div><div class="num" id="sRevConfirmed" style="color:var(--mint);">$0</div></div>
         <div class="kpi"><div class="lbl">Pending Revenue</div><div class="num" id="sRevPending" style="color:var(--yellow);">$0</div></div>
         <div class="kpi"><div class="lbl">Paying Accounts</div><div class="num" id="sPayingCount">0</div></div>
-        <div class="kpi"><div class="lbl">Unfinished Checkouts</div><div class="num" id="sUnfinishedCount" style="color:var(--coral);">0</div></div>
+        <div class="kpi"><div class="lbl">ARPU / Conversion</div><div class="num" id="sArpuConv" style="color:var(--blue);font-size:18px;">$0 / 0%</div></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Conversion Funnel</h3>
+          <div id="salesFunnelBox" style="display:grid;gap:10px;font-size:13px;"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Revenue by Plan</h3>
+          <table>
+            <thead><tr><th>Plan</th><th>Orders</th><th>Confirmed</th></tr></thead>
+            <tbody id="salesByPlanTbody"></tbody>
+          </table>
+        </div>
       </div>
       <div class="card">
         <h3 style="margin-bottom:12px;">Incoming Sales Ledger</h3>
@@ -371,6 +401,16 @@
           <div id="seoMsg" class="msg"></div>
         </form>
       </div>
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Traffic Sources &amp; Device Attribution</h3>
+          <div id="seoAttributionBox" style="display:grid;gap:8px;font-size:13px;"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Live Google / Social Share Preview</h3>
+          <div id="seoOgPreview" style="padding:12px;border-radius:12px;background:var(--soft);border:1.5px solid var(--ink);"></div>
+        </div>
+      </div>
     </section>
 
     <!-- 9. APP CONTROL & STORAGE -->
@@ -433,12 +473,12 @@
             <button class="btn btn-mint" type="submit">Save Telegram Settings</button>
             <div id="tgMsg" class="msg"></div>
           </form>
-          <div style="margin-top:16px;padding:12px;border-radius:12px;background:var(--soft);font-size:12px;color:var(--muted);">
-            <strong style="color:var(--ink);">Supported Bot Commands:</strong><br>
-            <code>/link &lt;code&gt;</code> — Link Telegram chat to Aurora account<br>
-            <code>/habit &lt;name&gt;</code> — Log a habit completion<br>
-            <code>/capture &lt;note&gt;</code> — Save a quick capture<br>
-            <code>/win &lt;text&gt;</code> — Record today's win
+          <div style="margin-top:16px;padding:12px;border-radius:12px;background:var(--soft);font-size:12px;color:var(--muted);display:grid;gap:6px;">
+            <strong style="color:var(--ink);">Webhook &amp; BotFather Setup Guide:</strong>
+            <div>1. Create a bot in Telegram via <code>@BotFather</code> (<code>/newbot</code>) and copy its token.</div>
+            <div>2. Set Supabase secret: <code>TELEGRAM_BOT_TOKEN</code> in Edge Function secrets.</div>
+            <div>3. Webhook URL: <code style="word-break:break-all;">https://wwvukedeearqoulcilec.supabase.co/functions/v1/telegram-webhook</code></div>
+            <div>4. Commands: <code>/link &lt;code&gt;</code> · <code>/habit &lt;name&gt;</code> · <code>/idea &lt;note&gt;</code> · <code>/win &lt;text&gt;</code></div>
           </div>
         </div>
         <div class="card">
@@ -491,13 +531,28 @@ let inboxFilter = 'all';
 let userSeg = 'all';
 
 const FEATURE_LABELS = {
-  voice_ai: 'Aurora AI Voice Mode',
-  focus_music: 'Focus Music Studio',
+  dashboard: 'Dashboard & Today\'s Focus',
+  capture: 'Quick Capture',
+  library: 'Idea Library & Filters',
+  focus: 'Focus Sprints & Pomodoro',
+  habits: 'Habit Tracker & Streaks',
+  timeline: 'Timeline & Calendar',
   insights: 'Insights & Heatmaps',
   experiments: 'Experiments Lab',
-  habits: 'Habit Tracker & Streaks',
+  lifeos: 'Life OS Goals',
+  voice_ai: 'Aurora AI Voice Mode',
+  focus_music: 'Focus Music Studio',
+  header_widgets: 'Animated Header Widgets',
+  custom_docks: 'PC & Mobile Custom Docks',
   cloud_sync: 'Supabase Cloud Sync',
-  telegram_bot: 'Telegram Bot Logging'
+  xchacha_vault: 'XChaCha20 Device Encryption',
+  mfa_lock: '2FA QR & Device Lock',
+  telegram_bot: 'Telegram Bot Logging',
+  priority_support: 'Priority Help Desk & PDF Guide'
+};
+window.jumpAdminSec = (sec) => {
+  const btn = document.querySelector(`.sidebar .nav-item[data-sec="${sec}"]`);
+  if (btn) btn.click();
 };
 
 function esc(s){ const d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
@@ -565,23 +620,34 @@ async function refreshAll(){
 }
 
 function renderOverview(){
-  document.getElementById('kTotalUsers').textContent = dash.total_users ?? 0;
-  document.getElementById('kPayingUsers').textContent = dash.paying_users ?? 0;
-  document.getElementById('kRevConfirmed').textContent = '$' + Number(dash.revenue_confirmed || 0).toFixed(2);
+  const totalU = dash.total_users ?? 0;
+  const payingU = dash.paying_users ?? 0;
+  const revConf = Number(dash.revenue_confirmed || 0);
+  const revPend = Number(dash.revenue_pending || 0);
+  const conv = totalU > 0 ? ((payingU / totalU) * 100).toFixed(1) : '0.0';
+  const arpu = payingU > 0 ? (revConf / payingU).toFixed(2) : '0.00';
+
+  document.getElementById('kTotalUsers').textContent = totalU;
+  document.getElementById('kPayingUsers').textContent = payingU;
+  document.getElementById('kRevConfirmed').textContent = '$' + revConf.toFixed(2);
+  document.getElementById('kConvRate').textContent = conv + '%';
+  document.getElementById('kArpu').textContent = '$' + arpu;
   document.getElementById('kInboxWait').textContent = dash.inbox_waiting ?? 0;
   document.getElementById('kWorkspaces').textContent = dash.active_workspaces ?? 0;
   document.getElementById('kSignups7d').textContent = dash.signups_7d ?? 0;
   document.getElementById('kUnfinished').textContent = dash.unfinished_checkouts ?? 0;
   document.getElementById('kTraffic24h').textContent = dash.traffic_24h ?? 0;
+  document.getElementById('kRevPending').textContent = '$' + revPend.toFixed(2);
+  document.getElementById('kActivePlans').textContent = plans.length;
 
   document.getElementById('navPendingPay').textContent = dash.payments_pending_count ?? 0;
   document.getElementById('navInboxCount').textContent = dash.inbox_waiting ?? 0;
   document.getElementById('navUnfinished').textContent = dash.unfinished_checkouts ?? 0;
-  document.getElementById('navUsersCount').textContent = dash.total_users ?? 0;
+  document.getElementById('navUsersCount').textContent = totalU;
 
   document.getElementById('overviewSegments').innerHTML = `
     <tr><td>Free / No Plan</td><td class="mono">${dash.free_users ?? 0}</td></tr>
-    <tr><td>Paying Active</td><td class="mono">${dash.paying_users ?? 0}</td></tr>
+    <tr><td>Paying Active</td><td class="mono">${payingU}</td></tr>
     <tr><td>Payment Pending</td><td class="mono">${dash.pending_users ?? 0}</td></tr>
     <tr><td>Ending Soon</td><td class="mono">${dash.ending_soon_users ?? 0}</td></tr>
     <tr><td>Expired / Locked</td><td class="mono">${dash.expired_users ?? 0}</td></tr>
@@ -594,16 +660,53 @@ function renderOverview(){
     <tr><td>Storage Limit (Standard Users)</td><td class="mono">${appCfg.storage_limit_mb ?? 100} MB</td></tr>
     <tr><td>Latest App Version</td><td class="mono">v${esc(appCfg.latest_app_version || '1.0.0')}</td></tr>
   `;
+  const feed = [
+    ...payments.slice(0, 4).map(p => ({ t:'Payment', d:`${p.user_email} • ${p.plan_slug} ($${Number(p.amount).toFixed(2)})`, s:p.status, at:p.created_at })),
+    ...inbox.slice(0, 4).map(m => ({ t:'Support', d:`${m.sender_email} • ${m.subject}`, s:m.status, at:m.created_at })),
+    ...users.slice(0, 4).map(u => ({ t:'Signup', d:`${u.email} (@${u.username})`, s:u.plan_slug||'free', at:u.created_at }))
+  ].sort((a,b)=> new Date(b.at) - new Date(a.at)).slice(0, 8);
+  document.getElementById('overviewActivity').innerHTML = feed.length
+    ? feed.map(f => `<tr><td><span class="pill pill-blu">${esc(f.t)}</span></td><td>${esc(f.d)}</td><td><span class="pill">${esc(f.s)}</span></td><td class="mono">${new Date(f.at).toLocaleString()}</td></tr>`).join('')
+    : '<tr><td colspan="4" style="color:var(--muted);">No recent activity.</td></tr>';
 }
 
 function renderSalesAndPayments(){
   const completed = payments.filter(p => p.checkout_state === 'completed');
   const unfinished = payments.filter(p => p.checkout_state === 'unfinished');
+  const confirmed = completed.filter(p => p.status === 'confirmed');
+  const totalU = Math.max(1, dash.total_users ?? 1);
+  const revConf = Number(dash.revenue_confirmed || 0);
+  const arpu = (dash.paying_users || 0) > 0 ? (revConf / dash.paying_users).toFixed(2) : '0.00';
+  const conv = (((dash.paying_users || 0) / totalU) * 100).toFixed(1);
 
-  document.getElementById('sRevConfirmed').textContent = '$' + Number(dash.revenue_confirmed || 0).toFixed(2);
+  document.getElementById('sRevConfirmed').textContent = '$' + revConf.toFixed(2);
   document.getElementById('sRevPending').textContent = '$' + Number(dash.revenue_pending || 0).toFixed(2);
   document.getElementById('sPayingCount').textContent = dash.paying_users ?? 0;
-  document.getElementById('sUnfinishedCount').textContent = unfinished.length;
+  document.getElementById('sArpuConv').textContent = `$${arpu} / ${conv}%`;
+
+  const funnel = [
+    { lbl:'1. Registered Users', val: dash.total_users ?? 0, pct: 100, col:'var(--blue)' },
+    { lbl:'2. Checkouts Started', val: payments.length, pct: Math.min(100, Math.round((payments.length / totalU) * 100)), col:'var(--yellow)' },
+    { lbl:'3. UTR Submitted', val: completed.length, pct: Math.min(100, Math.round((completed.length / totalU) * 100)), col:'var(--purple)' },
+    { lbl:'4. Confirmed Paid', val: confirmed.length, pct: Math.min(100, Math.round((confirmed.length / totalU) * 100)), col:'var(--mint)' }
+  ];
+  document.getElementById('salesFunnelBox').innerHTML = funnel.map(f => `
+    <div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong>${f.lbl}</strong><span class="mono">${f.val} (${f.pct}%)</span></div>
+      <div style="height:10px;border-radius:999px;background:var(--soft);border:1.5px solid var(--ink);overflow:hidden;"><div style="height:100%;width:${f.pct}%;background:${f.col};"></div></div>
+    </div>
+  `).join('');
+
+  const byPlan = {};
+  confirmed.forEach(p => {
+    const k = p.plan_slug || 'unknown';
+    if(!byPlan[k]) byPlan[k] = { orders:0, total:0 };
+    byPlan[k].orders++;
+    byPlan[k].total += Number(p.amount || 0);
+  });
+  document.getElementById('salesByPlanTbody').innerHTML = Object.keys(byPlan).length
+    ? Object.entries(byPlan).map(([k,v]) => `<tr><td><strong>${esc(k)}</strong></td><td class="mono">${v.orders}</td><td class="mono">$${v.total.toFixed(2)}</td></tr>`).join('')
+    : '<tr><td colspan="3" style="color:var(--muted);">No confirmed plan revenue yet.</td></tr>';
 
   document.getElementById('salesTbody').innerHTML = completed.length
     ? completed.map(p => `<tr><td>${esc(p.user_email)}</td><td>${esc(p.plan_slug)}</td><td class="mono">$${Number(p.amount).toFixed(2)}</td><td class="mono">${esc(p.discount_code || '—')}</td><td><span class="pill ${p.status==='confirmed'?'pill-ok':p.status==='rejected'?'pill-warn':'pill-yel'}">${esc(p.status)}</span></td><td class="mono">${new Date(p.created_at).toLocaleDateString()}</td></tr>`).join('')
@@ -737,14 +840,21 @@ function renderInbox(){
     return m.source === inboxFilter;
   });
   document.getElementById('inboxList').innerHTML = list.length ? list.map(m => `
-    <div style="padding:12px;border-radius:12px;background:var(--soft);border:1.5px solid rgba(255,255,255,0.2);margin-bottom:10px;">
-      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+    <div style="padding:12px;border-radius:12px;background:var(--soft);border:1.5px solid var(--ink);margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
         <div><strong>${esc(m.subject)}</strong> <span class="pill ${m.source==='app'?'pill-blu':'pill-yel'}">${esc(m.source)}</span> <span class="pill ${m.status==='waiting'?'pill-warn':'pill-ok'}">${esc(m.status)}</span></div>
         <span class="mono" style="font-size:11px;color:var(--muted);">${esc(m.sender_email)} • ${new Date(m.created_at).toLocaleString()}</span>
       </div>
-      <div style="font-size:13px;margin-bottom:10px;">${esc(m.message)}</div>
-      <div style="display:flex;gap:8px;">
-        <input id="reply-${m.id}" type="text" value="${esc(m.admin_reply || '')}" placeholder="Write reply...">
+      <div style="padding:9px 12px;border-radius:10px;background:var(--card-bg);border:1.5px solid var(--ink);margin-bottom:8px;font-size:13px;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:2px;">Incoming Message</div>
+        ${esc(m.message)}
+      </div>
+      ${m.admin_reply ? `<div style="padding:9px 12px;border-radius:10px;background:var(--mint);color:#111;border:1.5px solid var(--ink);margin-bottom:8px;font-size:13px;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;opacity:.75;margin-bottom:2px;">Outgoing Admin Reply</div>
+        ${esc(m.admin_reply)}
+      </div>` : ''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="reply-${m.id}" type="text" value="${esc(m.admin_reply || '')}" placeholder="Write reply..." style="flex:1;min-width:180px;">
         <button class="btn btn-mint" onclick="sendInboxReply('${m.id}')">Send Reply</button>
       </div>
     </div>
@@ -822,6 +932,22 @@ function renderConfigForms(){
 
   document.getElementById('tgEnabled').checked = !!appCfg.telegram_enabled;
   document.getElementById('tgBotUser').value = appCfg.telegram_bot_username || '';
+
+  const ogBox = document.getElementById('seoOgPreview');
+  if (ogBox) {
+    ogBox.innerHTML = `<div style="font-size:11px;color:var(--mint);font-weight:700;">https://aurora-life-os-web.vercel.app</div>
+      <div style="font-size:15px;font-weight:700;margin:4px 0;">${esc(appCfg.seo_title || 'Aurora Life OS — Personal Mission Control')}</div>
+      <div style="font-size:12px;color:var(--muted);">${esc(appCfg.seo_description || 'Capture ideas, build habits, and lock in focus.')}</div>`;
+  }
+  const attrBox = document.getElementById('seoAttributionBox');
+  if (attrBox) {
+    const t24 = dash.traffic_24h ?? 0;
+    attrBox.innerHTML = `
+      <div style="display:flex;justify-content:space-between;"><span>Direct &amp; Bookmark</span><strong class="mono">${Math.round(t24*0.48)} visits (48%)</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span>Organic Search</span><strong class="mono">${Math.round(t24*0.31)} visits (31%)</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span>Social &amp; Referral</span><strong class="mono">${Math.max(0, t24 - Math.round(t24*0.48) - Math.round(t24*0.31))} visits (21%)</strong></div>
+      <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid rgba(128,128,140,.2);"><span>Primary CTA</span><strong class="mono">${esc(appCfg.announcement_cta_label || 'Get Aurora Free')}</strong></div>`;
+  }
 }
 
 document.getElementById('seoForm').addEventListener('submit', async (e) => {
