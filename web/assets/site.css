@@ -222,6 +222,7 @@ body.theme-dark .hw-pill{background:#18181F;color:#fff;border-color:#fff;box-sha
   .wrap{padding-left:14px;padding-right:14px;}
   .nav{padding:8px 12px;gap:8px;top:max(8px,env(safe-area-inset-top));}
   .brand{font-size:14px;gap:8px;}
+  .nav-actions .btn-primary{display:none;}
   .btn{padding:8px 12px;font-size:12.5px;}
   .card{padding:16px;border-radius:18px;}
   .cta-box{padding:20px 16px;}
