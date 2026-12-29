@@ -88,11 +88,25 @@
   .toggle-row label{font-size:13px;font-weight:600;}
   .msg{font-size:12px;margin-top:8px;color:var(--mint);}
   .err{color:var(--coral);}
+  .menu-btn{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:var(--border) solid var(--ink);background:var(--card-bg);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 rgba(var(--shadow-c),0.95);flex-shrink:0;}
+  .sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.52);z-index:590;backdrop-filter:blur(2px);}
+  .sidebar-backdrop.show{display:block;}
+  .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
   @media (max-width:980px){
     .shell{grid-template-columns:1fr;}
-    .sidebar{height:auto;position:static;flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:var(--border) solid var(--ink);}
-    .kpi-grid{grid-template-columns:repeat(2,1fr);}
-    .grid-2{grid-template-columns:1fr;}
+    .menu-btn{display:inline-flex;}
+    .sidebar{
+      position:fixed;left:0;top:0;bottom:0;width:272px;max-width:82vw;z-index:600;
+      height:100vh;transform:translateX(-105%);transition:transform .24s cubic-bezier(.22,1,.36,1);
+      box-shadow:8px 0 32px rgba(0,0,0,0.28);
+    }
+    .sidebar.open{transform:translateX(0);}
+    .main{padding:14px 14px 56px;min-width:0;}
+    .topbar{gap:10px;}
+    .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    .grid-2{grid-template-columns:1fr;gap:14px;}
+    .card{padding:14px;min-width:0;}
+    table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;}
   }
   .pack-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
   .pack-pill{padding:7px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--soft);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;cursor:pointer;}
@@ -124,8 +138,9 @@
   </div>
 </div>
 
+<div id="adminSidebarBackdrop" class="sidebar-backdrop" onclick="toggleAdminSidebar(false)"></div>
 <div id="adminShell" class="shell hidden">
-  <aside class="sidebar">
+  <aside class="sidebar" id="adminSidebar">
     <div class="brand">
       <svg width="26" height="26" viewBox="0 0 128 128" fill="none">
         <rect width="128" height="128" rx="28" fill="#111116" stroke="#fff" stroke-width="6"/>
@@ -158,9 +173,14 @@
 
   <main class="main">
     <div class="topbar">
-      <div>
-        <h1 id="secTitle">Overview Command Center</h1>
-        <div class="mono" style="font-size:12px;color:var(--muted);" id="lastSyncLabel">Connected to Supabase</div>
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <button class="menu-btn" id="adminMenuBtn" type="button" onclick="toggleAdminSidebar()" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div style="min-width:0;">
+          <h1 id="secTitle" style="font-size:clamp(18px,3.5vw,24px);">Overview Command Center</h1>
+          <div class="mono" style="font-size:12px;color:var(--muted);" id="lastSyncLabel">Connected to Supabase</div>
+        </div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <button class="btn" id="adminThemeBtn" type="button">Theme</button>
@@ -933,6 +953,16 @@ if (localStorage.getItem('aurora_admin_theme') === 'dark') applyAdminTheme('dark
     applyAdminTheme(document.body.classList.contains('theme-dark') ? 'light' : 'dark');
   });
 });
+
+function toggleAdminSidebar(force){
+  const sbEl = document.getElementById('adminSidebar');
+  const bd = document.getElementById('adminSidebarBackdrop');
+  if(!sbEl || !bd) return;
+  const open = typeof force === 'boolean' ? force : !sbEl.classList.contains('open');
+  sbEl.classList.toggle('open', open);
+  bd.classList.toggle('show', open);
+}
+document.querySelectorAll('.sidebar .nav-item').forEach(btn => btn.addEventListener('click', () => toggleAdminSidebar(false)));
 
 init();
 </script>
