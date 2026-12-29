@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F5F2">
 <title>Features — Aurora Life OS</title>
-<meta name="description" content="Explore Aurora Life OS modules: Dashboard, Northern Lights AI Voice, Habits, Insights Heatmap, Focus Studio, and Telegram Bot.">
+<meta name="description" content="Explore every Aurora Life OS module: 13 animated 3D header widgets, glossy liquid mobile dock, Northern Lights AI voice with custom welcome, 8 focus tracks, XChaCha20 security, and Telegram logging.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,26 +18,179 @@
     <div id="siteNavSlot"></div>
 
     <div class="page-hero">
-      <div class="pill"><span class="pill-dot"></span><span>Everything Included</span></div>
-      <h1>Built for Daily Execution.</h1>
-      <p>Every module in Aurora Life OS works together without clutter—from quick capture to 14-day analytics and voice control.</p>
+      <div class="pill"><span class="pill-dot"></span><span>Aurora Life OS v5.2.2 • Complete Module Encyclopedia</span></div>
+      <h1>Every Tool You Need, Zero Bloat.</h1>
+      <p>Filter by category below to inspect how every dock, 3D widget, voice engine, security layer, and analytics view works together in one calm Mission Control.</p>
     </div>
 
-    <section class="grid-3">
-      <div class="card"><span class="tag" style="background:var(--mint);">Execution</span><h3>Action-First Dashboard</h3><p>Today's Focus, Quick Capture, Habits, Wins, and Mood &amp; Energy arranged for zero-friction daily check-ins.</p></div>
-      <div class="card"><span class="tag" style="background:var(--purple);">Voice AI</span><h3>Northern Lights AI Mode</h3><p>Speech-reactive polar aurora canvas with Calm, Neutral, and Supportive voice profiles and floating Mic/Mute/End controls.</p></div>
-      <div class="card"><span class="tag" style="background:var(--blue);">Insights</span><h3>Heatmaps &amp; 14-Day Charts</h3><p>Category × Status matrix with crisp letter indicators, selected-day inspector, and habit completion leaderboards.</p></div>
-      <div class="card"><span class="tag" style="background:var(--yellow);">Growth</span><h3>Experiments &amp; Timeline</h3><p>Test personal hypotheses, track streak multipliers, and review milestones chronologically.</p></div>
-      <div class="card"><span class="tag" style="background:var(--coral);">Audio</span><h3>Focus Music Studio</h3><p>Built-in Web Audio soundscapes with custom MP3 support and a clean, distraction-free player.</p></div>
-      <div class="card"><span class="tag" style="background:var(--mint);">Chat Bot</span><h3>Telegram Quick Logging</h3><p>Log habits, captures, and wins directly from Telegram chat straight into your synced Aurora workspace.</p></div>
+    <div class="filter-bar" id="featFilters">
+      <button class="filter-btn active" type="button" data-cat="all">All Modules (12)</button>
+      <button class="filter-btn" type="button" data-cat="workspace">Workspace &amp; Docks</button>
+      <button class="filter-btn" type="button" data-cat="audio">AI Voice &amp; Music</button>
+      <button class="filter-btn" type="button" data-cat="analytics">Analytics &amp; Habits</button>
+      <button class="filter-btn" type="button" data-cat="security">Security &amp; Consent</button>
+      <button class="filter-btn" type="button" data-cat="sync">Telegram &amp; Support</button>
+    </div>
+
+    <section class="grid-3" id="featGrid">
+      <div class="card feat-card" data-cat="workspace">
+        <span class="tag" style="background:var(--mint);">13 Header Widgets</span>
+        <h3>Animated 3D Header Widgets</h3>
+        <p>Pin up to 6 live widgets in your desktop header: Pixel Night, Eye Rest 20-20-20, Box Breath, Daily Mantra, 25m Sprint, Live Clock, Hydration Ping, Posture Check, Focus Streak, Quick Win, Mood Spark, Ambient Pulse, and Calm Weather.</p>
+        <ul class="feat-list">
+          <li>✓ 3D white/dark bordered pills adapted to Light, Dark &amp; Neo-Brutalist themes</li>
+          <li>✓ Hover reveals Neo-Brutalist insight card (auto-dismisses on mouseout)</li>
+          <li>✓ Click any widget to activate its timer or live action</li>
+        </ul>
+      </div>
+
+      <div class="card feat-card" data-cat="workspace">
+        <span class="tag" style="background:var(--yellow);">Adaptive Navigation</span>
+        <h3>4 PC Docks + Mobile Liquid Dock</h3>
+        <p>Customize your desktop layout with Top Bar, Icon Rail Left, Icon Rail Right, or Floating Pill. On mobile, navigate with a clean 5-icon dock featuring a unified glossy black liquid drag highlight.</p>
+        <ul class="feat-list">
+          <li>✓ Drag and drop onto any mobile tab to switch views smoothly</li>
+          <li>✓ Active icon automatically flips crisp white over the obsidian liquid pill</li>
+          <li>✓ Syncs dock preference across your profile</li>
+        </ul>
+      </div>
+
+      <div class="card feat-card" data-cat="workspace">
+        <span class="tag" style="background:var(--blue);">Daily Execution</span>
+        <h3>Action-First Dashboard</h3>
+        <p>Today's Top 3 Focus outcomes, Quick Capture, Daily Habits, Wins, and Mood &amp; Energy sit front-and-center for a 10-second morning check-in.</p>
+        <ul class="feat-list">
+          <li>✓ Zero-scroll priority layout on desktop and mobile</li>
+          <li>✓ Registration-only interactive Dashboard Tour</li>
+          <li>✓ 30-day sample dataset loader for instant exploration</li>
+        </ul>
+      </div>
+
+      <div class="card feat-card" data-cat="audio">
+        <span class="tag" style="background:var(--purple);">Voice AI</span>
+        <h3>Northern Lights AI + Custom Welcome</h3>
+        <p>Speech-reactive polar aurora canvas with natural voice synthesis, floating Mic/Mute/End controls, and a custom AI welcome message editor in Settings.</p>
+        <ul class="feat-list">
+          <li>✓ Type your own personalized startup greeting</li>
+          <li>✓ Natural, non-robotic voice profile selection</li>
+          <li>✓ Hands-free evening check-ins and win logging</li>
+        </ul>
+      </div>
+
+      <div class="card feat-card" data-cat="audio">
+        <span class="tag" style="background:var(--coral);">Focus Audio</span>
+        <h3>8 Harmonic Focus Music Tracks</h3>
+        <p>Stream eight uplifting, feel-good instrumental tracks built for deep work, plus optional custom MP3 playback—no harsh synthetic loops.</p>
+        <ul class="feat-list">
+          <li>✓ 8 curated harmonic tracks (Solaris Drift, Nordic Rain, Deep Orbit, etc.)</li>
+          <li>✓ Distraction-free persistent mini-player</li>
+          <li>✓ Pairs directly with the 25m Sprint header widget</li>
+        </ul>
+      </div>
+
+      <div class="card feat-card" data-cat="analytics">
+        <span class="tag" style="background:var(--blue);">Insights</span>
+        <h3>Knowledge Heatmap &amp; 14-Day Charts</h3>
+        <p>Category × Status matrix with crisp letter indicators (F, H, E, W), selected-day inspector, habit completion leaderboards, and a fixed-border All Ideas table.</p>
+        <ul class="feat-list">
+          <li>✓ Zero vertical bounce when scrolling tables on mobile</li>
+          <li>✓ Clear horizontal swipe hint on wide idea tables</li>
+          <li>✓ Streak multipliers (up to 2.0x) to reward consistency</li>
+        </ul>
+      </div>
+
+      <div class="card feat-card" data-cat="analytics">
+        <span class="tag" style="background:var(--yellow);">Growth Lab</span>
+        <h3>Experiments &amp; Timeline</h3>
+        <p>Run structured personal experiments (e.g., “No caffeine after 2pm for 14 days”), log daily observations, and review chronological milestones.</p>
+        <ul class="feat-list">
+          <li>✓ Hypothesis, duration, and outcome tracking</li>
+          <li>✓ Automatic linkage to mood &amp; energy trends</li>
+          <li>✓ Exportable history in JSON backups</li>
+        </ul>
+      </div>
+
+      <div class="card feat-card" data-cat="security">
+        <span class="tag" style="background:var(--mint);">Privacy &amp; E2EE</span>
+        <h3>XChaCha20-Poly1305 &amp; Device Locks</h3>
+        <p>Protect sensitive reflections with local XChaCha20-Poly1305 encryption, Authenticator 2FA QR, Desktop PIN Lock, and Mobile Passkey &amp; Pattern Lock.</p>
+        <ul class="feat-list">
+          <li>✓ Desktop PIN hides the setup field once armed (shows Remove PIN)</li>
+          <li>✓ Active Devices session viewer &amp; remote sign-out</li>
+          <li>✓ Strict Supabase Row Level Security (<code>auth.uid()</code>)</li>
+        </ul>
+      </div>
+
+      <div class="card feat-card" data-cat="security">
+        <span class="tag" style="background:var(--coral);">Control &amp; Updates</span>
+        <h3>Consent-Based Updates &amp; JSON Portability</h3>
+        <p>Aurora never auto-reloads while you are working. Cache-first Service Worker delivery waits for your explicit click on <strong>Update Now &amp; Refresh</strong>.</p>
+        <ul class="feat-list">
+          <li>✓ Live spinner &amp; “Updating...” feedback on consent</li>
+          <li>✓ Full JSON Export, Backup Restore &amp; Danger Zone Factory Reset</li>
+          <li>✓ Account Deletion with zero lock-in</li>
+        </ul>
+      </div>
+
+      <div class="card feat-card" data-cat="sync">
+        <span class="tag" style="background:var(--mint);">Telegram Bot</span>
+        <h3>Telegram Quick Logging</h3>
+        <p>Generate a one-time link code in Settings, connect your Telegram bot with <code>/link &lt;code&gt;</code>, and log habits, ideas, or wins from anywhere.</p>
+        <ul class="feat-list">
+          <li>✓ Instant <code>/habit</code>, <code>/idea</code>, <code>/capture</code>, and <code>/win</code> commands</li>
+          <li>✓ Real-time sync straight into your Aurora cloud workspace</li>
+          <li>✓ Unlink anytime in one click</li>
+        </ul>
+      </div>
+
+      <div class="card feat-card" data-cat="sync">
+        <span class="tag" style="background:var(--blue);">Help Desk</span>
+        <h3>Two-Way Support Chat Thread</h3>
+        <p>Send bug reports or questions right from Settings → Help Desk. Tap any message in your trail to view a popup with both your outgoing note and incoming Admin replies.</p>
+        <ul class="feat-list">
+          <li>✓ Real-time Supabase support queue routing</li>
+          <li>✓ Full outgoing + incoming conversation history</li>
+          <li>✓ Also accessible via the web Contact &amp; Support Hub</li>
+        </ul>
+      </div>
+
+      <div class="card feat-card" data-cat="sync">
+        <span class="tag" style="background:var(--yellow);">Guidebook</span>
+        <h3>7-Section Learning Guide PDF</h3>
+        <p>Built-in, printable 7-section Learning Guide inside Settings covering every widget, dock mode, security lock, Telegram command, and shortcut.</p>
+        <ul class="feat-list">
+          <li>✓ Cleanly structured clickable sections</li>
+          <li>✓ One-click print / save as PDF for offline reading</li>
+          <li>✓ Updated alongside every major Aurora release</li>
+        </ul>
+      </div>
     </section>
 
     <section class="cta-box">
-      <div><h2 style="font-size:26px;margin-bottom:4px;">Ready to try every module?</h2><p style="margin:0;">Create your account or view available packs.</p></div>
-      <div style="display:flex;gap:10px;"><a class="btn" style="background:#111;color:#fff;" href="./pricing.html">See Pricing</a><a class="btn" style="background:#fff;color:#111;" href="./account.html">Register</a></div>
+      <div>
+        <h2 style="font-size:26px;margin-bottom:4px;">Ready to put every module to work?</h2>
+        <p style="margin:0;">Start free in 60 seconds or compare Starter, Pro, and Lifetime Founder packs.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" style="background:#111;color:#fff;" href="./pricing.html">See Pricing &amp; Packs →</a>
+        <a class="btn" style="background:#fff;color:#111;" href="./account.html">Register Free</a>
+      </div>
     </section>
+
     <div id="siteFooterSlot"></div>
   </div>
 <script src="./assets/site.js"></script>
+<script>
+document.querySelectorAll('#featFilters .filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#featFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('#featGrid .feat-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  });
+});
+</script>
 </body>
 </html>
