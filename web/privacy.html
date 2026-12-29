@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F5F2">
 <title>Privacy &amp; Security — Aurora Life OS</title>
-<meta name="description" content="How Aurora Life OS protects your personal data with Row Level Security, local-first storage, and full JSON export/reset.">
+<meta name="description" content="How Aurora Life OS protects your personal workspace with XChaCha20-Poly1305 encryption, 2FA, device locks, Supabase Row Level Security, and full JSON portability.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,15 +18,47 @@
     <div id="siteNavSlot"></div>
 
     <div class="page-hero">
-      <div class="pill"><span class="pill-dot"></span><span>Your Data Belongs to You</span></div>
-      <h1>Privacy &amp; Security</h1>
-      <p>Personal habits, captures, and reflections deserve strict isolation and full portability.</p>
+      <div class="pill"><span class="pill-dot"></span><span>Zero-Trust Architecture • Your Data Belongs to You</span></div>
+      <h1>Privacy &amp; Security Built In</h1>
+      <p>Personal habits, private reflections, and experiments deserve cryptographic protection, strict database isolation, and complete portability.</p>
     </div>
 
     <section class="grid-3">
-      <div class="card"><span class="tag" style="background:var(--mint);">Isolation</span><h3>Row Level Security</h3><p>Every database table enforces strict per-user policies (`auth.uid()`), so only your verified account can read or update your workspace.</p></div>
-      <div class="card"><span class="tag" style="background:var(--blue);">Verification</span><h3>Verified Accounts</h3><p>Email verification and password reset flows keep unauthorized logins out of your personal mission control.</p></div>
-      <div class="card"><span class="tag" style="background:var(--yellow);">Portability</span><h3>Export, Restore &amp; Reset</h3><p>Export your entire workspace as JSON, restore backups anytime, or wipe your data completely inside Settings.</p></div>
+      <div class="card">
+        <span class="tag" style="background:var(--mint);">Local Cryptography</span>
+        <h3>XChaCha20-Poly1305 Encryption</h3>
+        <p>Enable local device encryption inside Settings → Security so sensitive workspace entries are encrypted on your device before storage.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--blue);">Database Isolation</span>
+        <h3>Supabase Row Level Security</h3>
+        <p>Every user table enforces strict per-user RLS policies (<code>auth.uid()</code>), ensuring only your verified session can read or update your records.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--yellow);">Account Hardening</span>
+        <h3>2FA Authenticator QR</h3>
+        <p>Pair any TOTP authenticator app via QR code in Settings to require a second factor on new logins.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--purple);">Device Locks</span>
+        <h3>Desktop PIN &amp; Mobile Passkey</h3>
+        <p>Lock desktop browsers with a quick PIN (the input automatically hides once armed and shows Remove PIN), or use Passkey &amp; Pattern Lock on mobile.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--coral);">Session Control</span>
+        <h3>Active Devices Manager</h3>
+        <p>Inspect all signed-in devices from Settings and revoke access anytime if you lose a phone or switch machines.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--mint);">100% Portability</span>
+        <h3>JSON Export, Restore &amp; Reset</h3>
+        <p>Download your entire workspace as JSON, restore backups in one click, trigger a Danger Zone Factory Reset, or permanently delete your account.</p>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <div><h2 style="font-size:26px;margin-bottom:4px;">Want to inspect Aurora's security settings live?</h2><p style="margin:0;">Create a free account and open Settings → Security &amp; Privacy.</p></div>
+      <a class="btn" style="background:#111;color:#fff;" href="./account.html">Create Free Account →</a>
     </section>
 
     <div id="siteFooterSlot"></div>
