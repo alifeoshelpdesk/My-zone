@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F5F2">
 <title>Get the App — Aurora Life OS</title>
-<meta name="description" content="Install Aurora Life OS as a Progressive Web App on iOS, Android, and Desktop with zero app store friction.">
+<meta name="description" content="Install Aurora Life OS on iOS, Android, macOS, and Windows as an offline-first PWA with consent-based updates and cross-device sync.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,20 +18,80 @@
     <div id="siteNavSlot"></div>
 
     <div class="page-hero">
-      <div class="pill"><span class="pill-dot"></span><span>No App Store Needed</span></div>
-      <h1>Get Aurora on Every Device</h1>
-      <p>Install Aurora Life OS directly from your browser onto iOS, Android, macOS, or Windows in 10 seconds.</p>
+      <div class="pill"><span class="pill-dot"></span><span>No App Store Needed • Offline PWA v5.2.2</span></div>
+      <h1>Get Aurora on Every Device in 10 Seconds</h1>
+      <p>Install Aurora Life OS directly from your browser onto iPhone, Android, macOS, or Windows. Enjoy native-feeling speed, offline caching, and automatic cloud sync.</p>
     </div>
 
-    <section class="grid-3">
-      <div class="card"><span class="tag" style="background:var(--blue);">iOS Safari</span><h3>1. Open &amp; Tap Share</h3><p>Open <span class="mono">aurora-life-os-peach.vercel.app</span> in Safari, tap Share, and choose <strong>Add to Home Screen</strong>.</p></div>
-      <div class="card"><span class="tag" style="background:var(--yellow);">Android &amp; Desktop</span><h3>2. Install App</h3><p>Open in Chrome or Edge and tap <strong>Install Aurora</strong> in the address bar or browser menu.</p></div>
-      <div class="card"><span class="tag" style="background:var(--mint);">Cloud Sync</span><h3>3. Sign In &amp; Sync</h3><p>Log in with your verified account—your habits, captures, focus timers, and insights stay synced everywhere.</p></div>
+    <section class="grid-4">
+      <div class="card">
+        <span class="tag" style="background:var(--blue);">iOS Safari</span>
+        <h3>iPhone &amp; iPad</h3>
+        <p>Open <code>aurora-life-os-peach.vercel.app</code> in Safari, tap the <strong>Share</strong> icon, and choose <strong>Add to Home Screen</strong> for full-screen liquid dock navigation.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--mint);">Android Chrome</span>
+        <h3>Android PWA</h3>
+        <p>Open in Chrome, tap the menu or banner, and select <strong>Install App</strong>. Supports Passkey &amp; Pattern Lock plus offline habit logging.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--yellow);">macOS</span>
+        <h3>Mac Dock App</h3>
+        <p>In Safari (File → <strong>Add to Dock</strong>) or Chrome (Address bar → <strong>Install</strong>), run Aurora in its own window with 6 header widgets and Desktop PIN Lock.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--purple);">Windows &amp; Linux</span>
+        <h3>Edge / Chrome</h3>
+        <p>Click the <strong>Install Aurora</strong> icon in the address bar to pin Mission Control to your taskbar with Top, Left/Right Icon Rail, or Floating Pill dock.</p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Built for Uninterrupted Flow</span>
+          <h2>Desktop Power vs. Mobile Speed</h2>
+          <p>Aurora adapts its controls to the screen you are holding so neither device feels cramped or stripped down.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag" style="background:var(--mint);">On Desktop &amp; Laptop</span>
+          <h3>Full Mission Control Header &amp; Docks</h3>
+          <ul class="feat-list">
+            <li>✓ Pin up to 6 of 13 animated 3D header widgets with hover insights</li>
+            <li>✓ Switch between Top Bar, Icon Rail Left, Icon Rail Right &amp; Floating Pill</li>
+            <li>✓ Desktop PIN Lock (auto-hides input when active, one-click Remove PIN)</li>
+            <li>✓ Printable 7-Section Learning Guide PDF</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--blue);">On Mobile Devices</span>
+          <h3>Glossy Liquid Dock &amp; Biometric Locks</h3>
+          <ul class="feat-list">
+            <li>✓ 5-icon clean dock with glossy black liquid drag highlight</li>
+            <li>✓ Zero vertical table bounce + clear horizontal swipe hints</li>
+            <li>✓ Mobile Passkey &amp; Pattern Lock protection</li>
+            <li>✓ Consent-based Update Now &amp; Refresh popup synced across devices</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="card">
+        <span class="tag" style="background:var(--yellow);">Consent-Based Updates</span>
+        <h3>Why Aurora Never Auto-Reloads While You Work</h3>
+        <p style="margin-top:6px;">Our cache-first Service Worker keeps your current session rock-solid even when a new version ships. When an update is ready, you see a clean popup with <strong>Update Now &amp; Refresh</strong> (with a live buffering spinner) or <strong>Later</strong>—you stay in 100% control.</p>
+      </div>
     </section>
 
     <section class="cta-box">
-      <div><h2 style="font-size:26px;margin-bottom:4px;">Launch Aurora Life OS now</h2><p style="margin:0;">Works offline and syncs automatically when online.</p></div>
-      <a class="btn" style="background:#111;color:#fff;" href="https://aurora-life-os-peach.vercel.app/">Open Aurora App →</a>
+      <div><h2 style="font-size:26px;margin-bottom:4px;">Launch Aurora Life OS now</h2><p style="margin:0;">Works offline, encrypts locally, and syncs automatically when online.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" style="background:#111;color:#fff;" href="https://aurora-life-os-peach.vercel.app/">Open Aurora App →</a>
+        <a class="btn" style="background:#fff;color:#111;" href="./account.html">Create Account</a>
+      </div>
     </section>
     <div id="siteFooterSlot"></div>
   </div>
