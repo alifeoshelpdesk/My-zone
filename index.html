@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss://wwvukedeearqoulcilec.supabase.co; frame-src 'self' blob: https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss://wwvukedeearqoulcilec.supabase.co; frame-src 'self' blob: https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; media-src 'self' data: blob: https:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script id="aurora-noframe">
 (function(){try{if(window.top!==window.self){var same=false;try{same=window.top.location.origin===location.origin}catch(e){same=false}if(!same){document.documentElement.style.display='none';try{window.top.location.replace(location.href)}catch(e){}}}}catch(e){}})();
@@ -6883,14 +6883,27 @@ async function startTrack(idx){
   musicStep = 0;
   if(track.url){
     try{
-      musicAudioStream = new Audio(track.url);
-      musicAudioStream.loop = true;
-      musicAudioStream.volume = musicVolume;
-      musicAudioStream.play().catch(()=>{});
+      const stream = new Audio(track.url);
+      stream.loop = true;
+      stream.volume = musicVolume;
+      musicAudioStream = stream;
+      let fellBack = false;
+      const fallbackToSynth = () => {
+        if(fellBack || musicPlayingIdx !== idx) return;
+        fellBack = true;
+        if(musicAudioStream === stream){ try{ stream.pause(); stream.src = ''; }catch(e){} musicAudioStream = null; }
+        startSynthTrack(idx, track);
+      };
+      stream.addEventListener('error', fallbackToSynth, { once: true });
+      const p = stream.play();
+      if(p && typeof p.catch === 'function') p.catch(fallbackToSynth);
       updateMusicUI();
       return;
     }catch(e){}
   }
+  startSynthTrack(idx, track);
+}
+async function startSynthTrack(idx, track){
   ensureMusicCtx();
   if(musicCtx && musicCtx.state === 'suspended'){ try{ await musicCtx.resume(); }catch(e){} }
   if(track.noiseLevel) createNoiseLoop(track);
