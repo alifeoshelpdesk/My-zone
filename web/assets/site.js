@@ -46,9 +46,21 @@ window.auroraEsc = function(s){
         </button>
         <a class="brand" href="./index.html">
           <span class="brand-mark">
-            <svg width="20" height="20" viewBox="0 0 128 128" fill="none">
-              <path d="M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z" fill="#5BE7A9"/>
-              <path d="M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z" fill="#FFD93D"/>
+            <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+              <defs>
+                <linearGradient id="webAu1" x1="4" y1="30" x2="36" y2="10" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5BE7A9"/><stop offset="52%" stop-color="#59C3FF"/><stop offset="100%" stop-color="#9F7AEA"/>
+                </linearGradient>
+                <linearGradient id="webAu2" x1="6" y1="34" x2="34" y2="16" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#9F7AEA"/><stop offset="55%" stop-color="#59C3FF"/><stop offset="100%" stop-color="#5BE7A9"/>
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="10" fill="#111116"/>
+              <path d="M-2 29 C6 19, 13 31, 22 19 C28 11, 35 16, 42 9 L42 20 C35 26, 29 22, 22 29 C13 38, 6 27, -2 36 Z" fill="url(#webAu1)" opacity="0.92"/>
+              <path d="M-2 35 C8 25, 16 35, 25 25 C31 19, 36 23, 42 18 L42 42 L-2 42 Z" fill="url(#webAu2)" opacity="0.52"/>
+              <path d="M20 5.5 L21.7 10.3 L26.5 12 L21.7 13.7 L20 18.5 L18.3 13.7 L13.5 12 L18.3 10.3 Z" fill="#FFD93D"/>
+              <circle cx="9.5" cy="10" r="1.4" fill="#F7F5F2" opacity="0.85"/>
+              <circle cx="31.5" cy="7.5" r="1.1" fill="#5BE7A9" opacity="0.9"/>
             </svg>
           </span>
           <span>Aurora Life OS</span>
