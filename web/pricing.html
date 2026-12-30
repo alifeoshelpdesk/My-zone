@@ -37,6 +37,7 @@
           <p>Every plan includes local-first speed, Light/Dark/Neo-Brutalist themes, and full JSON export.</p>
         </div>
       </div>
+      <div class="mono" style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Swipe → to compare all 3 plans</div>
       <div class="table-wrap">
         <table class="comp-table">
           <thead>
@@ -55,7 +56,7 @@
             <tr><td><strong>Focus Music Studio (8 Harmonic Tracks)</strong></td><td>2 Tracks</td><td>✓ All 8 + MP3</td><td>✓ All 8 + MP3</td></tr>
             <tr><td><strong>Knowledge Heatmap &amp; 14-Day Charts</strong></td><td>✓ Included</td><td>✓ Included</td><td>✓ Included</td></tr>
             <tr><td><strong>Telegram Quick Logging (/habit, /idea)</strong></td><td>—</td><td>✓ Unlimited</td><td>✓ Unlimited</td></tr>
-            <tr><td><strong>XChaCha20-Poly1305 + 2FA + PIN/Passkey Locks</strong></td><td>✓ Included</td><td>✓ Included</td><td>✓ Included</td></tr>
+            <tr><td><strong>On-Device Encryption + 2FA + PIN/Passkey Locks</strong></td><td>✓ Included</td><td>✓ Included</td><td>✓ Included</td></tr>
             <tr><td><strong>7-Section Printable Learning Guide PDF</strong></td><td>✓ Included</td><td>✓ Included</td><td>✓ Included</td></tr>
             <tr><td><strong>Help Desk Two-Way Chat Thread</strong></td><td>Standard Queue</td><td>✓ Priority</td><td>✓ VIP Direct</td></tr>
           </tbody>
@@ -66,7 +67,7 @@
     <section class="section-block">
       <div class="grid-3">
         <div class="card"><span class="tag" style="background:var(--mint);">Instant Setup</span><h3>Start Free Anytime</h3><p>No credit card required to create an account and test the 30-day sample dataset.</p></div>
-        <div class="card"><span class="tag" style="background:var(--yellow);">Google Pay / UTR</span><h3>Fast Pack Activation</h3><p>Submit your UTR in Account → Billing and track live verification status right inside your dashboard.</p></div>
+        <div class="card"><span class="tag" style="background:var(--yellow);">Google Pay / UTR</span><h3>Fast Pack Activation</h3><p>Submit your UTR in Account → Billing—verified within 24 hours. Uses the exact same login for website &amp; app.</p></div>
         <div class="card"><span class="tag" style="background:var(--blue);">Zero Lock-In</span><h3>Own Your Data Forever</h3><p>Export your complete workspace as JSON anytime—even on the free tier.</p></div>
       </div>
     </section>
@@ -85,15 +86,48 @@
     insights:'Insights Heatmap & 14-Day Charts',
     experiments:'Experiments Lab & Timeline',
     habits:'Habit Tracker & Streak Multipliers',
-    cloud_sync:'Supabase Cloud Sync & Backups',
+    cloud_sync:'Private Encrypted Cloud Sync & Backups',
     telegram_bot:'Telegram Bot Quick Logging'
+  };
+  const tierFeatures = {
+    free: [
+      '✓ Action-First Dashboard & Top 3 Focus',
+      '✓ 3 Animated 3D Header Widget Slots',
+      '✓ 4 PC Docks + Mobile Liquid Dock',
+      '✓ Focus Music Studio (2 Tracks)',
+      '✓ Northern Lights AI Voice (Preview)',
+      '✓ On-Device Encryption + 2FA + Locks',
+      '— Telegram Bot Quick Logging'
+    ],
+    pro: [
+      '✓ Everything in Starter (Free)',
+      '✓ All 6 Header Widget Slots (13 Widgets)',
+      '✓ Northern Lights AI Voice + Custom Welcome',
+      '✓ All 8 Harmonic Focus Tracks + MP3',
+      '✓ Private Encrypted Cloud Sync & Backups',
+      '✓ Telegram Bot Quick Logging (/habit, /idea)',
+      '✓ Priority Two-Way Help Desk'
+    ],
+    founder: [
+      '✓ Everything in Aurora Pro',
+      '✓ One-Time Lifetime Access — Zero Renewals',
+      '✓ All Future Modules & Major Upgrades',
+      '✓ All 8 Harmonic Focus Tracks + MP3',
+      '✓ Private Encrypted Cloud Sync & Backups',
+      '✓ Telegram Bot Quick Logging (/habit, /idea)',
+      '✓ VIP Direct Support Queue'
+    ]
   };
   document.getElementById('plansGrid').innerHTML = plans.map(p => {
     const af = p.allowed_features || {};
-    const feats = Object.keys(labels).map(k => `<li>${af[k] ? '✓' : '—'} ${labels[k]}</li>`).join('');
+    const tierList = tierFeatures[p.slug];
+    const feats = tierList
+      ? tierList.map(item => `<li>${item}</li>`).join('')
+      : Object.keys(labels).map(k => `<li>${af[k] ? '✓' : '—'} ${labels[k]}</li>`).join('');
+    const suffix = p.slug === 'founder' ? ' one-time' : p.slug === 'free' ? '/forever' : '/mo';
     return `<div class="card">
       <span class="tag" style="background:${p.slug==='pro'?'var(--mint)':p.slug==='founder'?'var(--yellow)':'var(--blue)'};">${auroraEsc(p.name)}</span>
-      <div class="price">$${Number(p.price_monthly).toFixed(0)}<span style="font-size:14px;color:var(--muted);">/mo</span></div>
+      <div class="price">$${Number(p.price_monthly).toFixed(0)}<span style="font-size:14px;color:var(--muted);">${suffix}</span></div>
       <p>${auroraEsc(p.description)}</p>
       <ul class="feat-list">${feats}</ul>
       <a class="btn btn-primary" style="width:100%;" href="./account.html?plan=${encodeURIComponent(p.slug)}">Choose ${auroraEsc(p.name)} →</a>
