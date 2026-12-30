@@ -16,7 +16,7 @@
   function apply(){
     var z=parseInt(get('scale'),10); if([90,100,110,120,130].indexOf(z)<0) z=100;
     H.style.zoom = (z===100 ? '' : String(z/100));
-    ['bold','contrast','motion','solid','cb','calm','boldcharts'].forEach(function(k){H.classList.toggle('aurora-read-'+k, get(k)==='true');});
+    ['bold','contrast','motion','solid','cb','calm','boldcharts','dyslexia','lineheight','focusring','aria'].forEach(function(k){H.classList.toggle('aurora-read-'+k, get(k)==='true');});
     window.auroraBoldCharts = (get('boldcharts')==='true');
   }
   window.auroraReadApply = apply;
@@ -1192,6 +1192,10 @@
   html.aurora-read-calm body .btn:not(.primary){background:var(--card-bg)!important;color:var(--ink)!important;box-shadow:none!important;transform:none!important;}
   html.aurora-read-calm body .btn.primary{background:var(--soft)!important;color:var(--ink)!important;box-shadow:none!important;}
   html.aurora-read-boldcharts .ins-trend-lbl, html.aurora-read-boldcharts .ins-hm-cell, html.aurora-read-boldcharts .ins-cat-name{font-weight:800!important;}
+  html.aurora-read-dyslexia body{letter-spacing:0.04em!important;word-spacing:0.12em!important;}
+  html.aurora-read-lineheight body, html.aurora-read-lineheight p, html.aurora-read-lineheight li{line-height:1.8!important;}
+  html.aurora-read-focusring *:focus-visible{outline:3.5px solid #FFD93D!important;outline-offset:3px!important;box-shadow:0 0 0 5px #111!important;}
+  @media print{ body > *:not(#auroraGuideModal){display:none!important;} #auroraGuideModal{position:static!important;background:#fff!important;padding:0!important;} #auroraGuideModal .no-print{display:none!important;} }
   /* ---------- Settings Sub-Pages & Security UI ---------- */
   .settings-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
   .settings-nav-btn{padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card-bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12.5px;cursor:pointer;box-shadow:2px 2px 0 rgba(var(--shadow-c),0.85);}
@@ -4204,6 +4208,8 @@
               <div class="sec-row"><span>Stronger contrast</span><button type="button" class="btn sm" id="readContrastBtn" onclick="toggleAuroraReadFlag('contrast')">Off</button></div>
               <div class="sec-row"><span>Less motion</span><button type="button" class="btn sm" id="readMotionBtn" onclick="toggleAuroraReadFlag('motion')">Off</button></div>
               <div class="sec-row"><span>Less transparency (solid surfaces)</span><button type="button" class="btn sm" id="readSolidBtn" onclick="toggleAuroraReadFlag('solid')">Off</button></div>
+              <div class="sec-row"><span>Dyslexia-friendly letter &amp; word spacing</span><button type="button" class="btn sm" id="readDyslexiaBtn" onclick="toggleAuroraReadFlag('dyslexia')">Off</button></div>
+              <div class="sec-row"><span>Relaxed line height (1.8×)</span><button type="button" class="btn sm" id="readLineHeightBtn" onclick="toggleAuroraReadFlag('lineheight')">Off</button></div>
             </div>
           </div>
         </div>
@@ -4216,6 +4222,8 @@
               <div class="sec-row"><span>Bold label charts</span><button type="button" class="btn sm" id="readBoldChartsBtn" onclick="toggleAuroraReadFlag('boldcharts')">Off</button></div>
               <div class="sec-row"><span>Match my device's light &amp; dark</span><button type="button" class="btn sm" id="readDeviceThemeBtn" onclick="toggleAuroraDeviceTheme()">Off</button></div>
               <div class="sec-row"><span>Reduce loud buttons</span><button type="button" class="btn sm" id="readCalmBtn" onclick="toggleAuroraReadFlag('calm')">Off</button></div>
+              <div class="sec-row"><span>High-visibility keyboard focus rings</span><button type="button" class="btn sm" id="readFocusRingBtn" onclick="toggleAuroraReadFlag('focusring')">Off</button></div>
+              <div class="sec-row"><span>Screen reader live announcements (ARIA)</span><button type="button" class="btn sm" id="readAriaBtn" onclick="toggleAuroraReadFlag('aria')">Off</button></div>
             </div>
           </div>
         </div>
@@ -4336,6 +4344,10 @@
                 <button type="button" class="btn sm" id="auroraLockNowBtn" onclick="lockAuroraApp()" style="display:none;">🔒 Lock now</button>
               </div>
             </div>
+            <div style="display:grid;gap:8px;margin-top:10px;">
+              <div class="sec-row"><span>Auto-lock when switching tabs / minimizing</span><button type="button" class="btn sm" id="secLockOnHideBtn" onclick="toggleSecPref('lockOnHide')">Off</button></div>
+              <div class="sec-row"><span>Require lock check before Export / Reset</span><button type="button" class="btn sm" id="secSensitiveConfirmBtn" onclick="toggleSecPref('sensitiveConfirm')">Off</button></div>
+            </div>
           </div>
         </div>
 
@@ -4453,9 +4465,9 @@
             <div class="panel-head"><h2>Telegram Quick Logging</h2></div>
             <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 10px;" id="tgBotDesc">Link your Telegram chat to log habits and captures directly into Aurora.</p>
             <ol style="margin:0 0 12px;padding-left:18px;font-size:12px;color:var(--ht-muted);display:grid;gap:4px;">
-              <li>Click <strong>Generate Link Code</strong> below to get your 1-time code.</li>
-              <li>Open Telegram and tap <strong>Open Bot</strong> (or search the Aurora bot).</li>
-              <li>Send <code style="font-family:'IBM Plex Mono',monospace;">/link YOUR-CODE</code> in the Telegram chat.</li>
+              <li>Click <strong>Generate Link Code</strong> below to create your 1-time code.</li>
+              <li>Open Telegram and search for <strong>@AuroraLifeOSBot</strong> (or tap <strong>Open Telegram Bot ↗</strong> below; bot tokens are managed via <strong>@BotFather</strong>).</li>
+              <li>Tap <strong>Start</strong> in Telegram and send <code style="font-family:'IBM Plex Mono',monospace;">/link YOUR-CODE</code>.</li>
               <li>Once linked, text <code style="font-family:'IBM Plex Mono',monospace;">/habit Water</code> or <code style="font-family:'IBM Plex Mono',monospace;">/idea Read book</code> anytime to log straight to Aurora.</li>
             </ol>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -11877,7 +11889,7 @@ window.triggerPwaInstall = async function(){
   function syncReadUI(){
     const sc = parseInt(localStorage.getItem('aurora_read_scale') || '100', 10);
     document.querySelectorAll('#readScaleRow [data-rscale]').forEach(b => b.classList.toggle('primary', parseInt(b.dataset.rscale, 10) === sc));
-    [['bold','readBoldBtn'],['contrast','readContrastBtn'],['motion','readMotionBtn'],['solid','readSolidBtn'],['cb','readCbBtn'],['boldcharts','readBoldChartsBtn'],['calm','readCalmBtn']].forEach(([k,id])=>{
+    [['bold','readBoldBtn'],['contrast','readContrastBtn'],['motion','readMotionBtn'],['solid','readSolidBtn'],['cb','readCbBtn'],['boldcharts','readBoldChartsBtn'],['calm','readCalmBtn'],['dyslexia','readDyslexiaBtn'],['lineheight','readLineHeightBtn'],['focusring','readFocusRingBtn'],['aria','readAriaBtn']].forEach(([k,id])=>{
       const el = document.getElementById(id);
       const on = localStorage.getItem('aurora_read_'+k) === 'true';
       if(el){ el.classList.toggle('primary', on); el.textContent = on ? 'On' : 'Off'; }
@@ -12529,7 +12541,19 @@ window.triggerPwaInstall = async function(){
     if(setupPat.length < 4){ toast('Tap at least 4 dots.'); return; }
     localStorage.setItem(PAT_KEY, await hashVal('pat:', setupPat.join('-')));
     document.getElementById('auroraPatternModal').style.display = 'none';
-    syncPinUI(); toast('Mobile Pattern Lock saved.');
+    syncPinUI();
+  const SEC_PREFS_KEY = 'aurora_sec_prefs';
+  function getSecPrefs(){ try{ return { lockOnHide:false, sensitiveConfirm:false, ...JSON.parse(localStorage.getItem(SEC_PREFS_KEY)||'{}') }; }catch(e){ return { lockOnHide:false, sensitiveConfirm:false }; } }
+  function syncSecPrefsUI(){
+    const sp = getSecPrefs();
+    const lh = document.getElementById('secLockOnHideBtn'); if(lh){ lh.textContent = sp.lockOnHide ? 'On' : 'Off'; lh.classList.toggle('primary', !!sp.lockOnHide); }
+    const sc = document.getElementById('secSensitiveConfirmBtn'); if(sc){ sc.textContent = sp.sensitiveConfirm ? 'On' : 'Off'; sc.classList.toggle('primary', !!sp.sensitiveConfirm); }
+  }
+  window.toggleSecPref = function(key){ const sp = getSecPrefs(); sp[key] = !sp[key]; localStorage.setItem(SEC_PREFS_KEY, JSON.stringify(sp)); syncSecPrefsUI(); toast('Security preference saved ✓'); };
+  syncSecPrefsUI();
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden && getSecPrefs().lockOnHide && typeof window.lockAuroraApp === 'function') window.lockAuroraApp();
+  }); toast('Mobile Pattern Lock saved.');
   };
   window.clearAuroraPattern = function(){
     localStorage.removeItem(PAT_KEY); syncPinUI(); toast('Pattern Lock removed.');
@@ -12553,7 +12577,19 @@ window.triggerPwaInstall = async function(){
       if(cred){
         localStorage.setItem(BIO_KEY, btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
         await logSecurityEvent('Face ID / Passkey Enabled', 'Device biometric lock configured');
-        syncPinUI(); toast('Face ID / Passkey enabled!');
+        syncPinUI();
+  const SEC_PREFS_KEY = 'aurora_sec_prefs';
+  function getSecPrefs(){ try{ return { lockOnHide:false, sensitiveConfirm:false, ...JSON.parse(localStorage.getItem(SEC_PREFS_KEY)||'{}') }; }catch(e){ return { lockOnHide:false, sensitiveConfirm:false }; } }
+  function syncSecPrefsUI(){
+    const sp = getSecPrefs();
+    const lh = document.getElementById('secLockOnHideBtn'); if(lh){ lh.textContent = sp.lockOnHide ? 'On' : 'Off'; lh.classList.toggle('primary', !!sp.lockOnHide); }
+    const sc = document.getElementById('secSensitiveConfirmBtn'); if(sc){ sc.textContent = sp.sensitiveConfirm ? 'On' : 'Off'; sc.classList.toggle('primary', !!sp.sensitiveConfirm); }
+  }
+  window.toggleSecPref = function(key){ const sp = getSecPrefs(); sp[key] = !sp[key]; localStorage.setItem(SEC_PREFS_KEY, JSON.stringify(sp)); syncSecPrefsUI(); toast('Security preference saved ✓'); };
+  syncSecPrefsUI();
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden && getSecPrefs().lockOnHide && typeof window.lockAuroraApp === 'function') window.lockAuroraApp();
+  }); toast('Face ID / Passkey enabled!');
       }
     }catch(e){ toast('Biometric setup cancelled or unavailable.'); }
   };
@@ -12633,6 +12669,18 @@ window.triggerPwaInstall = async function(){
     } else if(err){ err.textContent = 'Incorrect PIN. Try again.'; }
   };
   syncPinUI();
+  const SEC_PREFS_KEY = 'aurora_sec_prefs';
+  function getSecPrefs(){ try{ return { lockOnHide:false, sensitiveConfirm:false, ...JSON.parse(localStorage.getItem(SEC_PREFS_KEY)||'{}') }; }catch(e){ return { lockOnHide:false, sensitiveConfirm:false }; } }
+  function syncSecPrefsUI(){
+    const sp = getSecPrefs();
+    const lh = document.getElementById('secLockOnHideBtn'); if(lh){ lh.textContent = sp.lockOnHide ? 'On' : 'Off'; lh.classList.toggle('primary', !!sp.lockOnHide); }
+    const sc = document.getElementById('secSensitiveConfirmBtn'); if(sc){ sc.textContent = sp.sensitiveConfirm ? 'On' : 'Off'; sc.classList.toggle('primary', !!sp.sensitiveConfirm); }
+  }
+  window.toggleSecPref = function(key){ const sp = getSecPrefs(); sp[key] = !sp[key]; localStorage.setItem(SEC_PREFS_KEY, JSON.stringify(sp)); syncSecPrefsUI(); toast('Security preference saved ✓'); };
+  syncSecPrefsUI();
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden && getSecPrefs().lockOnHide && typeof window.lockAuroraApp === 'function') window.lockAuroraApp();
+  });
   if((localStorage.getItem(PIN_KEY) || localStorage.getItem(PAT_KEY) || localStorage.getItem(BIO_KEY)) && parseInt(localStorage.getItem(IDLE_KEY)||'0',10) > 0){
     window.lockAuroraApp();
   }
@@ -12749,30 +12797,34 @@ window.triggerPwaInstall = async function(){
     mod.style.display = 'flex';
   };
 
-  // Learning Guide (Printable PDF) & Interactive Quick Tour
+  // Learning Guide (In-App Modal with Back to Aurora + Print/PDF) & Interactive Quick Tour
   window.openAuroraPdfGuide = function(){
-    const w = window.open('', '_blank');
-    if(!w){ toast('Allow popups to open the Learning Guide PDF.'); return; }
-    w.document.write(`<!DOCTYPE html><html><head><title>Aurora Life OS — Complete Learning Guide</title><style>body{font-family:Inter,system-ui,sans-serif;max-width:780px;margin:36px auto;padding:0 24px;line-height:1.65;color:#111;}h1{font-size:28px;margin:0 0 4px;}h2{margin-top:24px;padding-bottom:6px;border-bottom:2px solid #111;font-size:18px;}code{background:#f1f5f9;padding:2px 6px;border-radius:5px;font-size:12px;}.card{border:2px solid #111;border-radius:14px;padding:14px 16px;margin:12px 0;background:#fafaf9;}.badge{display:inline-block;background:#5BE7A9;color:#111;font-weight:700;font-size:11px;padding:3px 9px;border-radius:999px;border:1.5px solid #111;}</style></head><body>
-      <span class="badge">AURORA LIFE OS • USER GUIDEBOOK</span>
-      <h1>Aurora Life OS — Complete Learning Guide</h1>
-      <p style="color:#555;">Your personal Mission Control for ideas, daily habits, focus sprints, mood tracking, and private encrypted sync.</p>
-      <h2>1. Dashboard &amp; Today's Focus</h2>
-      <div class="card"><p>Your main Dashboard surfaces <strong>Saved Today</strong>, <strong>Need Review</strong>, <strong>Active Experiments</strong>, <strong>Habit Score</strong>, and <strong>Momentum &amp; Milestones</strong>. Tap <strong>Start Today's Focus</strong> to lock in your top outcomes.</p></div>
-      <h2>2. Capture, Library &amp; Experiments</h2>
-      <div class="card"><p>Save thoughts, links, or action items in <strong>Capture</strong>, organize and filter them in <strong>Library</strong> (Inbox → Reviewing → Testing → Applied → Completed), and run structured experiments.</p></div>
-      <h2>3. Navigation Docks &amp; Animated Header Widgets</h2>
-      <div class="card"><p>Open <strong>Settings → Preferences &amp; Formats → Navigation Dock Style</strong> to choose <strong>Top Dock</strong>, <strong>Icon Rail (Left/Right)</strong>, or <strong>Floating Pill Dock</strong> on Desktop, and <strong>Top</strong>, <strong>Floating Pill</strong>, or <strong>Bottom Bar</strong> on Mobile (drag the glossy black liquid pill across icons to switch pages). Add up to 6 animated header widgets and hover over them for live insights or click to activate.</p></div>
-      <h2>4. Focus Music &amp; Northern Lights AI Voice</h2>
-      <div class="card"><p>Tap the <strong>Music</strong> icon in the header for elevating ambient soundscapes, or tap the <strong>Aurora Voice</strong> wave icon for hands-free voice reflection. Customize your AI voice and custom welcome message in <strong>Settings → Preferences &amp; Formats</strong>.</p></div>
-      <h2>5. Security, Device Lock &amp; XChaCha20 Privacy</h2>
-      <div class="card"><p>In <strong>Settings → Security</strong>, enable <strong>2FA Authenticator QR</strong>, manage active sessions under <strong>Your Devices</strong>, or set a <strong>Desktop PIN</strong> / <strong>Mobile Passkey or Pattern Lock</strong>. In <strong>Settings → Privacy &amp; Sync</strong>, turn on <strong>XChaCha20-Poly1305</strong> device encryption and run manual cloud syncs anytime.</p></div>
-      <h2>6. Telegram Quick Logging</h2>
-      <div class="card"><p>In <strong>Settings → Help</strong>, click <strong>Generate Link Code</strong>, open the Aurora Telegram bot, and send <code>/link YOUR-CODE</code>. Once linked, message <code>/habit &lt;name&gt;</code> or <code>/idea &lt;text&gt;</code> in Telegram to log directly into Aurora.</p></div>
-      <h2>7. Consent-Based App Updates &amp; Help Desk</h2>
-      <div class="card"><p>Aurora never changes your running version without consent. When an update is published, review the release summary in <strong>Settings → App Updates</strong> and click <strong>Update Now &amp; Refresh</strong>. Need help? Use <strong>Settings → Help → Send Us a Message</strong> to view your full message trail and replies.</p></div>
-      <script>window.print();<\/script></body></html>`);
-    w.document.close();
+    let mod = document.getElementById('auroraGuideModal');
+    if(!mod){
+      mod = document.createElement('div');
+      mod.id = 'auroraGuideModal';
+      mod.style.cssText = 'display:none;position:fixed;inset:0;z-index:2147483635;background:var(--bg);color:var(--ink);overflow-y:auto;padding:0 0 48px;';
+      document.body.appendChild(mod);
+    }
+    mod.innerHTML = `
+      <div class="no-print" style="position:sticky;top:0;z-index:10;background:var(--card-bg);border-bottom:3px solid var(--ink);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <button type="button" class="btn primary" onclick="document.getElementById('auroraGuideModal').style.display='none'">← Back to Aurora</button>
+        <strong style="font-family:'Space Grotesk',sans-serif;font-size:15px;">Aurora Life OS — Learning Guide</strong>
+        <button type="button" class="btn yellow" onclick="window.print()">🖨 Print / Save PDF</button>
+      </div>
+      <div style="max-width:780px;margin:28px auto;padding:0 20px;line-height:1.65;">
+        <span class="tag" style="background:var(--mint);color:#111;margin-bottom:8px;">AURORA LIFE OS • USER GUIDEBOOK</span>
+        <h1 style="font-size:28px;margin:6px 0 4px;">Aurora Life OS — Complete Learning Guide</h1>
+        <p style="color:var(--ht-muted);margin-bottom:20px;">Your personal Mission Control for ideas, daily habits, focus sprints, mood tracking, and private encrypted sync.</p>
+        <div class="panel" style="margin-bottom:14px;"><h3>1. Dashboard &amp; Today's Focus</h3><p>Your main Dashboard surfaces <strong>Saved Today</strong>, <strong>Need Review</strong>, <strong>Active Experiments</strong>, <strong>Habit Score</strong>, and <strong>Momentum &amp; Milestones</strong>. Tap <strong>Start Today's Focus</strong> to lock in your top outcomes.</p></div>
+        <div class="panel" style="margin-bottom:14px;"><h3>2. Capture, Library &amp; Experiments</h3><p>Save thoughts, links, or action items in <strong>Capture</strong>, organize and filter them in <strong>Library</strong> (Inbox → Reviewing → Testing → Applied → Completed), and run structured experiments.</p></div>
+        <div class="panel" style="margin-bottom:14px;"><h3>3. Navigation Docks &amp; 13 Animated Header Widgets</h3><p>Open <strong>Settings → Preferences &amp; Formats → Navigation Dock Style</strong> to choose <strong>Top Dock</strong>, <strong>Icon Rail (Left/Right)</strong>, or <strong>Floating Pill Dock</strong> on Desktop, and <strong>Top</strong>, <strong>Floating Pill</strong>, or <strong>Bottom Bar</strong> on Mobile (drag the glossy black liquid pill across icons to switch pages). Pin up to 6 animated 3D header widgets on desktop and hover for live insights or click to activate.</p></div>
+        <div class="panel" style="margin-bottom:14px;"><h3>4. Focus Music, Timer Defaults &amp; Northern Lights AI Voice</h3><p>Tap the <strong>Music</strong> icon in the header for 8 uplifting focus tracks, or tap <strong>Aurora Voice</strong> for hands-free voice reflection. Customize your AI voice, language/accent, Mic Test, custom welcome message, and Focus Timer sprint/break defaults in <strong>Settings → Preferences &amp; Formats</strong>.</p></div>
+        <div class="panel" style="margin-bottom:14px;"><h3>5. Security, Device Lock &amp; XChaCha20 Privacy</h3><p>In <strong>Settings → Security</strong>, enable <strong>2FA Authenticator QR</strong>, manage active sessions under <strong>Your Devices</strong>, set a <strong>Desktop PIN</strong> / <strong>Mobile Passkey or Pattern Lock</strong>, and turn on <strong>Auto-lock when switching tabs</strong>. In <strong>Settings → Privacy &amp; Sync</strong>, turn on <strong>XChaCha20-Poly1305</strong> device encryption.</p></div>
+        <div class="panel" style="margin-bottom:14px;"><h3>6. Telegram Quick Logging</h3><p>In <strong>Settings → Help</strong>, click <strong>Generate Link Code</strong>, open Telegram, search for <strong>@AuroraLifeOSBot</strong> (or tap <strong>Open Telegram Bot ↗</strong>; bot tokens are managed via <strong>@BotFather</strong>), tap <strong>Start</strong>, and send <code>/link YOUR-CODE</code>. Once linked, message <code>/habit &lt;name&gt;</code> or <code>/idea &lt;text&gt;</code> anytime.</p></div>
+        <div class="panel" style="margin-bottom:14px;"><h3>7. Consent-Based Updates, Push &amp; Plan Billing</h3><p>Aurora never changes your running version without consent. Review releases in <strong>Settings → App Updates</strong> and click <strong>Update Now &amp; Refresh</strong>. Check your active pack and UTR status in <strong>Settings → Plan &amp; Billing</strong>, and view Help Desk replies in <strong>Settings → Help</strong>.</p></div>
+      </div>`;
+    mod.style.display = 'block';
   };
 
   const TOUR_STEPS = [
