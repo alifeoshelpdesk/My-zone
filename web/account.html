@@ -35,6 +35,7 @@
       <p>Create an account or sign in below. <strong>Your website email &amp; password are the exact same login credentials used for the Aurora Life OS App.</strong> For paid plans, submit your Google Pay UPI Transaction ID / UTR—once confirmed in our Command Center within 24 hours, your app access unlocks automatically.</p>
     </div>
 
+    <div id="selectedPlanBanner" class="card" style="display:none;margin-bottom:16px;background:var(--yellow);padding:14px 18px;"></div>
     <div id="authPanel" class="grid-2">
       <div class="card">
         <span class="tag" style="background:var(--mint);">New User</span>
@@ -317,7 +318,16 @@ document.getElementById('acctSupForm').addEventListener('submit', async (e) => {
     source: 'web', subject: document.getElementById('acctSupSubj').value.trim(), message: document.getElementById('acctSupMsg').value.trim(), status: 'open'
   });
   out.textContent = error ? error.message : 'Sent to Life OS Help Desk!';
-  if (!error) { e.target.reset(); refreshSession(); }
+  if (!error) { e.target.reset(); (function(){
+  const qp = new URLSearchParams(location.search).get('plan');
+  const names = { free: 'Starter (Free)', pro: 'Aurora Pro', founder: 'Lifetime Founder' };
+  const banner = document.getElementById('selectedPlanBanner');
+  if (qp && names[qp] && banner) {
+    banner.style.display = 'block';
+    banner.innerHTML = '<strong>Selected Pack: ' + names[qp] + '</strong> — create an account or sign in below to continue with this pack.';
+  }
+})();
+refreshSession(); }
 });
 
 document.getElementById('regForm').addEventListener('submit', async (e) => {
@@ -340,10 +350,28 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   const { error } = await sb.auth.signInWithPassword({ email: document.getElementById('lEmail').value.trim(), password: document.getElementById('lPass').value });
   msg.style.color = error ? '#B91C1C' : '#0D8A57';
   msg.textContent = error ? error.message : 'Signed in!';
-  if (!error) refreshSession();
+  if (!error) (function(){
+  const qp = new URLSearchParams(location.search).get('plan');
+  const names = { free: 'Starter (Free)', pro: 'Aurora Pro', founder: 'Lifetime Founder' };
+  const banner = document.getElementById('selectedPlanBanner');
+  if (qp && names[qp] && banner) {
+    banner.style.display = 'block';
+    banner.innerHTML = '<strong>Selected Pack: ' + names[qp] + '</strong> — create an account or sign in below to continue with this pack.';
+  }
+})();
+refreshSession();
 });
 
-document.getElementById('acctSignOut').addEventListener('click', async () => { await sb.auth.signOut(); refreshSession(); });
+document.getElementById('acctSignOut').addEventListener('click', async () => { await sb.auth.signOut(); (function(){
+  const qp = new URLSearchParams(location.search).get('plan');
+  const names = { free: 'Starter (Free)', pro: 'Aurora Pro', founder: 'Lifetime Founder' };
+  const banner = document.getElementById('selectedPlanBanner');
+  if (qp && names[qp] && banner) {
+    banner.style.display = 'block';
+    banner.innerHTML = '<strong>Selected Pack: ' + names[qp] + '</strong> — create an account or sign in below to continue with this pack.';
+  }
+})();
+refreshSession(); });
 
 document.getElementById('buyForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -370,9 +398,27 @@ document.getElementById('buyForm').addEventListener('submit', async (e) => {
     msg.textContent = `Reference submitted! Our team will confirm within ${appCfg.confirm_hours || 24} hours.`;
     document.getElementById('buyUtr').value = '';
   }
-  refreshSession();
+  (function(){
+  const qp = new URLSearchParams(location.search).get('plan');
+  const names = { free: 'Starter (Free)', pro: 'Aurora Pro', founder: 'Lifetime Founder' };
+  const banner = document.getElementById('selectedPlanBanner');
+  if (qp && names[qp] && banner) {
+    banner.style.display = 'block';
+    banner.innerHTML = '<strong>Selected Pack: ' + names[qp] + '</strong> — create an account or sign in below to continue with this pack.';
+  }
+})();
+refreshSession();
 });
 
+(function(){
+  const qp = new URLSearchParams(location.search).get('plan');
+  const names = { free: 'Starter (Free)', pro: 'Aurora Pro', founder: 'Lifetime Founder' };
+  const banner = document.getElementById('selectedPlanBanner');
+  if (qp && names[qp] && banner) {
+    banner.style.display = 'block';
+    banner.innerHTML = '<strong>Selected Pack: ' + names[qp] + '</strong> — create an account or sign in below to continue with this pack.';
+  }
+})();
 refreshSession();
 </script>
 </body>
