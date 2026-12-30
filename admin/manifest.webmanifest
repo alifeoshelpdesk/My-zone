@@ -1,0 +1,24 @@
+{
+  "name": "Aurora Admin — Command Center",
+  "short_name": "Aurora Admin",
+  "description": "Aurora Life OS Command Center for managing users, billing, updates, support, and Dev Mode telemetry.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#08080A",
+  "theme_color": "#111116",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
