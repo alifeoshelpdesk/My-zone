@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F5F2">
 <title>Privacy &amp; Security — Aurora Life OS</title>
-<meta name="description" content="How Aurora Life OS protects your personal workspace with XChaCha20-Poly1305 encryption, 2FA, device locks, Supabase Row Level Security, and full JSON portability.">
+<meta name="description" content="How Aurora Life OS protects your personal workspace with on-device encryption, 2FA, device locks, strict account isolation, and full data export.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='4' y1='30' x2='36' y2='10' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%235BE7A9'/%3E%3Cstop offset='52%25' stop-color='%2359C3FF'/%3E%3Cstop offset='100%25' stop-color='%239F7AEA'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='6' y1='34' x2='34' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%239F7AEA'/%3E%3Cstop offset='55%25' stop-color='%2359C3FF'/%3E%3Cstop offset='100%25' stop-color='%235BE7A9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='%23111116'/%3E%3Cpath d='M-2 29 C6 19, 13 31, 22 19 C28 11, 35 16, 42 9 L42 20 C35 26, 29 22, 22 29 C13 38, 6 27, -2 36 Z' fill='url(%23g1)' opacity='.92'/%3E%3Cpath d='M-2 35 C8 25, 16 35, 25 25 C31 19, 36 23, 42 18 L42 42 L-2 42 Z' fill='url(%23g2)' opacity='.52'/%3E%3Cpath d='M20 5.5 L21.7 10.3 L26.5 12 L21.7 13.7 L20 18.5 L18.3 13.7 L13.5 12 L18.3 10.3 Z' fill='%23FFD93D'/%3E%3Ccircle cx='9.5' cy='10' r='1.4' fill='%23F7F5F2' opacity='.85'/%3E%3Ccircle cx='31.5' cy='7.5' r='1.1' fill='%235BE7A9' opacity='.9'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -20,47 +20,47 @@
     <div id="siteNavSlot"></div>
 
     <div class="page-hero">
-      <div class="pill"><span class="pill-dot"></span><span>Zero-Trust Architecture • Your Data Belongs to You</span></div>
+      <div class="pill"><span class="pill-dot"></span><span>Zero-Trust Privacy • Your Data Belongs to You</span></div>
       <h1>Privacy &amp; Security Built In</h1>
-      <p>Personal habits, private reflections, and experiments deserve cryptographic protection, strict database isolation, and complete portability.</p>
+      <p>Personal habits, private reflections, and daily goals deserve strong encryption, strict account isolation, and complete data ownership.</p>
     </div>
 
     <section class="grid-3">
       <div class="card">
-        <span class="tag" style="background:var(--mint);">Local Cryptography</span>
-        <h3>XChaCha20-Poly1305 Encryption</h3>
-        <p>Enable local device encryption inside Settings → Security so sensitive workspace entries are encrypted on your device before storage.</p>
+        <span class="tag" style="background:var(--mint);">On-Device Encryption</span>
+        <h3>Encrypted Local Storage</h3>
+        <p>Protect sensitive notes and reflections right on your device with strong local encryption before anything is ever stored or synced.</p>
       </div>
       <div class="card">
-        <span class="tag" style="background:var(--blue);">Database Isolation</span>
-        <h3>Supabase Row Level Security</h3>
-        <p>Every user table enforces strict per-user RLS policies (<code>auth.uid()</code>), ensuring only your verified session can read or update your records.</p>
+        <span class="tag" style="background:var(--blue);">Account Isolation</span>
+        <h3>Strictly Private Workspace</h3>
+        <p>Every account is isolated so only your verified sign-in session can read or update your personal habits, ideas, and journals.</p>
       </div>
       <div class="card">
         <span class="tag" style="background:var(--yellow);">Account Hardening</span>
         <h3>2FA Authenticator QR</h3>
-        <p>Pair any TOTP authenticator app via QR code in Settings to require a second factor on new logins.</p>
+        <p>Pair any authenticator app via QR code in Settings to require a 6-digit verification code on new device logins.</p>
       </div>
       <div class="card">
-        <span class="tag" style="background:var(--purple);">Device Locks</span>
+        <span class="tag" style="background:var(--purple);color:#fff;">Device Locks</span>
         <h3>Desktop PIN &amp; Mobile Passkey</h3>
-        <p>Lock desktop browsers with a quick PIN (the input automatically hides once armed and shows Remove PIN), or use Passkey &amp; Pattern Lock on mobile.</p>
+        <p>Lock desktop sessions with a quick PIN, secure mobile with Passkey or Pattern Lock, and enable automatic locking when switching tabs.</p>
       </div>
       <div class="card">
         <span class="tag" style="background:var(--coral);">Session Control</span>
         <h3>Active Devices Manager</h3>
-        <p>Inspect all signed-in devices from Settings and revoke access anytime if you lose a phone or switch machines.</p>
+        <p>See every device signed into your Aurora account and sign out other devices remotely in one tap.</p>
       </div>
       <div class="card">
         <span class="tag" style="background:var(--mint);">100% Portability</span>
-        <h3>JSON Export, Restore &amp; Reset</h3>
-        <p>Download your entire workspace as JSON, restore backups in one click, trigger a Danger Zone Factory Reset, or permanently delete your account.</p>
+        <h3>Export, Restore &amp; Delete</h3>
+        <p>Download your complete workspace as JSON or CSV anytime, restore backups in one click, or permanently wipe your account.</p>
       </div>
     </section>
 
     <section class="cta-box">
-      <div><h2 style="font-size:26px;margin-bottom:4px;">Want to inspect Aurora's security settings live?</h2><p style="margin:0;">Create a free account and open Settings → Security &amp; Privacy.</p></div>
-      <a class="btn" style="background:#111;color:#fff;" href="./account.html">Create Free Account →</a>
+      <div><h2 style="font-size:26px;margin-bottom:4px;">Ready for a private personal workspace?</h2><p style="margin:0;">Create your account and configure your security locks in under a minute.</p></div>
+      <a class="btn" style="background:#111;color:#fff;" href="./account.html?next=get-app">Get App →</a>
     </section>
 
     <div id="siteFooterSlot"></div>
