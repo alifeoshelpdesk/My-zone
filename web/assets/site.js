@@ -34,7 +34,7 @@ window.auroraEsc = function(s){
 
   const promoEl = document.getElementById('sitePromoSlot');
   if (promoEl) {
-    promoEl.innerHTML = `<div id="promoBar" class="promo-bar"><span id="promoText"></span><a id="promoCta" class="promo-cta" href="https://aurora-life-os-peach.vercel.app/">Open App</a></div>`;
+    promoEl.innerHTML = `<div id="promoBar" class="promo-bar"><span id="promoText"></span><a id="promoCta" class="promo-cta" href="./account.html?next=get-app">Get App</a></div>`;
   }
 
   const navEl = document.getElementById('siteNavSlot');
@@ -74,7 +74,7 @@ window.auroraEsc = function(s){
         <a class="btn" href="./account.html" title="Account, Register &amp; Purchase" aria-label="Account">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </a>
-        <a class="btn btn-primary" href="https://aurora-life-os-peach.vercel.app/">Open App</a>
+        <a class="btn btn-primary" href="./account.html?next=get-app">Get App</a>
       </div>
     </nav>
     <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
@@ -85,7 +85,7 @@ window.auroraEsc = function(s){
       </div>
       ${navItems.map(n => `<a href="${n.href}" class="${isActive(n.href) ? 'active' : ''}">${n.label}</a>`).join('')}
       <a href="./account.html" class="${isActive('./account.html') ? 'active' : ''}">Account &amp; Orders</a>
-      <a class="btn btn-primary" style="margin-top:auto;" href="https://aurora-life-os-peach.vercel.app/">Open Live App ↗</a>
+      <a class="btn btn-primary" style="margin-top:auto;" href="./account.html?next=get-app">Get App →</a>
     </aside>`;
 
     const toggleDrawer = (open) => {
@@ -110,8 +110,7 @@ window.auroraEsc = function(s){
       <span>© 2026 MC Enterprise • Aurora Life OS v5.2.2</span>
       <div class="footer-links">
         ${navItems.map(n => `<a href="${n.href}">${n.label}</a>`).join('')}
-        <a href="./account.html">Account</a>
-        <a href="https://aurora-life-os-peach.vercel.app/">Open App</a>
+        <a href="./account.html?next=get-app">Get App</a>
       </div>
     </footer>`;
   }
@@ -136,8 +135,8 @@ window.auroraEsc = function(s){
       if (cfg.announcement_enabled && cfg.announcement_text && document.getElementById('promoBar')) {
         document.getElementById('promoText').textContent = cfg.announcement_text;
         const cta = document.getElementById('promoCta');
-        cta.textContent = cfg.announcement_cta_label || 'Open App';
-        cta.href = cfg.announcement_cta_url || 'https://aurora-life-os-peach.vercel.app/';
+        cta.textContent = cfg.announcement_cta_label || 'Get App';
+        cta.href = './account.html?next=get-app';
         document.getElementById('promoBar').classList.add('show');
       }
       if (cfg.hero_headline && document.getElementById('heroHeadline')) {
