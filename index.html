@@ -7413,7 +7413,7 @@ async function toggleAuroraListening(){
     auroraAnalyser.fftSize=64;
     auroraDataArr=new Uint8Array(auroraAnalyser.frequencyBinCount);
     src.connect(auroraAnalyser);
-  if(auroraAudioCtx && auroraAudioCtx.state==='suspended'){
+  }else if(auroraAudioCtx && auroraAudioCtx.state==='suspended'){
     try{ await auroraAudioCtx.resume(); }catch(e){}
   }
   if(window.speechSynthesis){
@@ -12567,19 +12567,7 @@ window.triggerPwaInstall = async function(){
     if(setupPat.length < 4){ toast('Tap at least 4 dots.'); return; }
     localStorage.setItem(PAT_KEY, await hashVal('pat:', setupPat.join('-')));
     document.getElementById('auroraPatternModal').style.display = 'none';
-    syncPinUI();
-  const SEC_PREFS_KEY = 'aurora_sec_prefs';
-  function getSecPrefs(){ try{ return { lockOnHide:false, sensitiveConfirm:false, ...JSON.parse(localStorage.getItem(SEC_PREFS_KEY)||'{}') }; }catch(e){ return { lockOnHide:false, sensitiveConfirm:false }; } }
-  function syncSecPrefsUI(){
-    const sp = getSecPrefs();
-    const lh = document.getElementById('secLockOnHideBtn'); if(lh){ lh.textContent = sp.lockOnHide ? 'On' : 'Off'; lh.classList.toggle('primary', !!sp.lockOnHide); }
-    const sc = document.getElementById('secSensitiveConfirmBtn'); if(sc){ sc.textContent = sp.sensitiveConfirm ? 'On' : 'Off'; sc.classList.toggle('primary', !!sp.sensitiveConfirm); }
-  }
-  window.toggleSecPref = function(key){ const sp = getSecPrefs(); sp[key] = !sp[key]; localStorage.setItem(SEC_PREFS_KEY, JSON.stringify(sp)); syncSecPrefsUI(); toast('Security preference saved ✓'); };
-  syncSecPrefsUI();
-  document.addEventListener('visibilitychange', ()=>{
-    if(document.hidden && getSecPrefs().lockOnHide && typeof window.lockAuroraApp === 'function') window.lockAuroraApp();
-  }); toast('Mobile Pattern Lock saved.');
+    syncPinUI(); toast('Mobile Pattern Lock saved.');
   };
   window.clearAuroraPattern = function(){
     localStorage.removeItem(PAT_KEY); syncPinUI(); toast('Pattern Lock removed.');
@@ -12603,19 +12591,7 @@ window.triggerPwaInstall = async function(){
       if(cred){
         localStorage.setItem(BIO_KEY, btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
         await logSecurityEvent('Face ID / Passkey Enabled', 'Device biometric lock configured');
-        syncPinUI();
-  const SEC_PREFS_KEY = 'aurora_sec_prefs';
-  function getSecPrefs(){ try{ return { lockOnHide:false, sensitiveConfirm:false, ...JSON.parse(localStorage.getItem(SEC_PREFS_KEY)||'{}') }; }catch(e){ return { lockOnHide:false, sensitiveConfirm:false }; } }
-  function syncSecPrefsUI(){
-    const sp = getSecPrefs();
-    const lh = document.getElementById('secLockOnHideBtn'); if(lh){ lh.textContent = sp.lockOnHide ? 'On' : 'Off'; lh.classList.toggle('primary', !!sp.lockOnHide); }
-    const sc = document.getElementById('secSensitiveConfirmBtn'); if(sc){ sc.textContent = sp.sensitiveConfirm ? 'On' : 'Off'; sc.classList.toggle('primary', !!sp.sensitiveConfirm); }
-  }
-  window.toggleSecPref = function(key){ const sp = getSecPrefs(); sp[key] = !sp[key]; localStorage.setItem(SEC_PREFS_KEY, JSON.stringify(sp)); syncSecPrefsUI(); toast('Security preference saved ✓'); };
-  syncSecPrefsUI();
-  document.addEventListener('visibilitychange', ()=>{
-    if(document.hidden && getSecPrefs().lockOnHide && typeof window.lockAuroraApp === 'function') window.lockAuroraApp();
-  }); toast('Face ID / Passkey enabled!');
+        syncPinUI(); toast('Face ID / Passkey enabled!');
       }
     }catch(e){ toast('Biometric setup cancelled or unavailable.'); }
   };
