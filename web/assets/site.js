@@ -85,6 +85,7 @@ window.auroraEsc = function(s){
       </div>
       ${navItems.map(n => `<a href="${n.href}" class="${isActive(n.href) ? 'active' : ''}">${n.label}</a>`).join('')}
       <a href="./account.html" class="${isActive('./account.html') ? 'active' : ''}">Account &amp; Orders</a>
+      <button class="btn" id="mobileThemeBtn" type="button" style="margin-top:6px;">Switch Theme (${saved === 'dark' ? 'Light' : 'Dark'})</button>
       <a class="btn btn-primary" style="margin-top:auto;" href="./account.html?next=get-app">Get App →</a>
     </aside>`;
 
@@ -96,20 +97,29 @@ window.auroraEsc = function(s){
     document.getElementById('mobileDrawerClose').addEventListener('click', () => toggleDrawer(false));
     document.getElementById('mobileDrawerBackdrop').addEventListener('click', () => toggleDrawer(false));
 
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+    const applyThemeToggle = () => {
       const isDark = document.body.classList.toggle('theme-dark');
       document.body.classList.toggle('theme-light', !isDark);
       localStorage.setItem('aurora_web_theme', isDark ? 'dark' : 'light');
       document.getElementById('themeToggleBtn').textContent = isDark ? 'Light' : 'Dark';
-    });
+      const mt = document.getElementById('mobileThemeBtn');
+      if (mt) mt.textContent = `Switch Theme (${isDark ? 'Light' : 'Dark'})`;
+    };
+    document.getElementById('themeToggleBtn').addEventListener('click', applyThemeToggle);
+    const mtBtn = document.getElementById('mobileThemeBtn');
+    if (mtBtn) mtBtn.addEventListener('click', applyThemeToggle);
   }
 
   const footEl = document.getElementById('siteFooterSlot');
   if (footEl) {
     footEl.innerHTML = `<footer>
-      <span>© 2026 MC Enterprise • Aurora Life OS v5.2.2</span>
+      <span>© 2026 MC Enterprise • Aurora Life OS</span>
       <div class="footer-links">
-        ${navItems.map(n => `<a href="${n.href}">${n.label}</a>`).join('')}
+        <a href="./features.html">Features</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./contact.html">Contact</a>
         <a href="./account.html?next=get-app">Get App</a>
       </div>
     </footer>`;
