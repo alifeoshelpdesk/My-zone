@@ -8391,29 +8391,59 @@ function speakAurora(text, onDone){
   const speakBrowserSync = ()=>{
     const gender = state.voiceGender || 'female';
     const style = state.voiceStyle || 'sweet';
-    const voice = pickVoice(gender, style);
+    const preferredVoice = pickVoice(gender, style);
+    const localFallbackVoice = (_getVoices() || []).find(v => v.localService && /^en/i.test(v.lang)) || null;
     const prosody = VOICE_STYLE_PROSODY[style] || VOICE_STYLE_PROSODY.sweet;
     const clean = String(text||'').replace(/\s+—\s+/g, ', ').replace(/;/g, '. ').trim();
     const chunks = (clean.match(/[^.!?]+[.!?]*/g) || [clean]).map(s=>s.trim()).filter(Boolean);
     if(!chunks.length){ finish(); return; }
     let idx = 0;
-    const speakNext = ()=>{
-      if(!auroraSpeaking || idx >= chunks.length){ finish(); return; }
-      const utter = new SpeechSynthesisUtterance(chunks[idx++]);
+    const speakChunk = (chunkText, useFallbackVoice)=>{
+      if(!auroraSpeaking){ finish(); return; }
+      const utter = new SpeechSynthesisUtterance(chunkText);
       window.__auroraActiveUtter = utter;
-      if(voice) utter.voice = voice;
+      const chosen = useFallbackVoice ? localFallbackVoice : preferredVoice;
+      if(chosen) utter.voice = chosen;
       utter.rate = prosody.rate;
       utter.pitch = 1.0;
       utter.volume = Math.max(0.85, prosody.volume || 1.0);
+      let started = false;
+      const watchdog = setTimeout(()=>{
+        if(!started && auroraSpeaking && !useFallbackVoice && chosen && chosen !== localFallbackVoice){
+          try{ window.speechSynthesis.cancel(); }catch(e){}
+          speakChunk(chunkText, true);
+        }
+      }, 900);
+      utter.onstart = ()=>{ started = true; clearTimeout(watchdog); };
       utter.onend = ()=>{
+        clearTimeout(watchdog);
         if(!auroraSpeaking) return;
         if(idx >= chunks.length) finish();
         else setTimeout(speakNext, 60);
       };
-      utter.onerror = finish;
-      try{ window.speechSynthesis.resume(); window.speechSynthesis.speak(utter); }catch(e){ finish(); }
+      utter.onerror = ()=>{
+        clearTimeout(watchdog);
+        if(!started && auroraSpeaking && !useFallbackVoice && chosen && chosen !== localFallbackVoice){
+          speakChunk(chunkText, true);
+          return;
+        }
+        finish();
+      };
+      try{
+        if(window.speechSynthesis.paused) window.speechSynthesis.resume();
+        window.speechSynthesis.speak(utter);
+      }catch(e){ finish(); }
     };
-    setTimeout(speakNext, 45);
+    const speakNext = ()=>{
+      if(!auroraSpeaking || idx >= chunks.length){ finish(); return; }
+      speakChunk(chunks[idx++], false);
+    };
+    if(window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)){
+      try{ window.speechSynthesis.cancel(); }catch(e){}
+      setTimeout(speakNext, 60);
+    } else {
+      speakNext();
+    }
   };
   if(state.ttsApiKey && state.ttsProvider && state.ttsProvider !== 'browser'){
     _playCloudTTS(text, finish).then(usedCloud=>{
@@ -9598,21 +9628,76 @@ const VOICE_STYLE_PHRASING = {
   british:   (greeting, name) => `${greeting}, ${name}. Welcome back to Aurora.`,
   seductive: (greeting, name) => `${greeting}, ${name}! Great to see you — you've got this today.`,
 };
+function _armWelcomeOnGesture(){
+  if(window.__auroraWelcomeArmed || window.__auroraWelcomeSpoken) return;
+  window.__auroraWelcomeArmed = true;
+  const fire = ()=>{
+    ['pointerdown','click','keydown','touchstart'].forEach(ev=>document.removeEventListener(ev, fire, true));
+    window.__auroraWelcomeArmed = false;
+    if(!window.__auroraWelcomeSpoken && state.voiceWelcomeEnabled !== false){
+      _speakOnce(_welcomeLine(state.name), { onlyOnce: true });
+    }
+  };
+  ['pointerdown','click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev, fire, { capture: true, passive: true }));
+}
 function _speakOnce(text, { onlyOnce } = {}){
-  if(onlyOnce){ if(window.__auroraWelcomeSpoken) return; window.__auroraWelcomeSpoken = true; }
+  if(onlyOnce && window.__auroraWelcomeSpoken) return;
   _playCloudTTS(text).then(usedCloud=>{
-    if(usedCloud || !('speechSynthesis' in window)) return;
+    if(usedCloud){
+      if(onlyOnce) window.__auroraWelcomeSpoken = true;
+      return;
+    }
+    if(!('speechSynthesis' in window)) return;
     _voicesReady().then(()=>{
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
+      if(onlyOnce && window.__auroraWelcomeSpoken) return;
+      if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
+        try{ window.speechSynthesis.cancel(); }catch(e){}
+      }
       const gender = state.voiceGender || 'female', style = state.voiceStyle || 'sweet';
-      const voice = pickVoice(gender, style);
-      if(voice) utter.voice = voice;
+      const preferredVoice = pickVoice(gender, style);
+      const localFallback = (_getVoices() || []).find(v => v.localService && /^en/i.test(v.lang)) || null;
       const prosody = VOICE_STYLE_PROSODY[style] || VOICE_STYLE_PROSODY.sweet;
-      utter.rate = prosody.rate;
-      utter.pitch = 1.0;
-      utter.volume = prosody.volume;
-      window.speechSynthesis.speak(utter);
+      const tryUtter = (useFallback)=>{
+        const utter = new SpeechSynthesisUtterance(text);
+        window.__auroraWelcomeUtter = utter;
+        const chosen = useFallback ? localFallback : preferredVoice;
+        if(chosen) utter.voice = chosen;
+        utter.rate = prosody.rate;
+        utter.pitch = 1.0;
+        utter.volume = prosody.volume;
+        let started = false;
+        const startGuard = setTimeout(()=>{
+          if(!started && onlyOnce && !window.__auroraWelcomeSpoken){
+            if(!useFallback && chosen && chosen !== localFallback){
+              try{ window.speechSynthesis.cancel(); }catch(e){}
+              tryUtter(true);
+            } else {
+              _armWelcomeOnGesture();
+            }
+          }
+        }, 700);
+        utter.onstart = ()=>{
+          started = true;
+          clearTimeout(startGuard);
+          if(onlyOnce) window.__auroraWelcomeSpoken = true;
+        };
+        utter.onerror = (ev)=>{
+          clearTimeout(startGuard);
+          if(!useFallback && chosen && chosen !== localFallback && ev && ev.error !== 'not-allowed'){
+            tryUtter(true);
+            return;
+          }
+          if(onlyOnce && !window.__auroraWelcomeSpoken) _armWelcomeOnGesture();
+        };
+        try{
+          if(window.speechSynthesis.paused) window.speechSynthesis.resume();
+          window.speechSynthesis.speak(utter);
+        }catch(e){
+          clearTimeout(startGuard);
+          if(onlyOnce && !window.__auroraWelcomeSpoken) _armWelcomeOnGesture();
+        }
+      };
+      tryUtter(false);
     });
   });
 }
@@ -9634,7 +9719,12 @@ window.saveCustomWelcomeMsg = function(){
   const saved = localStorage.getItem('aurora_custom_welcome') || (typeof state === 'object' && state && state.customWelcome) || '';
   if(inp && saved) inp.value = saved;
 })();
-function speakWelcome(name){ if(state.voiceWelcomeEnabled !== false) _speakOnce(_welcomeLine(name), { onlyOnce: true }); }
+function speakWelcome(name){
+  if(state.voiceWelcomeEnabled !== false){
+    _armWelcomeOnGesture();
+    _speakOnce(_welcomeLine(name), { onlyOnce: true });
+  }
+}
 function previewWelcomeVoice(){
   if(!('speechSynthesis' in window)){ toast('Speech not supported in this browser'); return; }
   _speakOnce(_welcomeLine(state.name));
