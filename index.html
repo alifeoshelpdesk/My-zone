@@ -3865,6 +3865,7 @@
       <button type="button" class="settings-nav-btn" data-stab="privacy" onclick="setSettingsTab('privacy')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Privacy &amp; Sync</button>
       <button type="button" class="settings-nav-btn" data-stab="help" onclick="setSettingsTab('help')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Help</button>
       <button type="button" class="settings-nav-btn" data-stab="updates" onclick="setSettingsTab('updates')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>App Updates</button>
+      <button type="button" class="settings-nav-btn" data-stab="billing" onclick="setSettingsTab('billing')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Plan &amp; Billing</button>
     </div>
 
     <!-- 1. PROFILE -->
@@ -4118,7 +4119,63 @@
                 </select>
                 <input type="password" id="ttsApiKeyInput" placeholder="Paste API key for studio-grade human voice" style="flex:1;min-width:170px;border:2px solid var(--ink);border-radius:10px;padding:8px 11px;background:var(--bg);color:var(--ink);font-size:12.5px;" autocomplete="off" />
               </div>
-              <button class="btn" type="button" style="margin-top:10px;" onclick="previewWelcomeVoice()">▶ Preview voice</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;">
+                <button class="btn" type="button" onclick="previewWelcomeVoice()">▶ Preview voice</button>
+                <button class="btn sm" type="button" id="micTestBtn" onclick="testAuroraMic()">🎙 Test Mic</button>
+                <button class="btn sm" type="button" onclick="clearAuroraVoiceTranscript()">Clear Transcript</button>
+              </div>
+              <div id="micTestWrap" style="display:none;margin-top:8px;">
+                <div style="font-size:11.5px;color:var(--ht-muted);margin-bottom:4px;" id="micTestLabel">Listening for microphone input...</div>
+                <div style="height:8px;border-radius:999px;background:rgba(128,128,140,0.2);overflow:hidden;border:1px solid var(--ink);">
+                  <div id="micTestMeterFill" style="height:100%;width:0%;background:var(--mint);transition:width .08s linear;"></div>
+                </div>
+              </div>
+              <div class="settings-label" style="margin-top:12px;">Speech Recognition Language / Accent</div>
+              <select id="voiceLangSelect" onchange="setAuroraVoiceLang(this.value)" style="width:100%;border:2px solid var(--ink);border-radius:10px;padding:8px 11px;background:var(--bg);color:var(--ink);font-size:12.5px;">
+                <option value="en-US">English (United States)</option>
+                <option value="en-GB">English (United Kingdom)</option>
+                <option value="en-IN">English (India)</option>
+                <option value="en-AU">English (Australia)</option>
+                <option value="en-CA">English (Canada)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head"><h2>Focus Timer &amp; Break Defaults</h2></div>
+            <div class="settings-field">
+              <div class="settings-label">Default Sprint Length</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" id="focusDefaultMinsRow">
+                <button type="button" class="btn sm" data-fmins="15" onclick="setFocusDefaultMins(15)">15 min</button>
+                <button type="button" class="btn sm" data-fmins="25" onclick="setFocusDefaultMins(25)">25 min</button>
+                <button type="button" class="btn sm" data-fmins="45" onclick="setFocusDefaultMins(45)">45 min</button>
+                <button type="button" class="btn sm" data-fmins="50" onclick="setFocusDefaultMins(50)">50 min</button>
+              </div>
+            </div>
+            <div class="settings-field">
+              <div class="settings-label">Default Break Length</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" id="focusBreakMinsRow">
+                <button type="button" class="btn sm" data-bmins="5" onclick="setFocusBreakMins(5)">5 min</button>
+                <button type="button" class="btn sm" data-bmins="10" onclick="setFocusBreakMins(10)">10 min</button>
+                <button type="button" class="btn sm" data-bmins="15" onclick="setFocusBreakMins(15)">15 min</button>
+              </div>
+            </div>
+            <div style="display:grid;gap:8px;margin-top:8px;">
+              <div class="sec-row"><span>Auto-start Break after Sprint</span><button type="button" class="btn sm" id="focusAutoBreakBtn" onclick="toggleFocusPref('autoBreak')">Off</button></div>
+              <div class="sec-row"><span>End-of-Sprint Harmonic Chime</span><button type="button" class="btn sm" id="focusChimeBtn" onclick="toggleFocusPref('chime')">On</button></div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-head">
+              <h2>Keyboard Shortcuts (Desktop)</h2>
+              <button type="button" class="btn sm" id="hotkeysToggleBtn" onclick="toggleAuroraHotkeys()">On</button>
+            </div>
+            <div style="display:grid;gap:6px;font-size:12.5px;">
+              <div class="sec-row"><span>Quick Capture</span><code>Ctrl / Cmd + K</code></div>
+              <div class="sec-row"><span>Aurora AI Voice Mode</span><code>Ctrl / Cmd + Shift + V</code></div>
+              <div class="sec-row"><span>Cycle Theme (Light / Dark / Neo)</span><code>Ctrl / Cmd + Shift + D</code></div>
+              <div class="sec-row"><span>Start / Pause Focus Timer</span><code>Space (on Focus page)</code></div>
             </div>
           </div>
         </div>
@@ -4185,6 +4242,30 @@
               <div class="sec-row"><span>Habit Streaks &amp; Milestones</span><button type="button" class="btn sm" data-pcat="habits" onclick="togglePushCat('habits')">On</button></div>
               <div class="sec-row"><span>App Updates &amp; Announcements</span><button type="button" class="btn sm" data-pcat="updates" onclick="togglePushCat('updates')">On</button></div>
               <div class="sec-row"><span>Help Desk Replies</span><button type="button" class="btn sm" data-pcat="support" onclick="togglePushCat('support')">On</button></div>
+            </div>
+            <div class="settings-label" style="margin-top:16px;">Quiet Hours &amp; Daily Reminders</div>
+            <div style="display:grid;gap:8px;margin-top:6px;">
+              <div class="sec-row"><span>Do Not Disturb (Quiet Hours)</span><button type="button" class="btn sm" id="quietHoursBtn" onclick="toggleQuietHours()">Off</button></div>
+              <div class="ht-two-col">
+                <div class="settings-field" style="margin:0;">
+                  <div class="settings-label">Quiet Start</div>
+                  <input type="time" id="quietStartInput" value="22:00" onchange="saveQuietHours()">
+                </div>
+                <div class="settings-field" style="margin:0;">
+                  <div class="settings-label">Quiet End</div>
+                  <input type="time" id="quietEndInput" value="07:00" onchange="saveQuietHours()">
+                </div>
+              </div>
+              <div class="ht-two-col">
+                <div class="settings-field" style="margin:0;">
+                  <div class="settings-label">Morning Check-In</div>
+                  <input type="time" id="morningRemInput" value="08:30" onchange="saveQuietHours()">
+                </div>
+                <div class="settings-field" style="margin:0;">
+                  <div class="settings-label">Evening Reflection</div>
+                  <input type="time" id="eveningRemInput" value="21:00" onchange="saveQuietHours()">
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -4437,6 +4518,32 @@
           <div class="panel">
             <div class="panel-head"><h2>Last 3 Recent Updates</h2></div>
             <div id="recentUpdatesHistory" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. PLAN & BILLING -->
+    <div class="settings-subpage" id="stab-billing">
+      <div class="settings-columns" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+        <div class="settings-col" style="flex:1 1 460px;min-width:0;max-width:540px;">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Active Plan &amp; Entitlements</h2>
+              <span class="tag" id="billingPlanTag">Free Starter</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--ht-muted);margin:0 0 12px;" id="billingPlanDesc">View your active Aurora Life OS pack, unlocked modules, and upgrade options.</p>
+            <div id="billingFeaturesList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn primary sm" href="https://aurora-life-os-web.vercel.app/account.html" target="_blank">Upgrade / Manage Billing ↗</a>
+              <button type="button" class="btn sm" onclick="loadAuroraBillingTab()">Refresh Status</button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-col" style="flex:1 1 420px;min-width:0;max-width:520px;">
+          <div class="panel">
+            <div class="panel-head"><h2>Recent Orders &amp; UTR Status</h2></div>
+            <div id="billingOrdersList" style="display:grid;gap:8px;font-size:12.5px;color:var(--ht-muted);">Loading billing history...</div>
           </div>
         </div>
       </div>
@@ -6356,7 +6463,7 @@ function triggerVoiceCapture(targetInputId, btn){
   voiceActiveBtn = btn;
 
   voiceRecognition = new SpeechRecognition();
-  voiceRecognition.lang = 'en-US';
+  voiceRecognition.lang = localStorage.getItem('aurora_voice_lang') || 'en-US';
   voiceRecognition.interimResults = true;
   voiceRecognition.continuous = true;
 
@@ -7320,7 +7427,7 @@ function ensureAuroraRecognition(statusEl){
   auroraRecognition=new SR();
   auroraRecognition.continuous=true;
   auroraRecognition.interimResults=true;
-  auroraRecognition.lang='en-US';
+  auroraRecognition.lang = localStorage.getItem('aurora_voice_lang') || 'en-US';
   auroraRecognition.onresult=(ev)=>{
     if(auroraSuppressRestart) return;
     let interim='', final='';
@@ -8541,7 +8648,17 @@ function toggleFocusTimer(){
       clearInterval(window.__focusTimerId); window.__focusTimerId = null;
       window.__focusTimerSecs = 0;
       _paintFocusTimer('Done!');
+      const fp = JSON.parse(localStorage.getItem('aurora_focus_prefs') || '{"mins":25,"breakMins":5,"autoBreak":false,"chime":true}');
+      if(fp.chime !== false && typeof playFocusDoneChime === 'function') playFocusDoneChime();
       toast('Focus session complete! Great work.');
+      if(fp.autoBreak && !window.__focusInBreak){
+        window.__focusInBreak = true;
+        window.__focusTimerSecs = (fp.breakMins || 5) * 60;
+        _paintFocusTimer('Break…');
+        toggleFocusTimer();
+      } else {
+        window.__focusInBreak = false;
+      }
       return;
     }
     _paintFocusTimer('Focusing…');
@@ -11534,7 +11651,195 @@ window.triggerPwaInstall = async function(){
     if(tab === 'sec'){ loadAuroraMfaStatus(); loadYourDevices(); loadRecentSecurityAlerts(); }
     if(tab === 'help'){ loadAppSupportHistory(); }
     if(tab === 'privacy'){ refreshSyncStatusUI(); }
+    if(tab === 'billing'){ loadAuroraBillingTab(); }
   };
+
+  // Plan & Billing Tab
+  window.loadAuroraBillingTab = async function(){
+    const tag = document.getElementById('billingPlanTag');
+    const desc = document.getElementById('billingPlanDesc');
+    const featsEl = document.getElementById('billingFeaturesList');
+    const ordersEl = document.getElementById('billingOrdersList');
+    if(!tag || !ordersEl) return;
+    if(!sb || !sbUser){
+      tag.textContent = 'Guest / Local';
+      if(desc) desc.textContent = 'Sign in with your Aurora account to view plan entitlements and billing history.';
+      if(featsEl) featsEl.innerHTML = '';
+      ordersEl.textContent = 'Sign in to view your orders.';
+      return;
+    }
+    try{
+      const [{ data: prof }, { data: plans }, { data: orders }] = await Promise.all([
+        sb.from('profiles').select('plan_slug, plan_status').eq('id', sbUser.id).maybeSingle(),
+        sb.from('plans').select('*').eq('is_active', true),
+        sb.from('payments').select('*').eq('user_id', sbUser.id).order('created_at', { ascending: false }).limit(10)
+      ]);
+      const slug = (prof && prof.plan_slug) || 'free';
+      const status = (prof && prof.plan_status) || 'active';
+      const activePlan = (plans || []).find(p => p.slug === slug);
+      tag.textContent = (activePlan ? activePlan.name : slug.toUpperCase()) + ' • ' + status.toUpperCase();
+      tag.style.background = slug === 'free' ? '' : 'var(--mint)';
+      tag.style.color = slug === 'free' ? '' : '#111';
+      if(desc && activePlan) desc.textContent = activePlan.description || 'Active Aurora Life OS subscription.';
+      if(featsEl && activePlan && activePlan.allowed_features){
+        const af = activePlan.allowed_features;
+        featsEl.innerHTML = Object.keys(af).filter(k=>af[k]).map(k => `<span class="tag" style="background:var(--mint);color:#111;">✓ ${escHtml(k.replace(/_/g,' '))}</span>`).join('');
+      }
+      if(!orders || !orders.length){
+        ordersEl.textContent = 'No payment or UTR orders found yet.';
+      } else {
+        ordersEl.innerHTML = orders.map(o => `<div class="sec-row"><div><strong>${escHtml((o.plan_slug||'').toUpperCase())}</strong> (${escHtml(o.currency||'INR')} ${escHtml(o.amount)})<div style="font-size:11px;color:var(--ht-muted);">UTR: ${escHtml(o.utr||'—')} • ${escHtml(window.auroraFormatDate(o.created_at))}</div></div><span class="tag">${escHtml(o.status||'pending')}</span></div>`).join('');
+      }
+    }catch(e){ ordersEl.textContent = 'Unable to load billing details right now.'; }
+  };
+
+  // Focus Timer & Break Defaults
+  const FOCUS_PREFS_KEY = 'aurora_focus_prefs';
+  function getFocusPrefs(){ try{ return { mins:25, breakMins:5, autoBreak:false, chime:true, ...JSON.parse(localStorage.getItem(FOCUS_PREFS_KEY)||'{}') }; }catch(e){ return { mins:25, breakMins:5, autoBreak:false, chime:true }; } }
+  function syncFocusPrefsUI(){
+    const fp = getFocusPrefs();
+    document.querySelectorAll('#focusDefaultMinsRow [data-fmins]').forEach(b => b.classList.toggle('primary', Number(b.dataset.fmins) === fp.mins));
+    document.querySelectorAll('#focusBreakMinsRow [data-bmins]').forEach(b => b.classList.toggle('primary', Number(b.dataset.bmins) === fp.breakMins));
+    const ab = document.getElementById('focusAutoBreakBtn'); if(ab){ ab.textContent = fp.autoBreak ? 'On' : 'Off'; ab.classList.toggle('primary', !!fp.autoBreak); }
+    const ch = document.getElementById('focusChimeBtn'); if(ch){ ch.textContent = fp.chime !== false ? 'On' : 'Off'; ch.classList.toggle('primary', fp.chime !== false); }
+  }
+  window.setFocusDefaultMins = function(m){ const fp = getFocusPrefs(); fp.mins = m; localStorage.setItem(FOCUS_PREFS_KEY, JSON.stringify(fp)); syncFocusPrefsUI(); if(typeof setFocusTimerMins === 'function') setFocusTimerMins(m); toast(`Default sprint set to ${m} min`); };
+  window.setFocusBreakMins = function(m){ const fp = getFocusPrefs(); fp.breakMins = m; localStorage.setItem(FOCUS_PREFS_KEY, JSON.stringify(fp)); syncFocusPrefsUI(); toast(`Default break set to ${m} min`); };
+  window.toggleFocusPref = function(key){ const fp = getFocusPrefs(); fp[key] = !fp[key]; localStorage.setItem(FOCUS_PREFS_KEY, JSON.stringify(fp)); syncFocusPrefsUI(); };
+  window.playFocusDoneChime = function(){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      const ctx = new AC();
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.value = freq;
+        const t = ctx.currentTime + i * 0.14;
+        g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+        osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.46);
+      });
+    }catch(e){}
+  };
+  syncFocusPrefsUI();
+  if(!window.__focusTimerId && typeof setFocusTimerMins === 'function') setFocusTimerMins(getFocusPrefs().mins || 25);
+
+  // Voice Recognition Language, Mic Test & Clear Transcript
+  const vLangSel = document.getElementById('voiceLangSelect');
+  if(vLangSel) vLangSel.value = localStorage.getItem('aurora_voice_lang') || 'en-US';
+  window.setAuroraVoiceLang = function(lang){
+    localStorage.setItem('aurora_voice_lang', lang);
+    if(typeof auroraRecognition !== 'undefined' && auroraRecognition) auroraRecognition.lang = lang;
+    toast('Voice language set to ' + lang);
+  };
+  window.clearAuroraVoiceTranscript = function(){
+    const tr = document.getElementById('auroraTranscript'); if(tr) tr.textContent = 'Transcript cleared.';
+    const pr = document.getElementById('auroraReplyPreview'); if(pr) pr.textContent = 'Ready whenever you are.';
+    toast('Voice transcript cleared.');
+  };
+  let _micTestTimer = null;
+  window.testAuroraMic = async function(){
+    const wrap = document.getElementById('micTestWrap');
+    const fill = document.getElementById('micTestMeterFill');
+    const lbl = document.getElementById('micTestLabel');
+    if(_micTestTimer){ clearInterval(_micTestTimer); _micTestTimer = null; if(wrap) wrap.style.display = 'none'; return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast('Microphone API not supported here.'); return; }
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if(wrap) wrap.style.display = 'block';
+      if(lbl) lbl.textContent = 'Mic live — speak for 4 seconds...';
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      const src = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+      src.connect(analyser);
+      const buf = new Uint8Array(analyser.frequencyBinCount);
+      const start = Date.now();
+      _micTestTimer = setInterval(()=>{
+        analyser.getByteFrequencyData(buf);
+        const avg = buf.reduce((a,b)=>a+b,0) / buf.length;
+        if(fill) fill.style.width = Math.min(100, Math.round(avg * 2.2)) + '%';
+        if(Date.now() - start > 4200){
+          clearInterval(_micTestTimer); _micTestTimer = null;
+          stream.getTracks().forEach(t=>t.stop()); ctx.close().catch(()=>{});
+          if(lbl) lbl.textContent = 'Microphone verified ✓';
+          toast('Microphone test passed ✓');
+        }
+      }, 70);
+    }catch(e){ toast('Microphone permission denied.'); }
+  };
+
+  // Keyboard Shortcuts
+  const HOTKEYS_KEY = 'aurora_hotkeys_enabled';
+  function syncHotkeysUI(){
+    const on = localStorage.getItem(HOTKEYS_KEY) !== '0';
+    const b = document.getElementById('hotkeysToggleBtn');
+    if(b){ b.textContent = on ? 'On' : 'Off'; b.classList.toggle('primary', on); }
+  }
+  window.toggleAuroraHotkeys = function(){
+    const on = localStorage.getItem(HOTKEYS_KEY) !== '0';
+    localStorage.setItem(HOTKEYS_KEY, on ? '0' : '1');
+    syncHotkeysUI();
+  };
+  syncHotkeysUI();
+  document.addEventListener('keydown', (e)=>{
+    if(localStorage.getItem(HOTKEYS_KEY) === '0') return;
+    const tag = (e.target && e.target.tagName) || '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+    if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
+      e.preventDefault();
+      if(typeof goTo === 'function') goTo('capture');
+      const ci = document.getElementById('captureInput') || document.getElementById('quickCaptureInput');
+      if(ci) ci.focus();
+    } else if((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'v'){
+      e.preventDefault();
+      if(typeof openAuroraVoiceMode === 'function') openAuroraVoiceMode();
+    } else if((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'd'){
+      e.preventDefault();
+      const order = ['light','dark','neo'];
+      const cur = (typeof state === 'object' && state && state.theme) || 'light';
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      if(typeof setTheme === 'function') setTheme(next);
+    } else if(!typing && e.code === 'Space'){
+      const fp = document.getElementById('page-focus');
+      if(fp && fp.classList.contains('active') && typeof toggleFocusTimer === 'function'){
+        e.preventDefault();
+        toggleFocusTimer();
+      }
+    }
+  });
+
+  // Quiet Hours & Reminder Times
+  const QUIET_KEY = 'aurora_quiet_hours';
+  function getQuietPrefs(){ try{ return { enabled:false, start:'22:00', end:'07:00', morning:'08:30', evening:'21:00', ...JSON.parse(localStorage.getItem(QUIET_KEY)||'{}') }; }catch(e){ return { enabled:false, start:'22:00', end:'07:00', morning:'08:30', evening:'21:00' }; } }
+  function syncQuietUI(){
+    const q = getQuietPrefs();
+    const qb = document.getElementById('quietHoursBtn');
+    if(qb){ qb.textContent = q.enabled ? 'On' : 'Off'; qb.classList.toggle('primary', !!q.enabled); }
+    const s = document.getElementById('quietStartInput'); if(s) s.value = q.start || '22:00';
+    const en = document.getElementById('quietEndInput'); if(en) en.value = q.end || '07:00';
+    const mr = document.getElementById('morningRemInput'); if(mr) mr.value = q.morning || '08:30';
+    const ev = document.getElementById('eveningRemInput'); if(ev) ev.value = q.evening || '21:00';
+  }
+  window.toggleQuietHours = function(){ const q = getQuietPrefs(); q.enabled = !q.enabled; localStorage.setItem(QUIET_KEY, JSON.stringify(q)); syncQuietUI(); };
+  window.saveQuietHours = function(){
+    const q = getQuietPrefs();
+    q.start = (document.getElementById('quietStartInput')||{}).value || '22:00';
+    q.end = (document.getElementById('quietEndInput')||{}).value || '07:00';
+    q.morning = (document.getElementById('morningRemInput')||{}).value || '08:30';
+    q.evening = (document.getElementById('eveningRemInput')||{}).value || '21:00';
+    localStorage.setItem(QUIET_KEY, JSON.stringify(q));
+    toast('Quiet hours & reminder times saved ✓');
+  };
+  window.isAuroraQuietHours = function(){
+    const q = getQuietPrefs();
+    if(!q.enabled) return false;
+    const now = new Date();
+    const cur = now.getHours() * 60 + now.getMinutes();
+    const [sh, sm] = (q.start || '22:00').split(':').map(Number);
+    const [eh, em] = (q.end || '07:00').split(':').map(Number);
+    const sMin = sh * 60 + sm, eMin = eh * 60 + em;
+    return sMin > eMin ? (cur >= sMin || cur < eMin) : (cur >= sMin && cur < eMin);
+  };
+  syncQuietUI();
   function refreshSyncStatusUI(){
     const tag = document.getElementById('syncStatusTag');
     const tm = document.getElementById('syncLastTime');
@@ -11981,8 +12286,26 @@ window.triggerPwaInstall = async function(){
     const res = await Notification.requestPermission();
     syncPushUI();
     if(res === 'granted' && sb && sbUser){
-      await sb.from('push_subscriptions').upsert({ user_id: sbUser.id, endpoint: 'sw:' + getDeviceId(), prefs: { focus:true, habits:true, updates:true, support:true, ...getPushPrefs() } }, { onConflict: 'user_id,endpoint' });
-      toast('Push notifications enabled!');
+      let subJson = null;
+      try{
+        const reg = ('serviceWorker' in navigator) ? await navigator.serviceWorker.ready : null;
+        if(reg && reg.pushManager){
+          const r = await fetch('https://wwvukedeearqoulcilec.supabase.co/functions/v1/send-web-push?action=vapid-public-key').then(x=>x.json()).catch(()=>null);
+          if(r && r.configured && r.publicKey){
+            const pad = '='.repeat((4 - r.publicKey.length % 4) % 4);
+            const raw = atob((r.publicKey + pad).replace(/-/g,'+').replace(/_/g,'/'));
+            const keyArr = new Uint8Array(raw.length);
+            for(let i=0;i<raw.length;i++) keyArr[i] = raw.charCodeAt(i);
+            let existing = await reg.pushManager.getSubscription();
+            if(!existing) existing = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyArr });
+            subJson = existing ? existing.toJSON() : null;
+          }
+        }
+      }catch(e){}
+      const prefsPayload = { focus:true, habits:true, updates:true, support:true, ...getPushPrefs() };
+      if(subJson) prefsPayload.subscription = subJson;
+      await sb.from('push_subscriptions').upsert({ user_id: sbUser.id, endpoint: (subJson && subJson.endpoint) || ('sw:' + getDeviceId()), prefs: prefsPayload }, { onConflict: 'user_id,endpoint' });
+      toast(subJson ? 'Closed-app Web Push enabled!' : 'Push notifications enabled!');
     }
   };
   window.togglePushCat = async function(cat){
@@ -11995,6 +12318,10 @@ window.triggerPwaInstall = async function(){
     }
   };
   window.sendAuroraTestNotification = async function(){
+    if(typeof window.isAuroraQuietHours === 'function' && window.isAuroraQuietHours()){
+      toast('Quiet Hours are active — notification muted.');
+      return;
+    }
     if(!('Notification' in window)){ toast('Notifications unsupported in this browser.'); return; }
     if(Notification.permission !== 'granted'){
       const p = await Notification.requestPermission();
