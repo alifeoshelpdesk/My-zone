@@ -149,7 +149,7 @@
 <meta name="apple-mobile-web-app-title" content="Aurora">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Aurora — Mission Control</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111116'/%3E%3Cpath d='M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z' fill='%235BE7A9' opacity='.92'/%3E%3Cpath d='M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z' fill='%23FFD93D'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='4' y1='30' x2='36' y2='10' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%235BE7A9'/%3E%3Cstop offset='52%25' stop-color='%2359C3FF'/%3E%3Cstop offset='100%25' stop-color='%239F7AEA'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='6' y1='34' x2='34' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%239F7AEA'/%3E%3Cstop offset='55%25' stop-color='%2359C3FF'/%3E%3Cstop offset='100%25' stop-color='%235BE7A9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='%23111116'/%3E%3Cpath d='M-2 29 C6 19, 13 31, 22 19 C28 11, 35 16, 42 9 L42 20 C35 26, 29 22, 22 29 C13 38, 6 27, -2 36 Z' fill='url(%23g1)' opacity='.92'/%3E%3Cpath d='M-2 35 C8 25, 16 35, 25 25 C31 19, 36 23, 42 18 L42 42 L-2 42 Z' fill='url(%23g2)' opacity='.52'/%3E%3Cpath d='M20 5.5 L21.7 10.3 L26.5 12 L21.7 13.7 L20 18.5 L18.3 13.7 L13.5 12 L18.3 10.3 Z' fill='%23FFD93D'/%3E%3Ccircle cx='9.5' cy='10' r='1.4' fill='%23F7F5F2' opacity='.85'/%3E%3Ccircle cx='31.5' cy='7.5' r='1.1' fill='%235BE7A9' opacity='.9'/%3E%3C/svg%3E">
 <link rel="manifest" id="auroraManifestLink" href="manifest.webmanifest">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -909,7 +909,7 @@
 
     body[data-pc-dock="pill"] .aurora-pc-dock{
       display:flex;align-items:center;gap:4px;
-      position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:430;
+      position:fixed!important;bottom:18px!important;top:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;margin:0!important;width:max-content;z-index:430;
       padding:6px 8px;border-radius:999px;max-width:calc(100vw - 32px);overflow-x:auto;scrollbar-width:none;
       background:rgba(255,255,255,0.90);backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
       border:1px solid rgba(17,17,22,0.12);box-shadow:0 16px 40px rgba(17,17,22,0.16);
@@ -943,7 +943,7 @@
       background:rgba(20,20,26,0.92);border-color:rgba(255,255,255,0.22);box-shadow:0 10px 28px rgba(0,0,0,0.45);
     }
     body[data-mobile-dock="pill"] .mobile-nav{
-      position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:430;
+      position:fixed!important;left:12px!important;right:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important;top:auto!important;margin:0!important;z-index:430;
       padding:5px 7px;border-radius:999px;justify-content:space-around;gap:2px;overflow-x:visible;touch-action:none;
       background:rgba(255,255,255,0.92);backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
       border:1px solid rgba(17,17,22,0.12);box-shadow:0 14px 36px rgba(17,17,22,0.18);
@@ -2920,9 +2920,25 @@
 <body>
 <div id="auroraBootSplash" aria-live="polite">
   <div class="aurora-boot-orb" aria-hidden="true">
-    <svg viewBox="0 0 128 128" width="58" height="58" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 92 C24 62,48 98,74 62 C92 38,112 50,128 30 L128 66 C112 84,92 72,74 96 C48 122,24 88,0 116 Z" fill="#5BE7A9" opacity=".95"/>
-      <path d="M64 18 L69.5 33.5 L85 39 L69.5 44.5 L64 60 L58.5 44.5 L43 39 L58.5 33.5 Z" fill="#FFD93D"/>
+    <svg viewBox="0 0 40 40" width="76" height="76" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="auSplash1" x1="4" y1="30" x2="36" y2="10" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#5BE7A9"/>
+          <stop offset="52%" stop-color="#59C3FF"/>
+          <stop offset="100%" stop-color="#9F7AEA"/>
+        </linearGradient>
+        <linearGradient id="auSplash2" x1="6" y1="34" x2="34" y2="16" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#9F7AEA"/>
+          <stop offset="55%" stop-color="#59C3FF"/>
+          <stop offset="100%" stop-color="#5BE7A9"/>
+        </linearGradient>
+      </defs>
+      <rect width="40" height="40" rx="10" fill="#111116"/>
+      <path d="M-2 29 C6 19, 13 31, 22 19 C28 11, 35 16, 42 9 L42 20 C35 26, 29 22, 22 29 C13 38, 6 27, -2 36 Z" fill="url(#auSplash1)" opacity="0.92"/>
+      <path d="M-2 35 C8 25, 16 35, 25 25 C31 19, 36 23, 42 18 L42 42 L-2 42 Z" fill="url(#auSplash2)" opacity="0.52"/>
+      <path d="M20 5.5 L21.7 10.3 L26.5 12 L21.7 13.7 L20 18.5 L18.3 13.7 L13.5 12 L18.3 10.3 Z" fill="#FFD93D"/>
+      <circle cx="9.5" cy="10" r="1.4" fill="#F7F5F2" opacity="0.85"/>
+      <circle cx="31.5" cy="7.5" r="1.1" fill="#5BE7A9" opacity="0.9"/>
     </svg>
   </div>
   <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;">Aurora Life OS</div>
