@@ -7413,8 +7413,16 @@ async function toggleAuroraListening(){
     auroraAnalyser.fftSize=64;
     auroraDataArr=new Uint8Array(auroraAnalyser.frequencyBinCount);
     src.connect(auroraAnalyser);
-  }else if(auroraAudioCtx && auroraAudioCtx.state==='suspended'){
+  if(auroraAudioCtx && auroraAudioCtx.state==='suspended'){
     try{ await auroraAudioCtx.resume(); }catch(e){}
+  }
+  if(window.speechSynthesis){
+    try{
+      window.speechSynthesis.resume();
+      const unlockU = new SpeechSynthesisUtterance('');
+      unlockU.volume = 0;
+      window.speechSynthesis.speak(unlockU);
+    }catch(e){}
   }
 
   ensureAuroraRecognition(statusEl);
@@ -8493,7 +8501,16 @@ function speakAurora(text, onDone){
   const orb=document.getElementById('auroraOrb');
   if(!window.speechSynthesis && !(state.ttsApiKey && state.ttsProvider !== 'browser')){ if(onDone) onDone(); return; }
   if(auroraTtsAudio){ try{ auroraTtsAudio.pause(); }catch(e){} auroraTtsAudio=null; }
-  if(window.speechSynthesis){ try{ window.speechSynthesis.cancel(); window.speechSynthesis.resume(); }catch(e){} }
+  const resumeMicAfterSpeak = auroraListening;
+  if(resumeMicAfterSpeak){
+    auroraSuppressRestart = true;
+    if(auroraRecognition){ try{ auroraRecognition.stop(); }catch(e){} }
+    if(auroraAudioCtx && auroraAudioCtx.state==='running'){ try{ auroraAudioCtx.suspend(); }catch(e){} }
+  }
+  if(window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)){
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+  }
+  if(window.speechSynthesis){ try{ window.speechSynthesis.resume(); }catch(e){} }
   if(auroraSpeakPulse){ clearInterval(auroraSpeakPulse); auroraSpeakPulse=null; }
   auroraSpeaking=true;
   if(orb) orb.classList.add('speaking');
@@ -8504,6 +8521,15 @@ function speakAurora(text, onDone){
     if(orb) orb.classList.remove('speaking');
     if(auroraSpeakPulse){ clearInterval(auroraSpeakPulse); auroraSpeakPulse=null; }
     auroraTargetLevel=auroraListening?0.08:0.02;
+    if(resumeMicAfterSpeak && auroraListening){
+      setTimeout(()=>{
+        auroraSuppressRestart = false;
+        if(auroraAudioCtx && auroraAudioCtx.state==='suspended'){ try{ auroraAudioCtx.resume(); }catch(e){} }
+        if(auroraListening && auroraRecognition){ try{ auroraRecognition.start(); }catch(e){} }
+      }, 180);
+    } else {
+      auroraSuppressRestart = false;
+    }
     syncAuroraControlsUI();
     if(onDone) onDone();
   };
