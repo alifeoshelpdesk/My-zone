@@ -538,30 +538,89 @@
       </div>
     </section>
 
-    <!-- 13. DEV MODE (ADVANCED CODEBASE & SYSTEM ANALYTICS) -->
+    <!-- 13. DEV MODE (VISUAL SYSTEM ARCHITECTURE, DIAGNOSTICS & TOOLS) -->
     <section id="sec-devmode" class="sec hidden">
-      <div class="grid-2">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-            <h3>Codebase Structure &amp; Architecture</h3>
-            <button class="btn btn-sm" type="button" onclick="loadDevMode()">Refresh Telemetry</button>
+      <div class="kpi-grid" id="devKpiStrip" style="margin-bottom:16px;">
+        <div class="kpi"><div class="lbl">App Version</div><div class="num" id="devAppVer">—</div></div>
+        <div class="kpi"><div class="lbl">Database Latency</div><div class="num" id="devDbPing">—</div></div>
+        <div class="kpi"><div class="lbl">Push Subscribers</div><div class="num" id="devPushSubs">—</div></div>
+        <div class="kpi"><div class="lbl">Total Records</div><div class="num" id="devTotalRows">—</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <h3>How Aurora Works (System Map)</h3>
+            <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted);">Every live service powering Aurora Life OS, what it handles, and its current status.</p>
           </div>
-          <div id="devCodeTree" class="mono" style="font-size:12px;color:var(--muted);max-height:320px;overflow:auto;">Loading repository structure...</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-mint btn-sm" type="button" onclick="loadDevMode()">🔄 Refresh Diagnostics</button>
+            <button class="btn btn-yellow btn-sm" type="button" onclick="downloadDevSnapshot()">⬇ Export System Report</button>
+          </div>
+        </div>
+        <div class="grid-2" id="devArchMap" style="gap:12px;">
+          <div style="padding:12px;border:2px solid var(--ink);border-radius:14px;background:var(--soft);">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>1. Main App (PWA)</strong><span class="tag" style="background:var(--mint);color:#111;">LIVE</span></div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">Runs Dashboard, 13 Header Widgets, Focus Music, AI Voice, XChaCha20 Vault, and Offline Service Worker.</p>
+          </div>
+          <div style="padding:12px;border:2px solid var(--ink);border-radius:14px;background:var(--soft);">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>2. Marketing Website</strong><span class="tag" style="background:var(--mint);color:#111;">LIVE</span></div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">Public showcase, Feature Encyclopedia, Pricing Matrix, Account/UTR Checkout, and Web Support Hub.</p>
+          </div>
+          <div style="padding:12px;border:2px solid var(--ink);border-radius:14px;background:var(--soft);">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>3. Supabase Database &amp; Auth</strong><span class="tag" style="background:var(--blue);color:#111;">CONNECTED</span></div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">Stores user profiles, encrypted workspace sync, orders, support threads, and Realtime update triggers with RLS.</p>
+          </div>
+          <div style="padding:12px;border:2px solid var(--ink);border-radius:14px;background:var(--soft);">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>4. Edge Functions (2 Active)</strong><span class="tag" style="background:var(--yellow);color:#111;">SERVERLESS</span></div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);"><strong>telegram-webhook</strong> handles /habit &amp; /idea chat logging; <strong>send-web-push</strong> dispatches closed-app notifications.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Live Database Breakdown</h3>
+          <div id="devDbTelemetry" style="display:grid;gap:6px;font-size:13px;">Loading table metrics...</div>
         </div>
         <div class="card">
-          <h3 style="margin-bottom:10px;">Live Database &amp; Edge Function Telemetry</h3>
-          <div id="devDbTelemetry" class="mono" style="font-size:12.5px;color:var(--muted);">Loading table metrics...</div>
-          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-mint btn-sm" type="button" onclick="probeEdgeFunctions()">Probe Edge Functions</button>
-            <button class="btn btn-yellow btn-sm" type="button" onclick="testDevEngagementPush()">Test Engagement Push</button>
+          <h3 style="margin-bottom:10px;">Developer Actions &amp; Push Console</h3>
+          <div class="field"><label>Custom Push Title</label><input id="devPushTitle" type="text" value="Aurora Life OS" /></div>
+          <div class="field"><label>Custom Push Message</label><input id="devPushBody" type="text" value="Check in on your habits and focus wins today!" /></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-mint btn-sm" type="button" onclick="sendDevCustomPush()">📣 Send Broadcast Push</button>
+            <button class="btn btn-yellow btn-sm" type="button" onclick="testDevEngagementPush()">🔥 Send Missed-Log Reminder</button>
+            <button class="btn btn-blue btn-sm" type="button" onclick="probeEdgeFunctions()">⚡ Test Edge Functions</button>
+            <button class="btn btn-coral btn-sm" type="button" onclick="clearAdminCacheReload()">🧹 Clear Admin Cache</button>
           </div>
           <div id="devEdgeProbeOut" class="mono" style="font-size:12px;margin-top:10px;color:var(--muted);"></div>
         </div>
       </div>
-      <div class="card" style="margin-top:16px;">
-        <h3 style="margin-bottom:8px;">Live Runtime Config (`app_config` JSON)</h3>
-        <pre id="devConfigDump" class="mono" style="font-size:11.5px;background:var(--soft);padding:12px;border-radius:12px;border:2px solid var(--ink);overflow:auto;max-height:240px;margin:0;"></pre>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Recent Security &amp; System Events</h3>
+          <div id="devEventsFeed" style="display:grid;gap:8px;font-size:12.5px;max-height:260px;overflow:auto;">Loading events...</div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Recent Releases (`app_updates`)</h3>
+          <div id="devReleasesFeed" style="display:grid;gap:8px;font-size:12.5px;max-height:260px;overflow:auto;">Loading releases...</div>
+        </div>
       </div>
+
+      <details class="card">
+        <summary style="font-family:'Space Grotesk',sans-serif;font-weight:700;cursor:pointer;">Inspect Raw Codebase Files &amp; Config JSON (Technical View)</summary>
+        <div class="grid-2" style="margin-top:14px;">
+          <div>
+            <h4 style="margin-bottom:8px;">GitHub Repository Files</h4>
+            <div id="devCodeTree" class="mono" style="font-size:12px;color:var(--muted);max-height:240px;overflow:auto;">Loading repository structure...</div>
+          </div>
+          <div>
+            <h4 style="margin-bottom:8px;">Live `app_config` JSON</h4>
+            <pre id="devConfigDump" class="mono" style="font-size:11.5px;background:var(--soft);padding:12px;border-radius:12px;border:2px solid var(--ink);overflow:auto;max-height:240px;margin:0;"></pre>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- 14. ADMIN PANEL UPDATES & PUSH ALERTS -->
@@ -1186,7 +1245,50 @@ async function loadDevMode(){
   const treeEl = document.getElementById('devCodeTree');
   const dbEl = document.getElementById('devDbTelemetry');
   const cfgEl = document.getElementById('devConfigDump');
+  const evEl = document.getElementById('devEventsFeed');
+  const relEl = document.getElementById('devReleasesFeed');
   if(cfgEl) cfgEl.textContent = JSON.stringify(appCfg || {}, null, 2);
+  const verEl = document.getElementById('devAppVer');
+  if(verEl) verEl.textContent = 'v' + ((appCfg && appCfg.latest_app_version) || '5.2.16');
+
+  const t0 = performance.now();
+  const tables = [
+    ['profiles', 'Registered Users'],
+    ['payments', 'Billing & UTR Orders'],
+    ['plans', 'Subscription Packs'],
+    ['app_updates', 'Published Releases'],
+    ['support_messages', 'Help Desk Tickets'],
+    ['push_subscriptions', 'Web Push Devices'],
+    ['site_events', 'Website Pageviews'],
+    ['telegram_links', 'Linked Telegram Bots'],
+    ['security_events', 'Security Audit Logs']
+  ];
+  const counts = await Promise.all(tables.map(async ([t, label]) => {
+    try{ const { count } = await sb.from(t).select('*', { count:'exact', head:true }); return { t, label, count: count ?? 0 }; }
+    catch(e){ return { t, label, count: 0 }; }
+  }));
+  const pingMs = Math.round(performance.now() - t0);
+  const pingEl = document.getElementById('devDbPing'); if(pingEl) pingEl.textContent = pingMs + 'ms';
+  const pushRow = counts.find(c => c.t === 'push_subscriptions');
+  const pushEl = document.getElementById('devPushSubs'); if(pushEl) pushEl.textContent = String(pushRow ? pushRow.count : 0);
+  const totalRows = counts.reduce((a,b) => a + (b.count || 0), 0);
+  const totEl = document.getElementById('devTotalRows'); if(totEl) totEl.textContent = String(totalRows);
+
+  if(dbEl){
+    dbEl.innerHTML = counts.map(c => `<div style="display:flex;justify-content:space-between;padding:6px 10px;border:1.5px solid var(--ink);border-radius:10px;background:var(--soft);"><span><strong>${esc(c.label)}</strong> <span class="mono" style="font-size:11px;opacity:.7;">(${esc(c.t)})</span></span><span class="mono"><strong>${c.count}</strong></span></div>`).join('');
+  }
+  if(evEl){
+    try{
+      const { data: evs } = await sb.from('security_events').select('event_type,detail,created_at').order('created_at',{ascending:false}).limit(8);
+      evEl.innerHTML = (evs && evs.length) ? evs.map(e => `<div style="padding:8px;border:1.5px solid var(--ink);border-radius:10px;background:var(--soft);"><strong>${esc(e.event_type)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(e.detail||'')} • ${new Date(e.created_at).toLocaleString()}</div></div>`).join('') : '<div style="color:var(--muted);">No recent security events.</div>';
+    }catch(e){ evEl.textContent = 'Unable to load events.'; }
+  }
+  if(relEl){
+    try{
+      const { data: rels } = await sb.from('app_updates').select('version,title,summary,created_at').order('created_at',{ascending:false}).limit(5);
+      relEl.innerHTML = (rels && rels.length) ? rels.map(r => `<div style="padding:8px;border:1.5px solid var(--ink);border-radius:10px;background:var(--soft);"><strong>v${esc(r.version)} — ${esc(r.title)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(r.summary||'')}</div></div>`).join('') : '<div style="color:var(--muted);">No releases yet.</div>';
+    }catch(e){ relEl.textContent = 'Unable to load releases.'; }
+  }
   if(treeEl){
     try{
       const res = await fetch('https://api.github.com/repos/alifeoshelpdesk/My-zone/git/trees/main?recursive=1');
@@ -1197,14 +1299,32 @@ async function loadDevMode(){
         files.map(f => `<div>• ${esc(f.path)} <span style="opacity:.65;">(${Math.round((f.size||0)/1024)} KB)</span></div>`).join('');
     }catch(e){ treeEl.textContent = 'Unable to load GitHub tree.'; }
   }
-  if(dbEl){
-    const tables = ['profiles','payments','plans','app_updates','support_messages','push_subscriptions','site_events','telegram_links','security_events'];
-    const counts = await Promise.all(tables.map(async t => {
-      try{ const { count } = await sb.from(t).select('*', { count:'exact', head:true }); return `${t}: ${count ?? '—'}`; }catch(e){ return `${t}: err`; }
-    }));
-    dbEl.innerHTML = counts.map(c => `<div>✓ ${esc(c)}</div>`).join('');
-  }
 }
+window.sendDevCustomPush = async function(){
+  const out = document.getElementById('devEdgeProbeOut'); if(!out) return;
+  const title = (document.getElementById('devPushTitle')||{}).value || 'Aurora Life OS';
+  const body = (document.getElementById('devPushBody')||{}).value || 'Check in on Aurora!';
+  out.textContent = 'Dispatching broadcast push...';
+  try{
+    const r = await fetch(SUPABASE_URL + '/functions/v1/send-web-push', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ action:'broadcast', title, body, category:'updates' })
+    }).then(x=>x.json());
+    out.textContent = JSON.stringify(r);
+  }catch(e){ out.textContent = 'Error: ' + e.message; }
+};
+window.clearAdminCacheReload = async function(){
+  try{
+    if('caches' in window){ const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
+    if('serviceWorker' in navigator){ const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); }
+  }catch(e){}
+  location.reload();
+};
+window.downloadDevSnapshot = function(){
+  const report = { exported_at: new Date().toISOString(), app_config: appCfg, user_count: users.length, payment_count: payments.length, inbox_count: inbox.length };
+  const blob = new Blob([JSON.stringify(report, null, 2)], { type:'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'aurora-system-report.json'; a.click();
+};
 window.probeEdgeFunctions = async function(){
   const out = document.getElementById('devEdgeProbeOut'); if(!out) return;
   out.textContent = 'Probing send-web-push...';
