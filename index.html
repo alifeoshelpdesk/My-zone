@@ -4754,6 +4754,10 @@
     <div class="aurora-status" id="auroraStatus">Listening…</div>
     <div class="aurora-transcript" id="auroraTranscript"></div>
     <div class="aurora-reply-preview" id="auroraReplyPreview"></div>
+    <form id="auroraVoiceTextForm" onsubmit="event.preventDefault();const i=document.getElementById('auroraVoiceTextInput');if(i&&i.value.trim()){const v=i.value.trim();i.value='';if(window.speechSynthesis){try{window.speechSynthesis.resume();}catch(e){}}respondToAurora(v);}" style="display:flex;gap:8px;margin-top:10px;width:100%;max-width:340px;margin-left:auto;margin-right:auto;pointer-events:auto;">
+      <input id="auroraVoiceTextInput" type="text" placeholder="Or type / dictate to Aurora..." style="flex:1;padding:8px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.28);background:rgba(17,17,22,0.65);color:#fff;font-size:13px;outline:none;" />
+      <button type="submit" class="btn sm primary" style="border-radius:999px;">Ask</button>
+    </form>
   </div>
   <div class="aurora-controls">
     <button type="button" class="aurora-ctrl-btn stop" id="auroraStopBtn" onclick="stopAuroraSpeaking('Stopped.')" aria-label="Stop speaking">
@@ -7225,6 +7229,14 @@ function stopAuroraSpeaking(label){
   syncAuroraControlsUI();
 }
 function openAuroraModal(){
+  if(window.speechSynthesis){
+    try{
+      window.speechSynthesis.resume();
+      const u = new SpeechSynthesisUtterance('');
+      u.volume = 0;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
   document.getElementById('auroraModalOverlay').classList.add('show');
   document.getElementById('auroraStatus').textContent='Listening…';
   document.getElementById('auroraTranscript').textContent='';
@@ -7429,27 +7441,6 @@ async function toggleAuroraListening(){
   const iconBtn=document.getElementById('auroraIconBtn');
   const statusEl=document.getElementById('auroraStatus');
 
-  const needsNewStream = !auroraMicStream || !auroraMicStream.getTracks().some(tr=>tr.readyState==='live');
-  if(needsNewStream){
-    try{
-      auroraMicStream=await navigator.mediaDevices.getUserMedia({audio:true});
-    }catch(e){
-      statusEl.textContent='Microphone access denied';
-      if(orb) orb.classList.add('muted');
-      toast && toast('Microphone permission is required for the voice agent.');
-      auroraInitializing=false;
-      return;
-    }
-    if(auroraAudioCtx){ try{ auroraAudioCtx.close(); }catch(e){} }
-    auroraAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    const src=auroraAudioCtx.createMediaStreamSource(auroraMicStream);
-    auroraAnalyser=auroraAudioCtx.createAnalyser();
-    auroraAnalyser.fftSize=64;
-    auroraDataArr=new Uint8Array(auroraAnalyser.frequencyBinCount);
-    src.connect(auroraAnalyser);
-  }else if(auroraAudioCtx && auroraAudioCtx.state==='suspended'){
-    try{ await auroraAudioCtx.resume(); }catch(e){}
-  }
   if(window.speechSynthesis){
     try{
       window.speechSynthesis.resume();
@@ -7459,18 +7450,53 @@ async function toggleAuroraListening(){
     }catch(e){}
   }
 
+  // Start SpeechRecognition synchronously inside the user gesture FIRST (critical for mobile PWAs)
   ensureAuroraRecognition(statusEl);
+  let recStarted = false;
   if(auroraRecognition){
-    try{ auroraRecognition.start(); }catch(e){}
-  }else{
-    statusEl.textContent='Speech recognition not supported in this browser';
+    try{ auroraRecognition.start(); recStarted = true; }catch(e){}
   }
 
-  auroraListening=true;
+  // On mobile, avoid holding a simultaneous getUserMedia stream if SpeechRecognition is active (prevents iOS/Android mic conflict)
+  const isMob = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (window.innerWidth <= 860);
+  if(!isMob || !auroraRecognition){
+    const needsNewStream = !auroraMicStream || !auroraMicStream.getTracks().some(tr=>tr.readyState==='live');
+    if(needsNewStream){
+      try{
+        auroraMicStream=await navigator.mediaDevices.getUserMedia({audio:true});
+      }catch(e){
+        if(!recStarted){
+          statusEl.textContent='Microphone access denied — type below to ask Aurora';
+          if(orb) orb.classList.add('muted');
+          toast && toast('Microphone permission is required for voice.');
+          auroraInitializing=false;
+          return;
+        }
+      }
+      if(auroraMicStream){
+        if(auroraAudioCtx){ try{ auroraAudioCtx.close(); }catch(e){} }
+        auroraAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
+        const src=auroraAudioCtx.createMediaStreamSource(auroraMicStream);
+        auroraAnalyser=auroraAudioCtx.createAnalyser();
+        auroraAnalyser.fftSize=64;
+        auroraDataArr=new Uint8Array(auroraAnalyser.frequencyBinCount);
+        src.connect(auroraAnalyser);
+      }
+    }else if(auroraAudioCtx && auroraAudioCtx.state==='suspended'){
+      try{ await auroraAudioCtx.resume(); }catch(e){}
+    }
+  }
+
+  if(!auroraRecognition){
+    statusEl.textContent='Voice recognition unavailable in this PWA — type below to talk to Aurora';
+  } else {
+    statusEl.textContent='Listening…';
+  }
+
+  auroraListening=!!auroraRecognition;
   auroraInitializing=false;
-  if(orb) orb.classList.remove('muted');
-  iconBtn.classList.add('listening');
-  statusEl.textContent='Listening…';
+  if(orb) orb.classList.toggle('muted', !auroraRecognition);
+  if(iconBtn) iconBtn.classList.toggle('listening', !!auroraRecognition);
   syncAuroraControlsUI();
 }
 
