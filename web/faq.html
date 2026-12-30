@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F5F2">
 <title>FAQ — Aurora Life OS</title>
-<meta name="description" content="Frequently asked questions about Aurora Life OS: 13 header widgets, liquid mobile dock, AI voice, 8 music tracks, Telegram bot, privacy, and consent-based updates.">
+<meta name="description" content="Frequently asked questions about Aurora Life OS: plans, Google Pay UTR verification, shared login credentials, 13 header widgets, AI voice, and privacy.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='4' y1='30' x2='36' y2='10' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%235BE7A9'/%3E%3Cstop offset='52%25' stop-color='%2359C3FF'/%3E%3Cstop offset='100%25' stop-color='%239F7AEA'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='6' y1='34' x2='34' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%239F7AEA'/%3E%3Cstop offset='55%25' stop-color='%2359C3FF'/%3E%3Cstop offset='100%25' stop-color='%235BE7A9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='%23111116'/%3E%3Cpath d='M-2 29 C6 19, 13 31, 22 19 C28 11, 35 16, 42 9 L42 20 C35 26, 29 22, 22 29 C13 38, 6 27, -2 36 Z' fill='url(%23g1)' opacity='.92'/%3E%3Cpath d='M-2 35 C8 25, 16 35, 25 25 C31 19, 36 23, 42 18 L42 42 L-2 42 Z' fill='url(%23g2)' opacity='.52'/%3E%3Cpath d='M20 5.5 L21.7 10.3 L26.5 12 L21.7 13.7 L20 18.5 L18.3 13.7 L13.5 12 L18.3 10.3 Z' fill='%23FFD93D'/%3E%3Ccircle cx='9.5' cy='10' r='1.4' fill='%23F7F5F2' opacity='.85'/%3E%3Ccircle cx='31.5' cy='7.5' r='1.1' fill='%235BE7A9' opacity='.9'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -20,15 +20,16 @@
     <div id="siteNavSlot"></div>
 
     <div class="page-hero">
-      <div class="pill"><span class="pill-dot"></span><span>Quick Answers • Updated for v5.2.2</span></div>
+      <div class="pill"><span class="pill-dot"></span><span>Quick Answers</span></div>
       <h1>Frequently Asked Questions</h1>
-      <p>Search or filter below to learn how Aurora's widgets, docks, AI voice, security locks, and Telegram sync work.</p>
+      <p>Search or filter below to learn how Aurora accounts, plans, GPay verification, widgets, and AI voice work.</p>
     </div>
 
     <div style="display:grid;gap:12px;margin-bottom:18px;">
-      <input id="faqSearch" type="search" placeholder="Search questions (e.g. widgets, music, PIN, Telegram, updates)..." style="margin-bottom:0;">
+      <input id="faqSearch" type="search" placeholder="Search FAQs (plans, GPay, widgets, PIN)..." style="margin-bottom:0;">
       <div class="filter-bar" id="faqFilters" style="margin-bottom:0;">
         <button class="filter-btn active" type="button" data-fcat="all">All</button>
+        <button class="filter-btn" type="button" data-fcat="billing">Plans &amp; Access</button>
         <button class="filter-btn" type="button" data-fcat="widgets">Widgets &amp; Docks</button>
         <button class="filter-btn" type="button" data-fcat="audio">AI Voice &amp; Music</button>
         <button class="filter-btn" type="button" data-fcat="security">Privacy &amp; Locks</button>
@@ -37,9 +38,21 @@
     </div>
 
     <section class="card" id="faqList">
-      <details class="faq-item" data-fcat="widgets" open>
+      <details class="faq-item" data-fcat="billing" open>
+        <summary>How do I get access to the Aurora Life OS App?</summary>
+        <p>Click <strong>Get App</strong> to create an account or sign in. Choose one of the 3 plans (<strong>Free Starter</strong>, <strong>Aurora Pro</strong>, or <strong>Lifetime Founder</strong>). For paid packs, complete Google Pay / UPI payment and submit your UPI Transaction ID (UTR)—once confirmed within 24 hours, your app access unlocks automatically.</p>
+      </details>
+      <details class="faq-item" data-fcat="billing">
+        <summary>Do I use the same login for the website and the Aurora App?</summary>
+        <p>Yes! Your website email and password are the exact same login credentials you use to sign into the Aurora Life OS App on desktop and mobile.</p>
+      </details>
+      <details class="faq-item" data-fcat="billing">
+        <summary>How long does Google Pay / UTR verification take?</summary>
+        <p>Most UTR submissions are verified within 24 hours. You can track your live order status anytime in <strong>Account → Overview &amp; Plan</strong>.</p>
+      </details>
+      <details class="faq-item" data-fcat="widgets">
         <summary>How do the 13 Desktop Header Widgets work?</summary>
-        <p>In Settings → Preferences &amp; Formats, choose up to 6 of the 13 animated 3D widgets (including Pixel Night, Eye Rest, Box Breath, Daily Mantra, 25m Sprint, and Live Clock). Hovering any widget shows a Neo-Brutalist insight card that disappears automatically when your cursor leaves; clicking activates its live function.</p>
+        <p>In Settings → Preferences &amp; Formats, pin up to 6 of the 13 animated 3D widgets (including Pixel Night, Eye Rest, Box Breath, Daily Mantra, 25m Sprint, and Live Clock). Hovering any widget shows a live insight card; clicking activates its function.</p>
       </details>
       <details class="faq-item" data-fcat="widgets">
         <summary>Why are header widgets desktop-only while mobile uses the 5-icon Liquid Dock?</summary>
@@ -47,7 +60,7 @@
       </details>
       <details class="faq-item" data-fcat="audio">
         <summary>Can I customize the Northern Lights AI Voice welcome message?</summary>
-        <p>Yes! Under Settings, you can select natural-sounding voice profiles and type your own custom AI welcome greeting that Aurora speaks when you start your session.</p>
+        <p>Yes! Under Settings, you can select natural-sounding voice profiles, choose your recognition accent, test your microphone, and type your own custom AI welcome greeting.</p>
       </details>
       <details class="faq-item" data-fcat="audio">
         <summary>What kind of music is in Focus Music Studio?</summary>
@@ -55,27 +68,19 @@
       </details>
       <details class="faq-item" data-fcat="security">
         <summary>Is my data private, encrypted, and backed up?</summary>
-        <p>Yes. Aurora supports XChaCha20-Poly1305 local encryption, 2FA Authenticator QR, Desktop PIN Lock, Mobile Passkey/Pattern Lock, and syncs to your private Supabase account protected by Row Level Security (<code>auth.uid()</code>).</p>
+        <p>Yes. Aurora supports on-device encryption, 2FA Authenticator QR, Desktop PIN Lock, Mobile Passkey/Pattern Lock, and syncs to your strictly isolated private cloud account.</p>
       </details>
       <details class="faq-item" data-fcat="security">
         <summary>How does Desktop PIN Lock behave once I set a PIN?</summary>
-        <p>Once your Desktop PIN is set, the PIN input field hides automatically and is replaced by a clean <strong>Remove PIN</strong> button—only showing the setup field again if you remove your PIN. Desktop PIN Lock is exclusive to laptop/desktop views.</p>
+        <p>Once your Desktop PIN is set, the setup field hides automatically and is replaced by a clean <strong>Remove PIN</strong> button. You can also enable auto-locking whenever you switch tabs.</p>
       </details>
       <details class="faq-item" data-fcat="sync">
         <summary>Will Aurora auto-update and interrupt me while I'm working?</summary>
-        <p>Never. Aurora uses consent-based updates: the Service Worker serves your current version cache-first until a new build is detected, then shows a popup where you choose <strong>Update Now &amp; Refresh</strong> or <strong>Later</strong>.</p>
+        <p>Never. Aurora uses consent-based updates: your current session stays untouched until you click <strong>Update Now &amp; Refresh</strong> on the update prompt.</p>
       </details>
       <details class="faq-item" data-fcat="sync">
         <summary>How does Telegram Quick Logging work?</summary>
-        <p>Open Settings → Telegram Quick Logging inside the app, generate a one-time link code, and send <code>/link &lt;code&gt;</code> to the Aurora bot. Then log anytime with <code>/habit</code>, <code>/idea</code>, <code>/capture</code>, or <code>/win</code>.</p>
-      </details>
-      <details class="faq-item" data-fcat="sync">
-        <summary>Where do I see replies to my Help Desk messages?</summary>
-        <p>Open Settings → Help Desk inside Aurora. Tap any message in your sent trail to open a chat thread popup showing both your outgoing message and the incoming reply from the team.</p>
-      </details>
-      <details class="faq-item" data-fcat="widgets">
-        <summary>Can I export all my data or use Aurora offline?</summary>
-        <p>Yes to both. Aurora is an installable offline PWA and lets you export your entire workspace as JSON, restore backups, or reset anytime from Settings.</p>
+        <p>Open Settings → Help inside Aurora, generate a one-time link code, and send <code>/link &lt;code&gt;</code> to <strong>@AuroraLifeOSBot</strong>. Then log anytime with <code>/habit</code> or <code>/idea</code>.</p>
       </details>
     </section>
 
