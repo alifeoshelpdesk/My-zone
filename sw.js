@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aurora-mission-control-v24';
+const CACHE_NAME = 'aurora-mission-control-v25';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
